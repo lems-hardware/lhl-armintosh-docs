@@ -1,0 +1,64 @@
+# x8TA
+
+Stage 1 research workspace for an ARM64-to-x86-64 execution engine. The first
+deliverables are pinned source audits and a Linux-hosted baseline harness.
+There is no x8TA translator or macOS integration yet.
+
+## Run
+
+On Linux x86-64 with Python 3, Clang, LLD and qemu-aarch64:
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 tools/baseline.py --cpu 0 --iterations 20000000 --repeats 7 --output results/baseline-cpu0.json
+```
+
+Choose a CPU in your allowed affinity mask. The harness also discovers local
+tools in `.tools/root/usr/bin`; `--clang`, `--linker`, `--qemu` override them.
+No root privileges are required to build or run. A CI workflow template is provided in `ci/baseline.yml`; it installs dependencies
+on a disposable runner and runs the same checksum suite. It has not been enabled
+or executed on GitHub.
+
+The same freestanding C source is compiled into static ELF files for x86-64-v2
+and ARMv8-A. Three scalar workloads exercise dependent integer arithmetic,
+data-dependent control, and a 64 KiB memory working set. Auto-vectorization and
+unrolling are disabled. This is an intentionally constrained baseline, not
+peak native performance or equivalent machine-instruction sequences.
+
+Each backend is checked against an independent Python model over 48 combinations
+of workload, count and seed (96 backend comparisons). Timed runs compare output
+checksums between backends as well. The memory workload includes initialization.
+Each process warms its workload for 4096 iterations before internal monotonic
+timing; process wall time is separately recorded. QEMU is invoked with `-cpu max`.
+These are **user-mode TCG** measurements with host Linux syscalls, not full-system
+emulation, guest page-table walking, or shadow-MMU measurements.
+
+Results retain raw samples, medians, median absolute deviations, commands, source
+and binary hashes, tool versions/hashes, CPU model/flags, affinity and governor.
+The command fails on missing QEMU, bad output, checksum mismatch or execution
+failure; it never silently drops the emulated backend.
+
+```sh
+python3 tools/compare.py results/baseline-cpu0.json results/repeat-cpu0.json
+# Only on a controlled host, optionally fail on an elapsed-time regression:
+python3 tools/compare.py results/baseline-cpu0.json results/repeat-cpu0.json --max-regression-percent 10
+```
+
+Comparison refuses changed source, binaries, tools, configuration or recorded
+host metadata. This intentionally supports same-build repeatability checks first;
+compiler/engine changes need a separately reviewed comparison policy. Shared CI
+runners have no automatic timing threshold. Frequency, temperature and background
+load are not controlled by this harness. Pinning a logical CPU does not prove its
+P/E core class or stabilize frequency. A QEMU/native ratio below one is allowed:
+compiler lowering and branch behavior can differ and require disassembly review.
+
+## Research
+
+- [Source audits](../SOURCE-AUDITS.md): evidence, reuse decisions, limitations.
+- [Pinned sources](research/sources.lock.json): revisions and audited file hashes.
+- [Architecture decision](docs/adr/0001-host-independent-core.md): initial boundaries.
+- [Recorded validation](../logs/baseline-evidence.md): actual runs and qualification limits.
+
+Upstream checkouts are ignored research inputs. No third-party translator code
+has been copied into the x8TA implementation. Anathema's historical MIT code and
+Stambha's GPL/mixed components need their notices preserved if later incorporated.

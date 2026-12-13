@@ -1,0 +1,470 @@
+{
+  "schema": 1,
+  "scope": "Linux user-mode TCG, scalar C workload equivalence; no full-system MMU",
+  "timestamp_utc": "2026-12-13T21:23:12Z",
+  "host": {
+    "kernel": "7.3.6-arch1-1",
+    "architecture": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) Ultra X7 358H",
+    "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdt_a rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni lass fred lam wbnoinvd dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid bus_lock_detect movdiri movdir64b fsrm md_clear serialize arch_lbr ibt flush_l1d arch_capabilities",
+    "governors": [
+      "powersave"
+    ],
+    "affinity": [
+      0
+    ],
+    "logical_cpus": 16
+  },
+  "iterations": 20000000,
+  "repeats": 7,
+  "seed": 1311768467463790320,
+  "warmup_iterations": 4096,
+  "correctness_checks": 96,
+  "tools": {
+    "clang": {
+      "path": "/usr/bin/clang",
+      "sha256": "ff89ab5fa1c49c203cd4eb4fd61acab7672fd34cd8d33762542c1e1218b4f298",
+      "version": "clang version 23.1.5"
+    },
+    "linker": {
+      "path": "${X8TA_ROOT}/.tools/root/usr/bin/ld.lld",
+      "sha256": "12773ef1123eaeaf5a21d2e6384f1f75809c185b419abd852a7bb0ce8dc5023b",
+      "version": "LLD 23.1.4 (compatible with GNU linkers)"
+    },
+    "qemu": {
+      "path": "${X8TA_ROOT}/.tools/root/usr/bin/qemu-aarch64",
+      "sha256": "52edc34033807d9ece92b32d4c5ef79cd18cc931165ff21a4b8d01f7d049c524",
+      "version": "qemu-aarch64 version 11.1.4"
+    }
+  },
+  "sources": {
+    "bench/kernel.c": "68a2ae74fec284972b18641b131f32a7ec49ea8807e0e21515a3d24efbf78406",
+    "bench/kernel.h": "3ad7d46122743d709319c36ac0c5ab1cea1971d72497d36a092e7606a426c9a1",
+    "bench/linux.c": "77861addb90b6845b55a144fae90447249ec25da1ee7daa9e04df4e2fb0e50a2",
+    "bench/start_aarch64.S": "d4947c7d60807853229c11cd2576c5224a9758e1d21ae7292bcbe73b5dca843d",
+    "bench/start_x86_64.S": "86be28d89598b6169eac44f7d2db0e7ed266751a71a3a650c7e0378a304cf11f",
+    "tools/baseline.py": "0657c2fa9b24f77c73d4aba81b87555e72cb30154e2c5d8ebad39b7f90aa1515"
+  },
+  "binaries": {
+    "x86_64": "0dafa03b630cba8f14f40ba75aca42d6c76bbba3d1ba2e7f91d49a26b6d0bc7e",
+    "aarch64": "f2809b7514dbfcd9de890c72784657b6ff4257f434f07acc8a71b034102575b6"
+  },
+  "build_commands": [
+    [
+      "/usr/bin/clang",
+      "--target=x86_64-linux-gnu",
+      "-march=x86-64-v2",
+      "-O2",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-fno-vectorize",
+      "-fno-slp-vectorize",
+      "-fno-unroll-loops",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "${X8TA_ROOT}/bench/kernel.c",
+      "-o",
+      "${X8TA_ROOT}/build/x86_64-kernel.o"
+    ],
+    [
+      "/usr/bin/clang",
+      "--target=x86_64-linux-gnu",
+      "-march=x86-64-v2",
+      "-O2",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-fno-vectorize",
+      "-fno-slp-vectorize",
+      "-fno-unroll-loops",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "${X8TA_ROOT}/bench/linux.c",
+      "-o",
+      "${X8TA_ROOT}/build/x86_64-linux.o"
+    ],
+    [
+      "/usr/bin/clang",
+      "--target=x86_64-linux-gnu",
+      "-march=x86-64-v2",
+      "-c",
+      "${X8TA_ROOT}/bench/start_x86_64.S",
+      "-o",
+      "${X8TA_ROOT}/build/x86_64-start_x86_64.o"
+    ],
+    [
+      "${X8TA_ROOT}/.tools/root/usr/bin/ld.lld",
+      "-static",
+      "-e",
+      "_start",
+      "--build-id=none",
+      "-o",
+      "${X8TA_ROOT}/build/x86_64",
+      "${X8TA_ROOT}/build/x86_64-kernel.o",
+      "${X8TA_ROOT}/build/x86_64-linux.o",
+      "${X8TA_ROOT}/build/x86_64-start_x86_64.o"
+    ],
+    [
+      "/usr/bin/clang",
+      "--target=aarch64-linux-gnu",
+      "-march=armv8-a",
+      "-O2",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-fno-vectorize",
+      "-fno-slp-vectorize",
+      "-fno-unroll-loops",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "${X8TA_ROOT}/bench/kernel.c",
+      "-o",
+      "${X8TA_ROOT}/build/aarch64-kernel.o"
+    ],
+    [
+      "/usr/bin/clang",
+      "--target=aarch64-linux-gnu",
+      "-march=armv8-a",
+      "-O2",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-fno-vectorize",
+      "-fno-slp-vectorize",
+      "-fno-unroll-loops",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "${X8TA_ROOT}/bench/linux.c",
+      "-o",
+      "${X8TA_ROOT}/build/aarch64-linux.o"
+    ],
+    [
+      "/usr/bin/clang",
+      "--target=aarch64-linux-gnu",
+      "-march=armv8-a",
+      "-c",
+      "${X8TA_ROOT}/bench/start_aarch64.S",
+      "-o",
+      "${X8TA_ROOT}/build/aarch64-start_aarch64.o"
+    ],
+    [
+      "${X8TA_ROOT}/.tools/root/usr/bin/ld.lld",
+      "-static",
+      "-e",
+      "_start",
+      "--build-id=none",
+      "-o",
+      "${X8TA_ROOT}/build/aarch64",
+      "${X8TA_ROOT}/build/aarch64-kernel.o",
+      "${X8TA_ROOT}/build/aarch64-linux.o",
+      "${X8TA_ROOT}/build/aarch64-start_aarch64.o"
+    ]
+  ],
+  "execution_commands": {
+    "native": [
+      "${X8TA_ROOT}/build/x86_64"
+    ],
+    "qemu_tcg_user": [
+      "${X8TA_ROOT}/.tools/root/usr/bin/qemu-aarch64",
+      "-cpu",
+      "max",
+      "${X8TA_ROOT}/build/aarch64"
+    ]
+  },
+  "samples": {
+    "integer": {
+      "native": [
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 46735284,
+          "process_wall_ns": 48191814
+        },
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 48881963,
+          "process_wall_ns": 50625525
+        },
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 50316376,
+          "process_wall_ns": 51968619
+        },
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 47753218,
+          "process_wall_ns": 49657038
+        },
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 46664890,
+          "process_wall_ns": 48379894
+        },
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 41340835,
+          "process_wall_ns": 43109081
+        },
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 41893043,
+          "process_wall_ns": 43773209
+        }
+      ],
+      "qemu_tcg_user": [
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 89122936,
+          "process_wall_ns": 97801939
+        },
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 102484974,
+          "process_wall_ns": 111578189
+        },
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 87303993,
+          "process_wall_ns": 95832791
+        },
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 87426419,
+          "process_wall_ns": 96962230
+        },
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 79366608,
+          "process_wall_ns": 88041707
+        },
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 74258040,
+          "process_wall_ns": 82604062
+        },
+        {
+          "checksum": "2a7be1bb5ef11f43",
+          "elapsed_ns": 74188800,
+          "process_wall_ns": 82794881
+        }
+      ]
+    },
+    "control": {
+      "native": [
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 97986013,
+          "process_wall_ns": 99568945
+        },
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 99647208,
+          "process_wall_ns": 101441085
+        },
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 96677784,
+          "process_wall_ns": 98299606
+        },
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 93933126,
+          "process_wall_ns": 95548405
+        },
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 96541282,
+          "process_wall_ns": 98137331
+        },
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 92257574,
+          "process_wall_ns": 94087891
+        },
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 89305957,
+          "process_wall_ns": 90850414
+        }
+      ],
+      "qemu_tcg_user": [
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 67991925,
+          "process_wall_ns": 75940826
+        },
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 69048261,
+          "process_wall_ns": 76861810
+        },
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 65176543,
+          "process_wall_ns": 73191039
+        },
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 63865921,
+          "process_wall_ns": 71569529
+        },
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 67779426,
+          "process_wall_ns": 75319380
+        },
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 62773448,
+          "process_wall_ns": 70548907
+        },
+        {
+          "checksum": "4822fe7c1e2c09f4",
+          "elapsed_ns": 63575656,
+          "process_wall_ns": 70693369
+        }
+      ]
+    },
+    "memory64k": {
+      "native": [
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 37213493,
+          "process_wall_ns": 38932664
+        },
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 36267238,
+          "process_wall_ns": 37861962
+        },
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 36129503,
+          "process_wall_ns": 37862333
+        },
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 35645037,
+          "process_wall_ns": 37266183
+        },
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 35606494,
+          "process_wall_ns": 37226817
+        },
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 38076236,
+          "process_wall_ns": 39894205
+        },
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 48317160,
+          "process_wall_ns": 50105030
+        }
+      ],
+      "qemu_tcg_user": [
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 83152270,
+          "process_wall_ns": 90971500
+        },
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 81248479,
+          "process_wall_ns": 88948347
+        },
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 80217235,
+          "process_wall_ns": 87354121
+        },
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 80400519,
+          "process_wall_ns": 88161425
+        },
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 81089296,
+          "process_wall_ns": 88318475
+        },
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 80426063,
+          "process_wall_ns": 87727160
+        },
+        {
+          "checksum": "a49da5fa59d6e3e0",
+          "elapsed_ns": 120061488,
+          "process_wall_ns": 128739284
+        }
+      ]
+    }
+  },
+  "summary": {
+    "integer": {
+      "native": {
+        "median_ns": 46735284,
+        "min_ns": 41340835,
+        "max_ns": 50316376,
+        "mad_ns": 2146679,
+        "iterations_per_second": 427942194.5954153
+      },
+      "qemu_tcg_user": {
+        "median_ns": 87303993,
+        "min_ns": 74188800,
+        "max_ns": 102484974,
+        "mad_ns": 7937385,
+        "iterations_per_second": 229084596.3941191
+      },
+      "qemu_slowdown_vs_native": 1.8680531180681388
+    },
+    "control": {
+      "native": {
+        "median_ns": 96541282,
+        "min_ns": 89305957,
+        "max_ns": 99647208,
+        "mad_ns": 2608156,
+        "iterations_per_second": 207165262.21394077
+      },
+      "qemu_tcg_user": {
+        "median_ns": 65176543,
+        "min_ns": 62773448,
+        "max_ns": 69048261,
+        "mad_ns": 2403095,
+        "iterations_per_second": 306858864.85265106
+      },
+      "qemu_slowdown_vs_native": 0.6751157810396593
+    },
+    "memory64k": {
+      "native": {
+        "median_ns": 36267238,
+        "min_ns": 35606494,
+        "max_ns": 48317160,
+        "mad_ns": 660744,
+        "iterations_per_second": 551461900.6829249
+      },
+      "qemu_tcg_user": {
+        "median_ns": 81089296,
+        "min_ns": 80217235,
+        "max_ns": 120061488,
+        "mad_ns": 688777,
+        "iterations_per_second": 246641677.58960444
+      },
+      "qemu_slowdown_vs_native": 2.235882864860015
+    }
+  },
+  "publication": {
+    "original_record_sha256": "cf29b5f2c2c57997ab4531e31080332cc4c5bae87b6662976b42e5ab3e0d803c",
+    "transformation": "Replaced the absolute local x8TA workspace prefix with ${X8TA_ROOT}; samples, measurements and source/binary hashes unchanged. Harness source is included under x8TA/."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "repositories": [
+    {
+      "name": "anathema-current",
+      "path": "research/upstream/anathema",
+      "origin": "https://github.com/riftaway7-code/anathema.git",
+      "commit": "ddc5a3d319944a8a7e81984ade7b32230666ba06",
+      "files": {
+        "README.md": "e7a24e06fd97aa59a3ef05e48eaaee8b6ff30417bd16d7ef980f2902e81fab58"
+      }
+    },
+    {
+      "name": "anathema-arm64",
+      "path": "research/upstream/anathema-arm64",
+      "origin": "https://github.com/riftaway7-code/anathema.git",
+      "commit": "0a3efff6ce280c1095d91739d16e1de98e3af292",
+      "files": {
+        "LICENSE": "a1f2c3ae8c870e7d378a645953f75e438c5a202e81d03ad184c315ccdb39958c",
+        "crates/anathema-rt/src/vm.rs": "d9ea26bb38a0d9a97f7b5c6d57b36ed39e510bf419aee8c395787da0a64ed57c",
+        "crates/anathema-rt/src/mmu.rs": "901a39f5088da1ebcb39225cb832b93740accf0b44950f3063834eef02390fbc",
+        "crates/anathema-xlat/src/bin/xlat-bench.rs": "de81dc32ecd999f0d0e854c5927126fc2a385b088c13d3f5954af0829fb64f20",
+        "crates/anathema-xlat/src/decode/simd.rs": "82231c050cc2aa761113eb1eb2ad38ae342a4dc21b6205146023dbbe880eeda4",
+        "crates/anathema-xlat/src/decode.rs": "53744c2cd460234fdac87708d1e9632ca7e677a4606d49e40349e114713e738d",
+        "crates/anathema-xlat/src/fx.rs": "a570a0dd1b4b0071f333827c723fa98e1fac66894f43935739fa76d3c86ad341",
+        "crates/anathema-xlat/src/lib.rs": "29152e67eb7df0e761f1deed55cd1f4a349532eea4eae005701ccf9f82c52709",
+        "crates/anathema-xlat/src/oracle.rs": "146d4ef533c464f0f58e8d3e605f1543c5565509653a07ecbce33a84800b2085",
+        "crates/anathema-xlat/src/run.rs": "482a19090639b2d68a54ceba8990e2cab138594629eeb3c68d743591ff09ad87",
+        "crates/anathema-xlat/src/trans/memops.rs": "fd06ed403030c7398eebcf6f42250cd61b07914d1697fda2913f9f9c69b75d3d",
+        "crates/anathema-xlat/src/trans/vec.rs": "1381cf9a04cdcc3dbfe018cf1fd1f6f5d6cf76df6ac533f8b49be2c2e830d4ba",
+        "crates/anathema-xlat/src/trans.rs": "ff59d028b168274131043194789e74e9a5341e1472f00bd5d6ec11f746e4a0a1",
+        "crates/anathema-xlat/src/x86.rs": "b1c07818736d646f524b04a4c57a2568503bd073fb22fcb24b9971d825911a47",
+        "crates/anathema-xlat/tests/decode_emit.rs": "edbcf1f0cdba37f14e42bcb7c61a55c6b0000d3683a4c45b66830ebaea84cc1f",
+        "crates/anathema-xlat/tests/diff.rs": "7b7032e070d47208ba8ba93cb8169b1b59c9e9b29ecf882d59ad6996ecdbab0b"
+      }
+    },
+    {
+      "name": "stambha",
+      "path": "research/upstream/stambha",
+      "origin": "https://github.com/garvitsurana271/stambha.git",
+      "commit": "9ba551af1a8206571471a7ae3bd91ca6016eeed6",
+      "files": {
+        "NOTICE": "e37dac808ea196380f7be4e304fec928fad763e29b6531619714bcb8d1daeba8",
+        "crates/stela-compiler/src/lib.rs": "c48341e3bca45e5a32e0ff48340c12b1eeaaa26a93d50f873e3be49b25c1fa97",
+        "crates/stela-compiler/src/x86_64/region.rs": "050c9d17e940e42372c1e3813eec0ee3f7dcec0eeb2e2eb725032e5cc5728b58",
+        "crates/stela-compiler/src/x86_64/region/analysis.rs": "1460abc5dfa3153470b2214d66115f3f3b323f72d1efd2796d06ad40ba205b4b",
+        "crates/stela-engine/src/machine/engine/boundary.rs": "8f72be2c9d06b16bb756383ebd4e29f5e4eaf55b954d300d075eef359fdfb400",
+        "crates/stela-boot/src/engine/host.rs": "044568265ec4fd486da662bbcc08f42ff60311bd72dbcefcd871acf1ea2bd00b",
+        "crates/stela-engine/src/machine/mmu/shadow.rs": "281916988c8f7e84fa36509195a338e8c130ea7d652f9b60be21e6e4f1d226ec",
+        "crates/stela-engine/src/machine/engine/tier2.rs": "fe2df5f419760354b15efb03f32a7639956db0f7fb2fae12d1d26c4a9883f184",
+        "crates/stela-engine/src/machine/engine/tier2_check.rs": "78b36b26562e9be079560c596979de28c9b43423458f094aacea3b30e5b3b64d",
+        "crates/stela-engine/src/machine/engine/tlbi_keep.rs": "2b34d877d2892963c5e575431007cc64ba6bc4f9b81e7cbfd8e1edc3e4bcb0ad",
+        "crates/stela-engine/src/execution/platform/freestanding.rs": "f4f1941475addf11a5bf86b31ab1927471dc156ff6cbc412cb99c17e6acfb786"
+      }
+    }
+  ],
+  "original_translator": {
+    "commit": "5490dc2cb5aeb5dc941bea35d8f5f19a11c3bf19",
+    "path": "crates/anathema-xlat/src/trans.rs",
+    "sha256": "40f1c7cea8eb1c824d8f7555165cf89893206fee32f421fed53be8aedc4d94e0"
+  }
+}

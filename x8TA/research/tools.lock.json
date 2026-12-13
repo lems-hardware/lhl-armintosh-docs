@@ -1,0 +1,20 @@
+[
+  {
+    "name": "qemu-user",
+    "version": "11.1.4-1",
+    "sha256": "86f8b8daf63e283c84584d8d2e837abce35512d85f7803b0617ee905513b23fc",
+    "verification": "matches installed pacman extra repository database SHA256SUM"
+  },
+  {
+    "name": "capstone",
+    "version": "5.0.9-1",
+    "sha256": "76fc16318206289010c1be7977c94d3ee0b48408d5fe3e558c05615a703aa1f5",
+    "verification": "matches installed pacman extra repository database SHA256SUM"
+  },
+  {
+    "name": "lld",
+    "version": "23.1.4-1",
+    "sha256": "ee0d30ba61239e72c07176f936e16d77f65857d22d2b9d9a7c03c58e9d8a5a40",
+    "verification": "local cached archive; digest recorded, not revalidated against current repository version"
+  }
+]

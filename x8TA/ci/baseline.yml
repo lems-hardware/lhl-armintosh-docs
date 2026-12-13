@@ -1,0 +1,17 @@
+name: baseline-correctness
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: x8TA
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang lld qemu-user
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 tools/baseline.py --iterations 100000 --repeats 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline-evidence
+          path: x8TA/results/latest.json

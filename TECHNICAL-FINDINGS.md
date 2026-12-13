@@ -1,0 +1,70 @@
+# Framework Laptop 13 Pro Armintosh technical findings
+
+Coverage: initial research and x8TA baseline work through December 13, 2026.
+Evidence: [source audits](SOURCE-AUDITS.md), [research log](logs/research-log.md), and [baseline record](logs/baseline-evidence.md).
+
+## Summary
+
+The project investigates ARM64-to-x86-64 translation as a path to running ARM macOS on PC hardware without Intel macOS dependencies. x8TA is the execution/translation subsystem; the surrounding project also needs a boot path, devices and graphics.
+
+The implemented work is currently a Linux baseline harness, not a translator. It compares equivalent C workloads compiled for x86 and ARM against a Python model and records performance under native execution and QEMU user-mode TCG. The upstream source review is static; neither upstream Rust suite was executed.
+
+## 1. Anathema's implementation changed direction
+
+Current Anathema revision `ddc5a3d319944a8a7e81984ade7b32230666ba06` describes booting an Intel kernel and using Intel shared-cache components, with selected ARM userspace recompiled. That route does not meet this project's independence requirement.
+
+The original ARM translator introduction (`5490dc2cb5aeb5dc941bea35d8f5f19a11c3bf19`) and the last tree before removal (`0a3efff6ce280c1095d91739d16e1de98e3af292`) were recovered separately. Findings about those components must not be attributed to the current Intel boot pipeline.
+
+The historical decoder, x86 emitter and oracle generator are candidate reusable components. Its runtime's exit-per-memory-access configuration is a useful reference but unsuitable as the intended fast path. Its PAC lowering and limited compared FP state do not establish complete ARM64e behavior. Reuse remains undecided.
+
+The historical differential test continues after oracle errors and asserts only that mismatch count is zero. x8TA should instead fail on infrastructure errors and enforce minimum successful coverage. This is a source-level acceptance-condition finding, not an upstream failure reproduced here.
+
+## 2. Stambha already contains major optimization mechanisms
+
+Revision `9ba551af1a8206571471a7ae3bd91ca6016eeed6` includes a custom compiler, guest execution engine and bare-metal host implementation. The host has shadow page-table views, demand fills, PCID/context retention and targeted invalidation. The compiler keeps values in registers within regions and has hot-superblock tiering.
+
+Consequently, "add shadow paging" or "keep registers in host registers" is not yet a new proposal. More specific candidates are persistent optimized-tier translations, broader eligible regions and reducing state synchronization at compatible exits. The audit documents boundaries that make these plausible investigations; no improvement was benchmarked.
+
+The optimizing tier's sampled comparison against tier 1 excludes memory-writing and faulting cases. Independent instruction and exception tests remain necessary because two tiers can share semantic errors.
+
+## 3. Memory virtualization papers inform the design
+
+Poletaev et al. move ordinary data address translation from QEMU's software lookup into host mappings populated on faults. Their implementation assumes a reduced guest address range and retains contexts to reduce mapping maintenance. In Table 1, numeric sort reaches 2.71x baseline performance, multithreaded compression 2.18x and overall Nbench 1.63x; boot throughput drops to 0.85x. These are Linux/QEMU results, not predictions for XNU.
+
+Captive shows how control of the execution environment and page tables can improve full-system DBT. Its execution engine runs inside a host VM; those results do not establish that eliminating a host OS automatically improves performance.
+
+BTMMU includes a proposed hardware extension and cannot be adopted wholesale as a software-only solution on this laptop. Lasagne and Arancini provide concurrency and hybrid-compilation ideas, but their strong-to-weak memory-model work differs from ARM-to-x86. EXAMINER is relevant to independent correctness testing. See the [bibliography](research/papers.md).
+
+## 4. Initial baseline and its limits
+
+The harness compiles the same source with Clang, scalar optimization settings, x86-64-v2 and ARMv8-A targets. Output checksums are checked against a Python model over four seeds, four iteration counts and three workloads, on each backend: 96 comparisons.
+
+The recorded performance trial uses seven samples, 20 million iterations per workload, a 4096-iteration warmup and logical CPU 0 affinity. The host governor remains powersave, and temperature and background load are uncontrolled. Native and ARM compiler lowering differ; the control workload demonstrates why source equivalence alone does not isolate translation overhead.
+
+These results establish measurement plumbing and bounded workload correctness. They do not establish instruction coverage, native peak performance, a full-system MMU baseline, x8TA throughput or the feasibility of 75% native performance.
+
+## 5. Initial architecture boundary
+
+The workload implementation has fixed-width integer inputs and no Linux headers or syscalls. Linux entry, read/write and timing are separate. This is a small boundary example, not a portable execution engine.
+
+The future core should own instruction semantics, architectural state, code identity and invalidation obligations. Host adapters should own code mappings/protection, fault delivery, scheduling, clocks and I/O. Explicit FPCR/FPSR, memory access classes and precise recovery must precede a permanent CPU-state ABI.
+
+The [initial decision record](x8TA/docs/adr/0001-host-independent-core.md) documents this direction. Full-system Linux, multicore, standalone execution and XNU are later qualification gates. OpenCore may serve as a launcher, but does not supply the resident CPU/memory execution engine.
+
+## 6. Hardware research reuse
+
+The sibling Intel Hackintosh project provides experience with B390 command submission, memory ownership, synchronization, display transport and BE211 firmware. Its December 12 status still distinguishes actual Metal compositor execution from correct, stable desktop qualification. Those observations belong to the Intel macOS stack.
+
+For Armintosh, potential reuse must be evaluated at source and protocol boundaries: hardware knowledge and fixtures may transfer, while existing x86 kext binaries and Intel macOS frameworks do not satisfy the ARM-only objective. No GPU, network or storage backend is integrated with x8TA.
+
+## 7. Qualification and maintenance requirements
+
+- Record source commits, tool identities, build commands, fixtures, seeds and raw samples.
+- Separate parser/unit tests, instruction execution, full-system behavior and physical-machine observations.
+- Require correct memory effects, flags and precise exceptions before accepting faster code.
+- Test FP rounding, NaNs, subnormals and cumulative exceptions explicitly; arithmetic checksums cannot cover them.
+- Test aliases, permission changes, 16 KiB guest pages, TLB invalidation and self-modifying code before trusting direct mappings.
+- Measure compile time, cache memory and power costs alongside throughput.
+- Keep unsuccessful experiments and rejected architectures in the log, with their evidence.
+
+Initial host tests and baseline records are available. Upstream Rust tests, physical Apple Silicon oracles, an x8TA engine, full-system multicore operation and macOS compatibility remain unperformed.
