@@ -24,6 +24,12 @@ Recorded the three-workload, seven-sample CPU-0 run. The QEMU control workload w
 
 Outcome: baseline plumbing is working. Full-system MMU and an instruction-level oracle are still absent. The CI workflow is included as an inactive template under `x8TA/ci/`; it has not been qualified by a remote run. See [baseline evidence](baseline-evidence.md).
 
+## December 13, 2026 - full-text paper review
+
+Reviewed the locally supplied PDFs of BTMMU, Captive (2016), AArch64 floating-point translation and EXAMINER. Corrected our description of BTMMU: its hardware support was evaluated on a real Loongson 3A4000. Recorded Captive's 32-bit ARMv7-A guest assumption, the floating-point paper's software semantics handling and historical LLVM context, and EXAMINER's A64 coverage and classification of architectural variation.
+
+Outcome: clarified the applicability of each technique to x8TA. No implementation or baseline measurements changed. See [paper findings](../research/papers.md#full-text-findings).
+
 ## Decisions and rejected assumptions
 
 - Current Anathema's Intel component reuse does not meet the ARM-only objective; the historical translator is audited separately.

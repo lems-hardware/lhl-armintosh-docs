@@ -31,9 +31,11 @@ The optimizing tier's sampled comparison against tier 1 excludes memory-writing 
 
 Poletaev et al. move ordinary data address translation from QEMU's software lookup into host mappings populated on faults. Their implementation assumes a reduced guest address range and retains contexts to reduce mapping maintenance. In Table 1, numeric sort reaches 2.71x baseline performance, multithreaded compression 2.18x and overall Nbench 1.63x; boot throughput drops to 0.85x. These are Linux/QEMU results, not predictions for XNU.
 
-Captive shows how control of the execution environment and page tables can improve full-system DBT. Its execution engine runs inside a host VM; those results do not establish that eliminating a host OS automatically improves performance.
+Captive shows how control of the execution environment and page tables can improve full-system DBT. The 2016 implementation uses a 32-bit ARMv7-A guest on an x86-64 host through KVM/Intel VT; its address-space assumptions differ from ARM64 macOS. Its execution engine runs inside a host VM. The 2020 paper is the closer ARM64 reference.
 
-BTMMU includes a proposed hardware extension and cannot be adopted wholesale as a software-only solution on this laptop. Lasagne and Arancini provide concurrency and hybrid-compilation ideas, but their strong-to-weak memory-model work differs from ARM-to-x86. EXAMINER is relevant to independent correctness testing. See the [bibliography](research/papers.md).
+BTMMU was evaluated on real Loongson 3A4000 hardware with Dual-TLB support. Its MID-tagged address spaces and dedicated exception entrances cannot be adopted wholesale as a software-only solution on Panther Lake. Lasagne and Arancini provide concurrency and hybrid-compilation ideas, but their strong-to-weak memory-model work differs from ARM-to-x86.
+
+The AArch64 floating-point paper uses software handling alongside LLVM translation for important FP semantics; its LLVM limitations describe the 2019 toolchain. EXAMINER covers A64 as well as A32/Thumb and uses specification-driven test generation with register, memory, status and signal comparisons. It distinguishes emulator defects from architecturally permitted variation. See the [full-text notes and bibliography](research/papers.md).
 
 ## 4. Initial baseline and its limits
 

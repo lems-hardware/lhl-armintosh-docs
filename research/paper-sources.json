@@ -1,0 +1,32 @@
+{
+  "papers": [
+    {
+      "doi": "10.1145/3453933.3454015",
+      "filename": "3453933.3454015.pdf",
+      "sha256": "afa93ae1ebb603245b4c030785226a286f95fd53b196471f54a56c31546be24b",
+      "access": "local full PDF; not redistributed",
+      "review_date": "2026-12-13"
+    },
+    {
+      "doi": "10.1145/2996798",
+      "filename": "2996798.pdf",
+      "sha256": "61a7662c9712be4c15fd14dc1b8a679d2db7035eb64ec512e7814d51cac9fdec",
+      "access": "local full PDF; not redistributed",
+      "review_date": "2026-12-13"
+    },
+    {
+      "doi": "10.1145/3339186.3339192",
+      "filename": "3339186.3339192.pdf",
+      "sha256": "5bdc7d89abfc0414d5b1627a22cefbc49ea1f96621028e939c5a62516ec8c8bd",
+      "access": "local full PDF; not redistributed",
+      "review_date": "2026-12-13"
+    },
+    {
+      "doi": "10.1145/3503222.3507736",
+      "filename": "3503222.3507736.pdf",
+      "sha256": "8dc37b1d885858360aa15dd9e823e442a5d32a4a8cb3bccd51648a93065cb9ba",
+      "access": "local full PDF; not redistributed",
+      "review_date": "2026-12-13"
+    }
+  ]
+}
