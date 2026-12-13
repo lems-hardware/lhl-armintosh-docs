@@ -2,7 +2,7 @@
 
 Research into running **ARM64 software, eventually ARM64 macOS, on x86-64 hardware**, using the Framework Laptop 13 Pro as the target platform.
 
-**x8TA is the translation subsystem within this repository.** Its initial work covers source audits, execution architecture and a Linux-hosted correctness/performance harness. The wider Armintosh project will also need a boot environment, platform devices and hardware backends.
+**x8TA is the translation subsystem within this repository.** Its initial work covers source audits, execution architecture and a Linux-hosted correctness/performance harness. The wider Armintosh project will also need a boot environment, platform devices and hardware backends. I thought I'd just fork a project and go from there, but apparently I'm researching from actual academic papers...
 
 Specs:
 
@@ -29,7 +29,7 @@ The translation direction is **ARM64 to x86-64**. The goal is to retain ARM macO
 | Linux baseline harness | Working in recorded run | Builds static x86-64 and ARM64 ELF workloads from the same C source. |
 | Workload correctness | Verified for bounded fixtures | 96 backend comparisons against an independent Python model. This does not qualify arbitrary ARM instructions. |
 | Baseline performance | Initial measurements recorded | Three workloads, seven samples per backend, 20 million iterations each, logical CPU 0. |
-| Harness regression checks | Working in local tests | Five tests cover output validation and comparison behavior, including deliberate slowdown detection. |
+| Harness regression checks | Working in local tests | Six tests cover output validation and comparison behavior, including deliberate slowdown detection. |
 | CI workflow | Template prepared, not enabled | Covers harness tests and bounded native/QEMU workloads; no timing threshold on shared runners. |
 | Host-independent design | Initial boundary established | Workload logic is separate from Linux entry, I/O and timing. Execution-core portability remains a design objective. |
 | x8TA translator / instruction oracle | Not implemented | Decoder/emitter reuse and the IR remain undecided. |
@@ -68,7 +68,7 @@ The [baseline evidence](logs/baseline-evidence.md) records timing scope, hashes,
 - [Source audits](SOURCE-AUDITS.md) - pinned implementation evidence and qualification limits.
 - [Research log](logs/research-log.md) - dated milestones and unsuccessful or superseded approaches.
 - [Baseline evidence](logs/baseline-evidence.md) - actual measurements and validation scope.
-- [Research papers](research/papers.md) - retained bibliography and applicability notes.
+- [Research papers](research/papers.md) - bibliography and applicability notes.
 - [x8TA subsystem](x8TA/README.md) - harness source, commands, architecture decision and development boundaries.
 
 ## Research Priorities
@@ -89,7 +89,7 @@ The existing [lhl-hackintosh-docs](https://github.com/lems-hardware/lhl-hackinto
 
 ## License
 
-Original material in this repository is covered by the [Creative Commons Attribution 4.0 International License](LICENSE), unless otherwise stated. The existing repository license is retained.
+Original material in this repository is covered by the [Creative Commons Attribution 4.0 International License](LICENSE), unless otherwise stated.
 
 Third-party papers, source code and other materials retain their respective licenses. Anathema and Stambha code has been inspected but is not redistributed here. Any future code reuse must preserve the applicable notices and license terms.
 
@@ -106,5 +106,3 @@ Third-party papers, source code and other materials retain their respective lice
 - Tyler Smith's Stela and Garvit Surana's Stambha, with their contributors, for the translation, platform and graphics implementations examined here.
 - The cited researchers for Captive, hardware-assisted MMU work, BTMMU, ARM floating-point translation, EXAMINER, Lasagne and Arancini.
 - QEMU, LLVM/Clang, LLD and Python contributors for the baseline tools.
-
-Side note, retained from the original research entry: I thought I'd just fork a project and go from there, but apparently I'm researching from actual academic papers... man what the heck
