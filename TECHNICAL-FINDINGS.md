@@ -7,7 +7,7 @@ Evidence: [source audits](SOURCE-AUDITS.md), [research log](logs/research-log.md
 
 The project investigates ARM64-to-x86-64 translation as a path to running ARM macOS on PC hardware without Intel macOS dependencies. x8TA is the execution/translation subsystem; the surrounding project also needs a boot path, devices and graphics.
 
-The implemented work is currently a Linux baseline harness, not a translator. It compares equivalent C workloads compiled for x86 and ARM against a Python model and records performance under native execution and QEMU user-mode TCG. The upstream source review is static; neither upstream Rust suite was executed.
+The Linux baseline compares equivalent C workloads compiled for x86 and ARM against a Python model and records native/QEMU user-mode performance. x8TA also has an allocation-free architectural reference and an instruction oracle: 136 bounded programs pass 2,176 full-record comparisons with QEMU, with no skipped cases. Native code generation remains unimplemented. Historical Anathema tests and Stambha compiler tests have been run in isolation; see the [runtime evidence](logs/instruction-evidence.md).
 
 ## 1. Anathema's implementation changed direction
 
@@ -17,7 +17,7 @@ The original ARM translator introduction (`5490dc2cb5aeb5dc941bea35d8f5f19a11c3b
 
 The historical decoder, x86 emitter and oracle generator are candidate reusable components. Its runtime's exit-per-memory-access configuration is a useful reference but unsuitable as the intended fast path. Its PAC lowering and limited compared FP state do not establish complete ARM64e behavior. Reuse remains undecided.
 
-The historical differential test continues after oracle errors and asserts only that mismatch count is zero. For x8TA, oracle infrastructure failures and minimum successful coverage are explicit correctness requirements. This is a source-level acceptance-condition finding, not an upstream failure reproduced here.
+The historical differential test continues after oracle errors and asserts only that mismatch count is zero. For x8TA, oracle infrastructure failures and minimum successful coverage are explicit correctness requirements. The isolated run reproduced skipped oracle cases, translation mismatches and an upstream-ignored absolute-address emitter defect. The smallest mismatch executes PACGA and agrees with the known zero-result lowering. These results support selective qualification rather than adopting the historical translator unchanged.
 
 ## 2. Stambha already contains major optimization mechanisms
 
@@ -25,7 +25,7 @@ Revision `9ba551af1a8206571471a7ae3bd91ca6016eeed6` includes a custom compiler, 
 
 Our audit identified persistent optimized-tier translations, broader eligible regions and reduced state synchronization at compatible exits as areas to investigate. Stambha already implements shadow paging and register retention within regions. We have not benchmarked changes to these paths.
 
-The optimizing tier's sampled comparison against tier 1 excludes memory-writing and faulting cases. Independent instruction and exception tests remain necessary because two tiers can share semantic errors.
+The optimizing tier's sampled comparison against tier 1 excludes memory-writing and faulting cases. Its isolated compiler library suite passed 1,602 tests with 21 ignored. The compiler also has opt-in independent QEMU checks: local SM3 and SM4 runs passed 7,296 and 576 destination-vector comparisons respectively. Broader independent instruction and exception tests remain necessary because models and emitter tiers can share semantic errors.
 
 ## 3. Memory virtualization papers inform the design
 
@@ -47,7 +47,7 @@ These results establish measurement plumbing and bounded workload correctness. T
 
 ## 5. Initial architecture boundary
 
-The workload implementation has fixed-width integer inputs and no Linux headers or syscalls. Linux entry, read/write and timing are separate. This is a small boundary example, not a portable execution engine.
+The workload implementation has fixed-width integer inputs and no Linux headers or syscalls. Linux entry, read/write and timing are separate. The instruction reference now extends that boundary: its `no_std` core has no allocation or OS APIs, and the hosted runner supplies bounded RAM and I/O. Bare-metal compilation and execution remain untested.
 
 Our execution design separates instruction semantics, architectural state, code identity and invalidation obligations from host services. Host adapters handle code mappings/protection, fault delivery, scheduling, clocks and I/O. Explicit FPCR/FPSR, memory access classes and precise recovery must precede a permanent CPU-state ABI.
 
@@ -69,4 +69,4 @@ For Armintosh, potential reuse must be evaluated at source and protocol boundari
 - Measure compile time, cache memory and power costs alongside throughput.
 - Keep unsuccessful experiments and rejected architectures in the log, with their evidence.
 
-Initial host tests and baseline records are available. Upstream Rust tests, physical Apple Silicon oracles, an x8TA engine, full-system multicore operation and macOS compatibility remain unperformed.
+Initial host tests, workload baselines and instruction-state comparisons are recorded. Physical Apple Silicon oracles, x8TA native code generation, full-system multicore operation and macOS compatibility remain unperformed.

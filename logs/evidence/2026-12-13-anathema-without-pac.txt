@@ -1,0 +1,26 @@
+   Compiling anathema-xlat v0.1.0 (<research-root>/research/isolated-anathema/anathema-xlat)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.21s
+     Running tests/diff.rs (x8TA/research/isolated-anathema/anathema-xlat/target/debug/deps/diff-f4b15712e90cf903)
+
+running 7 tests
+test biased ... excluded_pac 2
+cases 500 fails 0 skipped 11
+ok
+test big ... ignored
+test checked ... excluded_pac 0
+cases 500 fails 0 skipped 7
+ok
+test identity_long ... excluded_pac 6
+cases 3000 fails 0 skipped 58
+ok
+test identity_short ... excluded_pac 1
+cases 3000 fails 0 skipped 4
+ok
+test kernel_pins_biased_offset ... excluded_pac 4
+cases 2000 fails 0 skipped 19
+ok
+test kernel_pins_sp_base ... excluded_pac 13
+cases 4000 fails 0 skipped 61
+ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 16.83s

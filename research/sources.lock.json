@@ -50,7 +50,12 @@
         "crates/stela-engine/src/machine/engine/tier2.rs": "fe2df5f419760354b15efb03f32a7639956db0f7fb2fae12d1d26c4a9883f184",
         "crates/stela-engine/src/machine/engine/tier2_check.rs": "78b36b26562e9be079560c596979de28c9b43423458f094aacea3b30e5b3b64d",
         "crates/stela-engine/src/machine/engine/tlbi_keep.rs": "2b34d877d2892963c5e575431007cc64ba6bc4f9b81e7cbfd8e1edc3e4bcb0ad",
-        "crates/stela-engine/src/execution/platform/freestanding.rs": "f4f1941475addf11a5bf86b31ab1927471dc156ff6cbc412cb99c17e6acfb786"
+        "crates/stela-engine/src/execution/platform/freestanding.rs": "f4f1941475addf11a5bf86b31ab1927471dc156ff6cbc412cb99c17e6acfb786",
+        "crates/stela-compiler/Cargo.toml": "170b0506d03d2571018ff3d9ba3374441b01d1eaa8ce9e83a20f2dbba4736f6d",
+        "crates/stela-compiler/build.rs": "e014d3e5cc2800e11e9dbb4eebf8b4900cc6662e22106c48f87ca5fafc4faace",
+        "crates/stela-compiler/src/x86_64/native.rs": "85b2c3c2a8338fddb0bd33fd4ffd2119bafc854699045548670e52e0485904a2",
+        "crates/stela-compiler/src/x86_64/simd/sm3/tests/oracle.rs": "089f7577b8b3a2439807369855b2b00f590d0dcab78de9bd7ef074009d7855b8",
+        "crates/stela-compiler/src/x86_64/simd/sm4/tests/oracle.rs": "72d82e747245a661c575fdbc3eed794d5aad72cc001c17ce25d3d5f39058e4b2"
       }
     }
   ],

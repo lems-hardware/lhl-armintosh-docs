@@ -1,8 +1,9 @@
 # Initial source audits: Anathema and Stambha
 
-Audit date: 2026-12-13. Static source review, not whole-repository verification.
-The upstream Rust test suites and boot images were not built or run: Rust/Cargo
-are not installed in this environment. x8TA harness validation is separate.
+Audit date: 2026-12-13. Source review and bounded local tests, not whole-repository
+verification. Historical Anathema and Stambha compiler tests were run
+in isolated copies using a project-local Rust toolchain. Boot images were not built or run. See the
+[runtime evidence](logs/instruction-evidence.md) for commands, results and limits.
 No macOS files, disk images, firmware, or credentials were downloaded.
 
 ## Revisions and scope
@@ -56,14 +57,21 @@ Primary evidence:
 returns an error, then asserts only that `fails == 0`. Thus this test's acceptance
 condition does not itself require a minimum number of successful oracle cases.
 A broken oracle can reduce effective coverage without failing that assertion.
-This is a static finding; no failure was reproduced in the upstream suite.
+The isolated run also reported skipped oracle cases and translation mismatches.
+The single-instruction reproduction is `PACGA X22, X23, X1`: QEMU returns a
+nonzero signature while the translator returns zero. This agrees with the PAC
+lowering above. A second minimal reproduction confirms PACDB is left unchanged.
+An explicit admission experiment excludes 26 PAC-bearing programs and reports
+12,814 matching cases, with 160 oracle errors left unclassified. This is a bounded
+component result, not qualification of PAC, fault handling or arbitrary programs.
 
 The oracle requires GNU ARM assembler/linker tools and QEMU; failure disassembly
 uses a fixed `/tmp/anx-dis.bin`, which also needs isolation for parallel runners.
 
 Our instruction-testing requirements include preserved seeds and failing binaries, explicit oracle infrastructure failures, and separate accepted/rejected/skipped counts with minimum coverage.
-The current x8TA baseline already fails on backend execution errors, but is a
-workload check rather than an instruction differential harness.
+The x8TA workload baseline fails on backend execution errors. The separate
+instruction oracle now enforces exact record counts and state equality for its
+bounded reference-interpreter slice.
 
 Evidence: [diff tests](https://github.com/summythq/anathema/blob/0a3efff6ce280c1095d91739d16e1de98e3af292/crates/anathema-xlat/tests/diff.rs).
 
@@ -92,6 +100,16 @@ Pinned evidence:
 - [TLBI retention](https://github.com/garvitsurana271/stambha/blob/9ba551af1a8206571471a7ae3bd91ca6016eeed6/crates/stela-engine/src/machine/engine/tlbi_keep.rs)
 - [sampled differential checks](https://github.com/garvitsurana271/stambha/blob/9ba551af1a8206571471a7ae3bd91ca6016eeed6/crates/stela-engine/src/machine/engine/tier2_check.rs)
 - [generic freestanding refusal](https://github.com/garvitsurana271/stambha/blob/9ba551af1a8206571471a7ae3bd91ca6016eeed6/crates/stela-engine/src/execution/platform/freestanding.rs)
+
+### Compiler execution evidence
+
+The isolated compiler library suite passed 1,602 tests, failed none and ignored
+21. Two ignored tests were then executed separately: the opt-in QEMU tests
+passed 7,296 SM3 and 576 SM4
+destination-vector comparisons. Their native recipe/model checks passed too.
+This establishes a small independent correctness result beyond static review;
+it does not qualify general FP/NEON, the engine, shadow paging or the boot host.
+See the [test commands, artifacts and limits](logs/instruction-evidence.md#stambha-compiler).
 
 ## Reuse assessment
 

@@ -1,0 +1,23 @@
+aarch64::floating::integer::half::tests::all_half_conversions_match_quad: test
+aarch64::tests::every_direct_word_skips_every_decoder_before_the_integer_one: test
+block::tests::every_direct_word_skips_the_block_decoders: test
+wkdm::codec::tests::decode_costs_over_distinct_pages: test
+x86_64::amx_routine::tests::routine_costs: test
+x86_64::amx_transfer::tests::amx_transfer_costs: test
+x86_64::block::flag_cost_tests::time_compare_loop: test
+x86_64::block::tests::region_census_of_real_code: test
+x86_64::chain::tests::budget::native_interruption_gate_costs: test
+x86_64::chain::tests::costs::spread_transfer_costs: test
+x86_64::chain::tests::costs::transfer_path_costs: test
+x86_64::chain::tests::paired::paired_and_looked_up_return_costs: test
+x86_64::chain::tests::transfers::scanner_time_on_this_host: test
+x86_64::executed_paths::allocator_bound_census: test
+x86_64::executed_paths::executed_paths_of_real_blocks: test
+x86_64::exit_boundary_tests::device_site_boundary_cost: test
+x86_64::simd::conversion_costs::conversion_costs: test
+x86_64::simd::sm3::tests::oracle::baseline_sm3_matches_stock_aarch64_qemu: test
+x86_64::simd::sm4::tests::costs::sm4_costs: test
+x86_64::simd::sm4::tests::oracle::baseline_and_gfni_sm4_match_stock_aarch64_qemu: test
+x86_64::sve::integer_bits::tests::costs::sve_merge_costs: test
+
+21 tests, 0 benchmarks

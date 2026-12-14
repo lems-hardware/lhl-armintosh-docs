@@ -30,6 +30,16 @@ Reviewed the locally supplied PDFs of BTMMU, Captive (2016), AArch64 floating-po
 
 Outcome: clarified the applicability of each technique to x8TA. No implementation or baseline measurements changed. See [paper findings](../research/papers.md#full-text-findings).
 
+## December 13, 2026 - instruction reference and execution audit
+
+Established a project-local Rust/Cargo 1.99.1 toolchain without changing system packages. Ran the historical Anathema decoder/emitter and differential tests in an isolated crate copy. The ordinary decoder/emitter run passed 22 tests and ignored one; explicitly executing that known ignored emitter test reproduced its absolute-address SIB failure. The differential suite reported five failing tests and skipped oracle cases. Reduced a single-instruction mismatch to PACGA returning zero in the translator while QEMU supplies a signature. Excluding only PACGA still exposed PACDB, reduced separately to a one-instruction no-op mismatch. Excluding all programs decoded as PAC yielded 12,814 matching comparisons, with 26 explicit exclusions and 160 unclassified oracle errors. The translator implementation was unchanged.
+
+Implemented the initial x8TA allocation-free `no_std` architectural reference, bounded Linux RAM adapter and QEMU instruction-state protocol. All 136 programs × 16 states passed: 2,176 comparisons, zero skipped. Nine Python and six Rust tests passed, including deliberate invalid-output cases and load/store failure preservation. FP/vector state is checked for preservation; no FP arithmetic or system-level semantics are admitted.
+
+Stambha's isolated compiler library suite completed with 1,602 passed, zero failed and 21 ignored. Executed two ignored independent QEMU SM3/SM4 checks separately: 7,296 and 576 destination-vector cases passed. The compiler/fingerprint crate sources and selected dependency versions match the pinned upstream inputs.
+
+Outcome: the instruction correctness path is working for the bounded slice. Native code generation, precise guest exceptions, physical Apple Silicon and bare-metal qualification remain open. See [instruction evidence](instruction-evidence.md) and [ADR 0002](../x8TA/docs/adr/0002-reference-state-and-oracle.md).
+
 ## Decisions and rejected assumptions
 
 - Current Anathema's Intel component reuse does not meet the ARM-only objective; the historical translator is audited separately.

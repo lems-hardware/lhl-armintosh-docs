@@ -1,0 +1,6 @@
+
+running 1 test
+SM3_ARM_QEMU_CASES=7296 OUTPUT=<research-root>/research/isolated-stambha/oracle-artifacts/stela-sm3-oracle-4 SOURCE_SHA256=6370546303e821624f3d6d29ccf811f375d16360331a89fb0ca0cc990c870086
+test x86_64::simd::sm3::tests::oracle::baseline_sm3_matches_stock_aarch64_qemu ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1622 filtered out; finished in 0.42s

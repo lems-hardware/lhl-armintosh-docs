@@ -2,7 +2,8 @@
 
 Stage 1 research workspace for an ARM64-to-x86-64 execution engine. The first
 deliverables are pinned source audits and a Linux-hosted baseline harness.
-There is no x8TA translator or macOS integration yet.
+A bounded architectural reference and QEMU instruction oracle are implemented.
+Native code generation and macOS integration remain unimplemented.
 
 ## Run
 
@@ -51,6 +52,37 @@ runners have no automatic timing threshold. Frequency, temperature and backgroun
 load are not controlled by this harness. Pinning a logical CPU does not prove its
 P/E core class or stabilize frequency. A QEMU/native ratio below one is allowed:
 compiler lowering and branch behavior can differ and require disassembly review.
+
+## Instruction correctness
+
+With Rust/Cargo 1.88 or later, Clang, LLD and qemu-aarch64 available:
+
+```sh
+cargo test --locked
+cargo build --locked
+python3 tools/instruction_oracle.py
+```
+
+`--clang`, `--linker`, `--qemu` and `--runner` select explicit tools. The initial
+run passed **136 programs × 16 states = 2,176 comparisons**, with zero skipped
+cases. Nine Python harness tests and six Rust tests passed separately.
+
+`crates/core` is an allocation-free `no_std` reference interpreter. The hosted
+adapter supplies bounded RAM and file I/O. The admitted integer, branch and
+ordinary-RAM slice compares X0–X30, SP, terminal PC, NZCV, preserved FPCR/FPSR,
+all preserved vector registers and 256 RAM bytes. It does not implement FP/NEON,
+PAC, atomics, system instructions or a guest MMU. This is correctness plumbing;
+interpreter throughput is not a prediction of eventual translated performance.
+
+Each backend must return exactly the requested records. Oracle errors and
+length/state mismatches fail the run. Generated ELF/code files, input records
+and the seed manifest remain in `build/instruction-oracle/`; mismatching outputs
+are saved under its `failure/` directory. Reports contain source, tool and binary
+hashes. The output directory is a single-run workspace; use separate checkouts
+for concurrent runs.
+
+See the [state protocol decision](docs/adr/0002-reference-state-and-oracle.md) and
+[instruction evidence](../logs/instruction-evidence.md) for admission and limits.
 
 ## Research
 

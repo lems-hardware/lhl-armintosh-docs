@@ -1,0 +1,146 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests/diff.rs (x8TA/research/isolated-anathema/anathema-xlat/target/debug/deps/diff-f4b15712e90cf903)
+
+running 7 tests
+test biased ... words [9c000005, 381fa39c, 6b8b273e, 7a0c0322, 9add314f, 4e051db4]
+case 157 MISMATCH
+
+x15: oracle 0x6833a6a500000000 native 0x0
+
+init: [80000000, 0, 80000000, 7fffffff, 7fffffff, 8000000000000000, 7fffffffffffffff, ffffffff, ffffffffffffffff, 200000000, 7fffffff, fa, 8000000, 80000000, 3f, f6, ffffffffffffff2d, ffffffff, b3, 7fffffffffffffff, 7f, 7fffffff, ffffffffffffffff, ffffffffffffffff, 0, 7fffffff, 3, b, 10008000, 71, 400000000001] sp 3b38be62a3265bca nzcv d
+words [720187ca, 28df2380, 9ac532c8, 9126e8c7, 2ead1f9d, ab8eedeb]
+case 289 MISMATCH
+
+x8: oracle 0xc2997e4100000000 native 0x0
+
+init: [7fffffffffffffff, 8000000000000000, 1, 7fffffffffffffff, fffffffffffffff0, 1, 7fffffff, 80000000, 1, 20000000000000, 1, 8000000000000000, 10001, ffffffff, ffffffff, 0, 1000, 80001, ffffffff, 7fffffffffffffff, ffffffff, a4d315053fa853b7, 8000000000000, ffffffffffffffff, ffffffffffffff1a, 62, 1, 54, 10008000, 1, 4000000001] sp ffffffffffffff1e nzcv 8
+cases 500 fails 2 skipped 11
+
+thread 'biased' (39) panicked at tests/diff.rs:63:5:
+assertion `left == right` failed
+  left: 2
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test big ... ignored
+test checked ... cases 500 fails 0 skipped 7
+ok
+test identity_long ... words [6b302217, aafc696a, 4b547706, 9ac730c6, 7a487081, f885219d, 78d82387, 722c4b7e, 8a074d5a, 117a3ea4]
+case 1271 MISMATCH
+
+x6: oracle 0x37c026d00000000 native 0x0
+
+init: [30, 7fffffff, ffffffffffffffc5, ffffffffffffffff, 7fffffff, 7fffffffffffffff, ffffffff, 10, 3ffffff, 7, 1000000000000001, 92c7633297b578a0, 9e5131eda51d04c3, ffffffffffffff09, 10000000000001, ffffffffffffffef, 0, 4000000000001, 8000000000000000, 800001, 0, ce14af37fb6d83d3, 88547e828fa4088a, 3f, ffffffffffff, 8000000000000000, 7fffffff, 1d, 10008000, 54, 100000000000000] sp 800000000000001 nzcv 3
+words [6ee71fa8, 7a4a6308, 513954a1, fa15013d, b88ca79e, 0e1e3ca9, 0a8f3817, 1e331a30, eb1eefe5, 1987939e, f2b4fe9e, 9ac430c6]
+case 1489 MISMATCH
+
+x6: oracle 0x818a989d00000000 native 0x0
+
+init: [1, 41, 8000000000000000, 7fffffff, 80000000, 80000000, 401, 1, 7fffffffffffffff, ffffffffffffff21, 20000000000001, 8000000000000000, ffffffff, 100000000000, 7fffffff, ffffffffffffff39, ffffffffffffffff, 0, ffffffffffffffab, b6, 1, 1, ffffffff, ffffffffffffff0e, ffffffff, ffffffffffffff34, f6, 34, 10008000, ffffffffffffffff, 40000000000001] sp 8000000000000000 nzcv 1
+words [ab58bb75, 1e3021e8, 9ac63009, 5400002e, da8fb33d, 785b6f9f, 8b479f27, f2569680]
+case 2417 MISMATCH
+
+x9: oracle 0x2807a22800000000 native 0x0
+
+init: [ffffffffffffff96, 1, 29780c85a44ee2dc, 7fffffffffffffff, ffffffff, 1fffffffffffffff, 8000000000000000, 80000000, 0, ffffffffffffffff, 2bfca330e356ed3, ffffffffffffffca, 0, 20000000000, ff, 400000, fffffffffffffff5, 80000000, 88, 1, 7fffffff, 3fffffffffffff, 1, 80001, 0, 80000000, 20000, 15, 10008000, 2000000000000000, 1] sp ffffffffffffffff nzcv 0
+words [8b0eafec, 1f45002e, 0aa72c46, 0eb11e68, 4eed8550, b87beb94, 1e263be3, 5400004a, 2a166f8e, 9ad23043]
+case 2562 MISMATCH
+
+x3: oracle 0x54b2741d00000000 native 0x0
+
+init: [1ffffffff, 7ffffffffff, c123f46438817915, 8000, 6c71b7f65806de86, ffffffff, 7fffffffffffffff, b855f80133126bcb, ffffffffffffffff, 80000000, 1, 80000001, 80000000, 7fffffffffffffff, 0, ffffffff, 1, 3c3e2e31b3d834c4, ffffffff, ffffffff, 7fffffffffffffff, d4, 7ffffff, d7011e42a0baa7ce, ffffffffffffffff, 8000000001, 8a4a1382f1e0b688, 7f, 10008000, 1, ffffffffffffff34] sp 80000000 nzcv 2
+cases 3000 fails 4 skipped 59
+
+thread 'identity_long' (121) panicked at tests/diff.rs:63:5:
+assertion `left == right` failed
+  left: 4
+ right: 0
+FAILED
+test identity_short ... words [9ac132f6]
+case 715 MISMATCH
+
+x22: oracle 0xb3feab9400000000 native 0x0
+
+init: [ffffffffffffffff, 1, 7fffffffffffffff, 1, 80000000, 80000001, 5, 7fffffffffffffff, 1, ffffffff, 20000, 0, ffffffff, ffffffff, 1, ffffffffffffff19, 1, 8000000000000000, a9, ffffffff, 10000000001, ffffffffffffffff, 200001, 8000000000000000, 4488e42fed04e7b, 80000000, 7fffffffffffffff, 45, 10008000, 200000000000001, ffffffff] sp 77 nzcv 0
+cases 3000 fails 1 skipped 4
+
+thread 'identity_short' (265) panicked at tests/diff.rs:63:5:
+assertion `left == right` failed
+  left: 1
+ right: 0
+FAILED
+test kernel_pins_biased_offset ... words [0e050e8f, 0ea686e8, 9acf326b, 78d6a3f3, d24691b6, 1e721005, 7a586b28, 3c7b7be8]
+case 281 MISMATCH
+
+x11: oracle 0x84eeb02100000000 native 0x0
+
+init: [3fffffffff, 1ffffffffffffff, 1, 1, 3ffffff, ffffffffffffffff, 0, 80000000, ffffffff, ffffffffffffffff, dc, 7fffffffffffffff, 7fffffff, 40000001, 7fffffffffffffff, ffffffff, 4, 7fffffffffffffff, ffffffffffffff29, 4e, 80000000, 8000000000000000, 800000000001, 7fffffffffffffff, de, ffffffffffffff60, 80000000, 52, 10008000, 0, ffffffff] sp 10008000 nzcv c
+words [1155bbd5, 1a844318, 68f40beb, 1f2f5e69, 7141dfc9, 2a7b6c94, 91112fa3, 4e1d1cb6, 9ac03245]
+case 399 MISMATCH
+
+x5: oracle 0xa97c550200000000 native 0x0
+
+init: [100001, 8000000000000000, ffffffffffffff65, 80000000, 7fffffffffffffff, 1, 8000000000000000, 0, 12, ffffffff, c754a45ab90c8058, 252b11dccf6b9b0, d6bc502d31e0c734, bbacdd9c167ebf1c, 80000000, 80000000, 0, 800000001, 7fffffffffffffff, 3fff, 1001, ffffffffffffff45, ffffffffffffffff, 3ffffffffff, 1, ffffffffffffff10, ffffffffffffffff, 5e, 10008000, ffffffffffffff05, 8000000000000000] sp 10008000 nzcv c
+cases 2000 fails 2 skipped 19
+
+thread 'kernel_pins_biased_offset' (296) panicked at tests/diff.rs:63:5:
+assertion `left == right` failed
+  left: 2
+ right: 0
+FAILED
+test kernel_pins_sp_base ... words [aaea9703, 7a4ca00d, ead9aa68, 1e242148, 9ac83255, 1ac55932]
+case 549 MISMATCH
+
+x21: oracle 0x8ab19da800000000 native 0x0
+
+init: [0, 7fffffff, 80000000, ffffffff, fa, cee182a27a38a47a, 40000000001, ffffffff, 22, 7fffffffffffffff, ffffffff, 7fffffff, 2045d6ff9b7156ae, 101, ffffffffffffff3e, ffffffffffffff9f, ffffffffffffffff, 7fffffffffffffff, 80000000, ffffffff, 8000000000000000, ffffffffffffffff, ffffffff, fffffffffffffff3, 20000000000, 0, 1, 23, 10008000, ffffffffffff, 1fffffffffffffff] sp 10008000 nzcv 9
+words [913d29c3, 2eae1e1c, 9ad13143, 5a8374cf, 2877e7f2, fc1d77f9]
+case 1217 MISMATCH
+
+x3: oracle 0xbdda5ad900000000 native 0x0
+
+init: [1000000000001, 1, 24, 1, 4, 1, ffffffffffffffff, 7fffffff, 1, ef, 1, ffffffffffffffaf, ffffffff, ffffffffffffff95, 7c, 80000000, 80000000, ba, 7fffffffffffffff, 1fffffffffffff, 0, 8000000000000000, 1ffff, f, ffffffff, 8000000000000000, fffffffffffffff, c, 10008000, 7fffffff, 80000000] sp 10008000 nzcv a
+words [4f0525e9, 783b5b90, 31023f44, 9ad431a8]
+case 1447 MISMATCH
+
+x8: oracle 0xf1ae787e00000000 native 0x0
+
+init: [1, 80000000, 84, 0, 0, ffffffffffffffff, 18, ffffffffffffffff, 8000000000000000, 80000, 7fffffffffffffff, ffffffff, ffffffffffffffff, 8000000000000000, ffffffffffffff91, ffffffffffffffff, 80000000, 7fffffff, ffffffffffffff14, df6b36b65354b962, 7fffffff, c7cd48559687558a, 200000001, 7fffffff, ffffffff, 5c, 1, 2d, 10008000, 7fffffff, 7fffffffffffffff] sp 10008000 nzcv 4
+words [9adb3197]
+case 1618 MISMATCH
+
+x23: oracle 0xc73cd0a900000000 native 0x0
+
+init: [8000000000000000, 0, 7fffffffffffffff, 80000000, 1, ab5f3763e22bc443, 7fffffff, 800001, ffffffffffffff, ab, 1, 1, 94e7706d9ecb3986, 7fffffffffffffff, ffffffffffffffc5, 8000000000000000, 7fffffffffffffff, 10000000000001, ffffffffffffff32, 2f, 200000001, 7fffffff, 10000000000000, 74e6359103ff2194, ffffffff, 7fffffff, ffffffffffffff87, 61, 10008000, 7fffffff, ab] sp 10008000 nzcv d
+words [d1142902, 92c34789, b12692e9, fa45f9cf, 9add306e, ab96809e, 99844399, 3c0fa7f1, 5cffff34, 1a8bf071]
+case 1720 MISMATCH
+
+x14: oracle 0xb39d796700000000 native 0x0
+
+init: [8000000000001, 80000000, ff, ffffffff, 0, 7fffffffffffffff, ffffffffffffffff, ffffffff, 8000000000, 80000000, 7fffffffffffffff, 1, 7f, 1, 8000000000000000, 7fffffff, 2, 8db7f85d4035125c, 8000000000000000, 48fade45313b3da9, ffffffffffffffff, 7fffffff, 1, ffffffffffffffff, ffffffff, 7fffffffffffffff, 80000000001, 20, 10008000, ffffffffffffff8b, 8000000000000000] sp 10008000 nzcv 6
+words [cb3bcb48, 2c13338d, cb5119c1, 3223b9cc, 9a897473, 9a9a9330, 9adb3264, b88c3791, ba54630a]
+case 1869 MISMATCH
+
+x4: oracle 0x143a7a9400000000 native 0x0
+
+init: [80000000, 1, ffffffffffffffff, 7d, 7fffffff, 2000000000, 7fffffffffffffff, 7fffffff, 80000000, 0, ffffffff, 400000000001, 7fffffff, ffffffff, 7fffffff, 100000000, 25, 400000000000, ffffffffffffffbd, 3ffffffffffffff, ffffffffffffff3a, 80000001, ffffffffffffffe2, ffffffffffffffff, 7fffffffffffffff, 1, 2000000000000001, 61, 10008000, 7fffffff, 8000000000000000] sp 10008000 nzcv d
+cases 4000 fails 6 skipped 28
+
+thread 'kernel_pins_sp_base' (358) panicked at tests/diff.rs:63:5:
+assertion `left == right` failed
+  left: 6
+ right: 0
+FAILED
+
+failures:
+
+failures:
+    biased
+    identity_long
+    identity_short
+    kernel_pins_biased_offset
+    kernel_pins_sp_base
+
+test result: FAILED. 1 passed; 5 failed; 1 ignored; 0 measured; 0 filtered out; finished in 10.46s
+
+error: test failed, to rerun pass `--test diff`

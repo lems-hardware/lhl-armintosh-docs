@@ -1,0 +1,1692 @@
+{
+  "schema": 1,
+  "scope": "Reference interpreter vs QEMU user-mode; admitted integer/control/RAM subset only",
+  "timestamp_utc": "2026-12-14T01:18:09Z",
+  "seed": 78385441,
+  "programs": 136,
+  "comparisons": 2176,
+  "skipped": 0,
+  "mismatches": 0,
+  "compared": [
+    "X0-X30",
+    "SP",
+    "terminal PC",
+    "NZCV",
+    "FPCR preserved",
+    "FPSR preserved",
+    "V0-V31 preserved",
+    "256 RAM bytes"
+  ],
+  "tools": {
+    "qemu": {
+      "sha256": "52edc34033807d9ece92b32d4c5ef79cd18cc931165ff21a4b8d01f7d049c524",
+      "version": "qemu-aarch64 version 11.1.4"
+    },
+    "clang": {
+      "sha256": "ff89ab5fa1c49c203cd4eb4fd61acab7672fd34cd8d33762542c1e1218b4f298",
+      "version": "clang version 23.1.5"
+    },
+    "linker": {
+      "sha256": "12773ef1123eaeaf5a21d2e6384f1f75809c185b419abd852a7bb0ce8dc5023b",
+      "version": "LLD 23.1.4 (compatible with GNU linkers)"
+    }
+  },
+  "runner_sha256": "646cd2f0cfbc512f98732c2241e25c46dc39dab910911c0788dde335a718e12d",
+  "input_sha256": "26a9db3d53e4ca2fafaeff5038cfd6368e530be59bacb14e5b66a7bda91db143",
+  "sources": {
+    "tools/instruction_oracle.py": "dcb82b8830d57071c1abfbb4035234e502e0f98b859447c8769d0c70e16d6db7",
+    "crates/core/src/lib.rs": "c71ac60b022c97d30a5cf1e940ebf4f9dbe3a1690bf406566bc2ad4b33ec4ce3",
+    "crates/oracle-runner/src/main.rs": "55f1e5994f6b20e95d98be2de4db65c0a69b72ed12dac16a62e2776c3719f7a4"
+  },
+  "cases": [
+    {
+      "name": "condition-0",
+      "instructions": [
+        "54000040",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "d265257f4c44994221d93f152a529ed46847acacf890801bbbb797b61d585490",
+      "output_sha256": "c0215eee51d5e8c6acdfee880fd68b00f6766f2a7dc2608798d82f26a35bc636"
+    },
+    {
+      "name": "condition-1",
+      "instructions": [
+        "54000041",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "3bc32795e2ab42f5dc06762508236cfbded19bb303654a7783a2d929d9d51b38",
+      "output_sha256": "fbf4f77adaf1f1b068962c3805c50656038f667cae2e8e36037f473f620ceb99"
+    },
+    {
+      "name": "condition-2",
+      "instructions": [
+        "54000042",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "b65a898ed440ed3d158174548de47b9da43e70b03a18d6487d7253a32591087b",
+      "output_sha256": "bcf77e6cca1b08b542acbadaa0978e3145c0eecae8b4f4bde52d9e2bd87b090a"
+    },
+    {
+      "name": "condition-3",
+      "instructions": [
+        "54000043",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "5d541e11ee0de6bb3e8188ceca3b434ec944fabbb865d90a56c1aa613aea8789",
+      "output_sha256": "dfbdabd6275be9b219645dd8497732453f31132098d6965f7b7522f8a6e2a150"
+    },
+    {
+      "name": "condition-4",
+      "instructions": [
+        "54000044",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "e0164185eb6645ded88eff242cd5260ed7c4bc3ae20954f941425d60314506cf",
+      "output_sha256": "46ce401a23b90fc895c7c8092643ce09542c5bcf991a0d8e0a31a6aa2baad451"
+    },
+    {
+      "name": "condition-5",
+      "instructions": [
+        "54000045",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "b0387c16e58237e5e0821a340f4fb6ca0a5cbda17777601871737287ed261d72",
+      "output_sha256": "7953ee142eb955eb2f8e79596cb744495141d04269135ea24cfd5f696e937a33"
+    },
+    {
+      "name": "condition-6",
+      "instructions": [
+        "54000046",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "316d1deb6d6885f5c37835e31b649034842e99aade96bae1e57be811f2c56e6d",
+      "output_sha256": "9844a05f6e67dd86335509aef2b840b41c3ad181eeae492e87b80173ebdecddc"
+    },
+    {
+      "name": "condition-7",
+      "instructions": [
+        "54000047",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "40daaad04c90b0af4b2185f085605af81e654b07e6c5fe4904aa8d287f58c581",
+      "output_sha256": "56cd24cd41bebbf4c7d96b3b3e0174d4bf4964a0576a3e368fa3847724acacb1"
+    },
+    {
+      "name": "condition-8",
+      "instructions": [
+        "54000048",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "8225d34870186fa1bd009821d8ed61c6f4ca164d3f3409c5366d5b0b792c496f",
+      "output_sha256": "664a7e2e5179ae72e27dc6741fb9ddfa013611b0c9b65ad44afef767f6de38b9"
+    },
+    {
+      "name": "condition-9",
+      "instructions": [
+        "54000049",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "de47e51f5289ef71e626ac4245728a2def8773af0fbadfe0987a8be1bb239885",
+      "output_sha256": "0e8663de7f9235420800dfc39b5a8199214ed8d635fbc02b343b7a43e4e462ff"
+    },
+    {
+      "name": "condition-10",
+      "instructions": [
+        "5400004a",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "76f289c4b52fcb172eaf19c3215f28f02232c19ec52cce31497d4e42174134c8",
+      "output_sha256": "3d8551c0c56983b446dbe071488a778a6cbc80066c9e8f26a5bc338faad5c3c7"
+    },
+    {
+      "name": "condition-11",
+      "instructions": [
+        "5400004b",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "b40dcebf800fa0ccd7a036ac8f7bb1923e666ed00bd1375734ace41c1a697c0b",
+      "output_sha256": "0e436e5ab77b7c992f255afad63165ce34630b155168b3f5da2832cb41731f0a"
+    },
+    {
+      "name": "condition-12",
+      "instructions": [
+        "5400004c",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "46f66866c924c5a366bf09c38ed81bee43ab9f8fbc2edaa08cc632491a5675af",
+      "output_sha256": "da23ed1dc3e207286ba7000ebb3a70d6b4a9b74ef0f6ca7472194f09879d9a99"
+    },
+    {
+      "name": "condition-13",
+      "instructions": [
+        "5400004d",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "9d26c2d41f243080127f57a7ed6511d75f0449251b4c415abf1430836048f636",
+      "output_sha256": "7eed121a77b359f2071d3d687a7a416132266a310581ae5947766ec61b8d8017"
+    },
+    {
+      "name": "condition-14",
+      "instructions": [
+        "5400004e",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "b35858259949ea7c859f0f1d0339110882c0dd3036c759d9d7e76027b1736924",
+      "output_sha256": "48944e8eb35e2ce3174feafdf7c8d0fc953ad850feb0c48df73840c0c22af844"
+    },
+    {
+      "name": "condition-15",
+      "instructions": [
+        "5400004f",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "45be01c4f19b82a58e48091700776c5457191d3ab725e696c80ab5045fcaae97",
+      "output_sha256": "48944e8eb35e2ce3174feafdf7c8d0fc953ad850feb0c48df73840c0c22af844"
+    },
+    {
+      "name": "addsub-0-0-0-0",
+      "instructions": [
+        "11000020"
+      ],
+      "states": 16,
+      "qemu_sha256": "7c7ff288d84f2a78aacca96ce9e2c775b370a85f79e01b9d0904f04ccd340c3e",
+      "output_sha256": "d4be4cb58d365e2df20094cda17b21f2257c7f843c2521a31281a4e2e3fecd4a"
+    },
+    {
+      "name": "addsub-0-0-0-1",
+      "instructions": [
+        "11000420"
+      ],
+      "states": 16,
+      "qemu_sha256": "a6fc97a89b7605a255d1ff2271b8fe6277d7bbcc547cb0ad2e06227bbd04e675",
+      "output_sha256": "641509a89e647c53727c427e660e963c95b5791c65a8da2d9c1e93a19f83e8d2"
+    },
+    {
+      "name": "addsub-0-0-0-4095",
+      "instructions": [
+        "113ffc20"
+      ],
+      "states": 16,
+      "qemu_sha256": "4b84c1c12ab6b73d4142b7f0f9ecc7e099bc6f61136047a5d725c45bd44b499f",
+      "output_sha256": "025609d40d48e70e30ee3c1811b510c7071ffaaed0b04528fc71f6d7a7df2ce3"
+    },
+    {
+      "name": "addsub-0-0-1-0",
+      "instructions": [
+        "31000020"
+      ],
+      "states": 16,
+      "qemu_sha256": "18616480091d7678cbd8dd2b6e0229acc7b0881822bacebddf5ffa69e272494e",
+      "output_sha256": "2f87d9b7e5ac55dd783a960a99b4bbe504b72e3e55da9b74ccb89b3883d3f6b0"
+    },
+    {
+      "name": "addsub-0-0-1-1",
+      "instructions": [
+        "31000420"
+      ],
+      "states": 16,
+      "qemu_sha256": "aae794545dd066700b4a145e95601f59bbc275c206d9f1370c33368eead091bd",
+      "output_sha256": "97fbaff77396f94673f35c1d53a0f25c0bed9962586deb37f726761f4509dac6"
+    },
+    {
+      "name": "addsub-0-0-1-4095",
+      "instructions": [
+        "313ffc20"
+      ],
+      "states": 16,
+      "qemu_sha256": "7664fefb412e842104a9acaad6ee2c465e4f727ecb441db32cc5d2348da3d534",
+      "output_sha256": "26b053f0e6df891f359f3cdb86896afc119ded920919481dbc2bd3d9dbc06a88"
+    },
+    {
+      "name": "addsub-0-1-0-0",
+      "instructions": [
+        "51000020"
+      ],
+      "states": 16,
+      "qemu_sha256": "75a3f928f721402e7384fcbc9ef419d8a2663041d01ef4d9d781a613500ea848",
+      "output_sha256": "d4be4cb58d365e2df20094cda17b21f2257c7f843c2521a31281a4e2e3fecd4a"
+    },
+    {
+      "name": "addsub-0-1-0-1",
+      "instructions": [
+        "51000420"
+      ],
+      "states": 16,
+      "qemu_sha256": "e60a47dcc9b350360d687e983ba2ca8fa274f317c53f7a9dc25d8eb6fc6c6aec",
+      "output_sha256": "6a36ad13e4523d022dad1dcbd9866dfc1b22180b1d6d7c89976e544955aa927c"
+    },
+    {
+      "name": "addsub-0-1-0-4095",
+      "instructions": [
+        "513ffc20"
+      ],
+      "states": 16,
+      "qemu_sha256": "bc8c57d97b93fbff2f195e21130c14974177c686386745e12b22300104b13407",
+      "output_sha256": "a759844b09621685caebdd75eeb115b11b449fd23711b50a4b450cfb238a452a"
+    },
+    {
+      "name": "addsub-0-1-1-0",
+      "instructions": [
+        "71000020"
+      ],
+      "states": 16,
+      "qemu_sha256": "15a6095c65538ecf48005ebdd34e8ae24843a9499a30f194a24ff039c59f8e6e",
+      "output_sha256": "d45818c82cdf8652c235fa3a3756890679316262539528ba8f87d1433dcfe71d"
+    },
+    {
+      "name": "addsub-0-1-1-1",
+      "instructions": [
+        "71000420"
+      ],
+      "states": 16,
+      "qemu_sha256": "910619fc850e6005d0c8ee8a1848751375efdf6af1e2c4816b7ce3c444ac63c3",
+      "output_sha256": "445ac1e0b4c33d2aab3f38e788c6bf22cfe3542019bd1b4935a1edf983b3df2d"
+    },
+    {
+      "name": "addsub-0-1-1-4095",
+      "instructions": [
+        "713ffc20"
+      ],
+      "states": 16,
+      "qemu_sha256": "83c7e4d6b4c01babfa6bb2f481754ff498fba15f337528718a861abc4567047e",
+      "output_sha256": "8339b934801591c24a4612105ec65b7f1c8e85d6e4603a050198e2394aa9af41"
+    },
+    {
+      "name": "eor-0-0",
+      "instructions": [
+        "4a027c20"
+      ],
+      "states": 16,
+      "qemu_sha256": "44cb09085c3f4580c00e2af40cc5c0d9ea02c4a8cf2416f034f0f41620c43e45",
+      "output_sha256": "6facda7fb9520c1fb614a3741c0172db43babda45e8b1b05edd18e89229fdd43"
+    },
+    {
+      "name": "eor-0-1",
+      "instructions": [
+        "4a427c20"
+      ],
+      "states": 16,
+      "qemu_sha256": "0a131233b31e5a777f06691a3117309e58505642b4d82709769bab6619cbffaf",
+      "output_sha256": "70dbdec983653e638594c8b8da766957be58cbfbb291516ef98ca204abec62ad"
+    },
+    {
+      "name": "eor-0-2",
+      "instructions": [
+        "4a827c20"
+      ],
+      "states": 16,
+      "qemu_sha256": "fd07cbc38bc42aff8c950a48dcce47a3643fd5aae2bb5679537cf15e5a980265",
+      "output_sha256": "e044041bd0f37b5462c797146c66d2abf6ebac45c490823116a216ef8236a199"
+    },
+    {
+      "name": "eor-0-3",
+      "instructions": [
+        "4ac27c20"
+      ],
+      "states": 16,
+      "qemu_sha256": "c53f1d3f4872655715d03ffbaeacf0b34b980a8c37a70be3d78355e7b0cf452e",
+      "output_sha256": "0e6eafe36b0af2019d77e5f7e69e3c3f281d371ce8289cac68a4dcce53a6f2e5"
+    },
+    {
+      "name": "move-0-0-0",
+      "instructions": [
+        "129579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "3588394b2f274a2191997c22fa561c61f816edc4012744099a96178f9af37d59",
+      "output_sha256": "4d9e23060327e77c0f3611ef0f4d8f8e50a96424987228122cf7f82fc3ed77c4"
+    },
+    {
+      "name": "move-0-0-1",
+      "instructions": [
+        "12b579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "65140dcc3a7415b685a265fab521d779ac75a5c30a147f9044e065be36918abf",
+      "output_sha256": "6172a56c4d67820485abd9dd7afc2ed712a6e3eb647008d338c049e8a6c6491b"
+    },
+    {
+      "name": "move-0-2-0",
+      "instructions": [
+        "529579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "c70594e56fa2fdf71f578478c4fa44e6d91817baedda85ce79318a918c78a9be",
+      "output_sha256": "e6c481a05b9fcbe9af5958329c10a8cdcef4d1fc56808885ea5abff41237d29c"
+    },
+    {
+      "name": "move-0-2-1",
+      "instructions": [
+        "52b579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "e00ad5a498b6c6cd3d26615570d5040f506ad5dbafaf93b9c0f0ea866d3e7d44",
+      "output_sha256": "4345b927556235db39474b839117d431a4a52b3822bd5b3704551ab61877dc52"
+    },
+    {
+      "name": "move-0-3-0",
+      "instructions": [
+        "729579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "21bcd36b09b26639115e34114ab581de145d9e3d2f87ae030bfa65962c4f909d",
+      "output_sha256": "7b54b486ce525f7559dc0b5701ea944bf8f69bab17412423851982fdb0f83ada"
+    },
+    {
+      "name": "move-0-3-1",
+      "instructions": [
+        "72b579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "7e1b55185d820d538246d8c7c82e8b132ee4560192ee629310923f8565560b5f",
+      "output_sha256": "5ed2101afafb80ec860b828084fa7dfc3063ff650736d5727635807b24857fc6"
+    },
+    {
+      "name": "addsub-1-0-0-0",
+      "instructions": [
+        "91000020"
+      ],
+      "states": 16,
+      "qemu_sha256": "1d8a552682a97ed2a37deda1095b2b14438a821648ffb76ead95d4ed1732c9dc",
+      "output_sha256": "6335a5ca73c3fea5912e8644ccacc27a1dab55af710a69e59330d5bbbcbc2656"
+    },
+    {
+      "name": "addsub-1-0-0-1",
+      "instructions": [
+        "91000420"
+      ],
+      "states": 16,
+      "qemu_sha256": "b10cf2e9032706c393c95515ba2cb9cda13ec876b9415ac4725df1de6769f1e1",
+      "output_sha256": "fdc408169eff6c383f1e4d8926d4f7874d467fe27699120dc410c0e2a5f5c6fe"
+    },
+    {
+      "name": "addsub-1-0-0-4095",
+      "instructions": [
+        "913ffc20"
+      ],
+      "states": 16,
+      "qemu_sha256": "dd5eda294074ebb2b5638b0b521c8b04bd752899579b2e4e078f93cd0444ada8",
+      "output_sha256": "04e1d2c86c10bcf637218587348d275314f84754abf5755df6323822498552b2"
+    },
+    {
+      "name": "addsub-1-0-1-0",
+      "instructions": [
+        "b1000020"
+      ],
+      "states": 16,
+      "qemu_sha256": "ee68b7af57b41cf99b1352c49c59dc21cbbff19c7f0144ee0e8bf7c9176941f8",
+      "output_sha256": "264ec0d24bff7b2f2a9522de4d86395067978ad8c23dcf92abaa2e6218d42876"
+    },
+    {
+      "name": "addsub-1-0-1-1",
+      "instructions": [
+        "b1000420"
+      ],
+      "states": 16,
+      "qemu_sha256": "4f017d0d9f8404f2e0601cea4d17b5eca63d8f25cf80558daa2d7b7453729ed4",
+      "output_sha256": "b06c96a0d63cefb57f4fad79e51dc5800d2d5b1fca523705fa4fb79efbc26c48"
+    },
+    {
+      "name": "addsub-1-0-1-4095",
+      "instructions": [
+        "b13ffc20"
+      ],
+      "states": 16,
+      "qemu_sha256": "ec7f03293c2560b8eb842391f7bb36e66e7b1da70c92ab1e3beddac593f88225",
+      "output_sha256": "9585f6448bce7206202b063eefcc00d24994c80434ae3ab05afea188e6a8adc9"
+    },
+    {
+      "name": "addsub-1-1-0-0",
+      "instructions": [
+        "d1000020"
+      ],
+      "states": 16,
+      "qemu_sha256": "31e0b6c651d047464c3c31fadab047c57f5c1eefb4174d4b012103d57579368e",
+      "output_sha256": "6335a5ca73c3fea5912e8644ccacc27a1dab55af710a69e59330d5bbbcbc2656"
+    },
+    {
+      "name": "addsub-1-1-0-1",
+      "instructions": [
+        "d1000420"
+      ],
+      "states": 16,
+      "qemu_sha256": "d2b2c9baedd7e571a7beaae69559e18b533542383278cc56708271d1f732eb10",
+      "output_sha256": "fa44e25a975dc9536905b5b86a7fc239493ee0fbc25d977ac3023b5f56a1f2c8"
+    },
+    {
+      "name": "addsub-1-1-0-4095",
+      "instructions": [
+        "d13ffc20"
+      ],
+      "states": 16,
+      "qemu_sha256": "47545027100f16c10a1c23ef49a11010258ba4799f4775a6c40ab220684307c3",
+      "output_sha256": "9794f8cbd87b02e781e1759bc91d6d0d8de9dd3b77ad2d73bb9efa60c62a1237"
+    },
+    {
+      "name": "addsub-1-1-1-0",
+      "instructions": [
+        "f1000020"
+      ],
+      "states": 16,
+      "qemu_sha256": "2195241855be92664bff6dd0bb48cbd2c0beed346d0914a717ea89774ae18180",
+      "output_sha256": "d1f548355a99b0a3988caa058186c11d3d0466ba1385dbb4632d73e998f44241"
+    },
+    {
+      "name": "addsub-1-1-1-1",
+      "instructions": [
+        "f1000420"
+      ],
+      "states": 16,
+      "qemu_sha256": "27b88960a69f68ced7534706891c53883a39e0a11f12bdc239176446b2696523",
+      "output_sha256": "9330b5768723b45f04283eda9facbaac63c373bc25d6cc6131515afcfe0a4820"
+    },
+    {
+      "name": "addsub-1-1-1-4095",
+      "instructions": [
+        "f13ffc20"
+      ],
+      "states": 16,
+      "qemu_sha256": "6d52d7e9e007ad2a62d1b6d348e4d627f1754b137fad0d52b6ffe15193e166b5",
+      "output_sha256": "ef563aab8e9e54f9166e591a282d80bf9b4f1071681de8a192e8bb991462b63a"
+    },
+    {
+      "name": "eor-1-0",
+      "instructions": [
+        "ca02fc20"
+      ],
+      "states": 16,
+      "qemu_sha256": "83413f71764e7f07abf02ee0179017d0a830467434797ca066c80d5d9f5891b7",
+      "output_sha256": "3456521a39464f8302bb13c7f6301486a4db4c7e0bf537c7f8f5a42ce5fd644d"
+    },
+    {
+      "name": "eor-1-1",
+      "instructions": [
+        "ca42fc20"
+      ],
+      "states": 16,
+      "qemu_sha256": "7f729eff27ad77a589574978c4ba220d9b869d12e2f8c5b262c5acc4368a0e96",
+      "output_sha256": "dd5ed4324a51011e0f4f1bae748dfdbf0cdd60ec2a2999bf4f7fae4cc7e68aef"
+    },
+    {
+      "name": "eor-1-2",
+      "instructions": [
+        "ca82fc20"
+      ],
+      "states": 16,
+      "qemu_sha256": "6d3ed1a8361b132853e59bb8167c5b14308ac64d018bb56e7f64102ae2c3e4d3",
+      "output_sha256": "e4981b73d7a190eb2d8a0a747a730b4d5f1f93ce3192bb04f48f6af7fe37f98f"
+    },
+    {
+      "name": "eor-1-3",
+      "instructions": [
+        "cac2fc20"
+      ],
+      "states": 16,
+      "qemu_sha256": "7f03a96d2e938b9e42cad3e643f3ac5fef6076b2b2054abc32135b60dcaf33e2",
+      "output_sha256": "fbd96e5ea7a15f2d62491500c250cf928c1f4817dbad9c5c891ba0794a5d028b"
+    },
+    {
+      "name": "move-1-0-0",
+      "instructions": [
+        "929579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "3cd10ff11aa3c99c533705df13b3f0ba6198303299253373ae18f32fd73f4739",
+      "output_sha256": "2243069497cefcfd5e53effbfd4262b8ae0f647953dbdb9f46168c65c77e8b8f"
+    },
+    {
+      "name": "move-1-0-1",
+      "instructions": [
+        "92b579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "04f02f88e0f9e0ad62d0e68d3903b98a41d59c3fd4b6911d09ef3364afb9b201",
+      "output_sha256": "c68ce9dc60e65702f408b65dfe8d986909fd3291ed5d0fcfef58c2f4c177ad04"
+    },
+    {
+      "name": "move-1-0-2",
+      "instructions": [
+        "92d579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "14bd64c69d20d83883a54a957a55699121ec5f21ff66d1f92d7e4e433382d558",
+      "output_sha256": "24b05c347af15726a15aa7d0a8f3d98746436071ba900f1e2d9dabb60e029e21"
+    },
+    {
+      "name": "move-1-0-3",
+      "instructions": [
+        "92f579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "4cfb26ecc50ee37b402dae7b6401418f1197c28a18e94a70905bf5575f5d25b1",
+      "output_sha256": "b2857369c03c13b37324afcb49b5a2b0d3688990781352325e3a0b0dd4e88c89"
+    },
+    {
+      "name": "move-1-2-0",
+      "instructions": [
+        "d29579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "8cf4bcfface44f93ed9a45ee1486f8a52969ceca247c4071d06ca112b5edecf4",
+      "output_sha256": "e6c481a05b9fcbe9af5958329c10a8cdcef4d1fc56808885ea5abff41237d29c"
+    },
+    {
+      "name": "move-1-2-1",
+      "instructions": [
+        "d2b579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "6815d4b338dc26122c6b1689675e4ecb964d581a1812db8fcbb4c903fd9cbb6a",
+      "output_sha256": "4345b927556235db39474b839117d431a4a52b3822bd5b3704551ab61877dc52"
+    },
+    {
+      "name": "move-1-2-2",
+      "instructions": [
+        "d2d579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "0cd69ae0ae568cc9d74736c54d23304c830d06326a1368d6739ac00b7d90c68d",
+      "output_sha256": "1623271e15689fb5de9b9733d59e7421e04a26d3ce51a69cb7acc3d0e985304b"
+    },
+    {
+      "name": "move-1-2-3",
+      "instructions": [
+        "d2f579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "345ee0ed617621713f9bc82decdaea6e398351d6beab3b7d25c8b090a8eeea1c",
+      "output_sha256": "d059c02d4345669037e46c9987fa7d29a403e8ffe2ed651507573cfdc45a232f"
+    },
+    {
+      "name": "move-1-3-0",
+      "instructions": [
+        "f29579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "c70f7d8627229d33ae1a7c8322bfdafc3b66d66be6deb854a930a0e417da3f01",
+      "output_sha256": "fc4a1d5675e83cc7f105ba4d0827bff75515a58ad23e8858215d999d4e689684"
+    },
+    {
+      "name": "move-1-3-1",
+      "instructions": [
+        "f2b579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "ffabe9c749b75f5c823bfb684b15d8e77ccae995149d83a55d166ad8c944fab5",
+      "output_sha256": "d681a843c3da6474b8adb31edb0537483c02506791ce5c235f24aef2e0ad5ba4"
+    },
+    {
+      "name": "move-1-3-2",
+      "instructions": [
+        "f2d579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "e1590f4b130021cf1184ccb7fedb663f80475a0f22326cea1f0275f81e107dff",
+      "output_sha256": "281b3d99af97b06bee26784bcde32ade903a2835772ac0e09dacf6816ca751c1"
+    },
+    {
+      "name": "move-1-3-3",
+      "instructions": [
+        "f2f579a0"
+      ],
+      "states": 16,
+      "qemu_sha256": "12aeaa198119c58cceee2dfc3d069e66ae5274d958eaf0796502a1b046f424bd",
+      "output_sha256": "5d9ac22fe6a23601726756c23a00d5456970810f10407af9f800aeb838b0b943"
+    },
+    {
+      "name": "memory-0-0-0",
+      "instructions": [
+        "39000280",
+        "39400283"
+      ],
+      "states": 16,
+      "qemu_sha256": "51fe7ee658e9c5ab00a4bbee9c4ed1ce849a5867af416a25781f08ea85e99c1a",
+      "output_sha256": "b32bc7b5d6a4ed7176ad9f0392921bf677893abc6fbc28620290a9f59485f54d"
+    },
+    {
+      "name": "memory-0-0-1",
+      "instructions": [
+        "39000680",
+        "39400683"
+      ],
+      "states": 16,
+      "qemu_sha256": "bc8df49f2ced60a3f99d7f4e1a6fc5d649bf65febf8392a5ac7b4c6720438543",
+      "output_sha256": "5db0bbf115eb571465577a558154294ebb1581ee980092ba2a20d4b7a5eb0306"
+    },
+    {
+      "name": "memory-0-0-7",
+      "instructions": [
+        "39001e80",
+        "39401e83"
+      ],
+      "states": 16,
+      "qemu_sha256": "a9bc3a83324b894d3359d3e603392a5166593784c1a64cdad9045efcdb503ef6",
+      "output_sha256": "b445c1153b606192ed5c354a6c454eed7331c5513a8798e2df55496f3718fa4c"
+    },
+    {
+      "name": "memory-0-0-255",
+      "instructions": [
+        "3903fe80",
+        "3943fe83"
+      ],
+      "states": 16,
+      "qemu_sha256": "9085807fb1a617523ba991f684e26584f900666f6923aae24c80e46b54cdeaba",
+      "output_sha256": "5794b1185a4adfce18a26ae339c06c8501f2dc27cf5ca03d0de7e50223909223"
+    },
+    {
+      "name": "memory-0-31-0",
+      "instructions": [
+        "3900029f",
+        "3940029f"
+      ],
+      "states": 16,
+      "qemu_sha256": "192c08e25c552d09479e986a80fa24c9680b6f2f8ad64670e490343619d406e2",
+      "output_sha256": "cbf32291cb55a77c64811b113f3ed1bdc2057453062c4ca198a7961311532da4"
+    },
+    {
+      "name": "memory-0-31-1",
+      "instructions": [
+        "3900069f",
+        "3940069f"
+      ],
+      "states": 16,
+      "qemu_sha256": "2ad99ca17fc13f8f61e7eede532507ddbfb0c4c1606075481911c2ca87e303fe",
+      "output_sha256": "f069059f832524969ba8ffc0b81c4dc56cbab571be9d38a59170cee853b6bf00"
+    },
+    {
+      "name": "memory-0-31-7",
+      "instructions": [
+        "39001e9f",
+        "39401e9f"
+      ],
+      "states": 16,
+      "qemu_sha256": "6eaee7108a45b9c87f1756f993fe567fd1106189c32b0ae38dbe44ec51f17edd",
+      "output_sha256": "3452fd7c13564e383a575e516fb1ba8b09eda5d62c67153602364b403c308cb5"
+    },
+    {
+      "name": "memory-0-31-255",
+      "instructions": [
+        "3903fe9f",
+        "3943fe9f"
+      ],
+      "states": 16,
+      "qemu_sha256": "535e463265d4a950c4e81e11f58a1b537ffbb313b4335aae93abf2239f77ff1a",
+      "output_sha256": "b3d34a7abadb3af575fedec2e31b7072454fe84b817ca62ad0696d9325553c11"
+    },
+    {
+      "name": "memory-1-0-0",
+      "instructions": [
+        "79000280",
+        "79400283"
+      ],
+      "states": 16,
+      "qemu_sha256": "9d384f004eef1bd42a744d0a723d4d2e7d4f722a7b8328b519201bde1e706645",
+      "output_sha256": "64b5261dcef719d3ea24ec6958d5f7c935615d4ec2c8d8874666dfd028af98f0"
+    },
+    {
+      "name": "memory-1-0-1",
+      "instructions": [
+        "79000680",
+        "79400683"
+      ],
+      "states": 16,
+      "qemu_sha256": "5358512fafca46364821fb4e5c218a3ce293705b26e59d536501bee1ea49653b",
+      "output_sha256": "6b3e3af9657a7af1ce0ffd5d0e85d1bf22deec7c06be1872efae77df3e28ca78"
+    },
+    {
+      "name": "memory-1-0-7",
+      "instructions": [
+        "79001e80",
+        "79401e83"
+      ],
+      "states": 16,
+      "qemu_sha256": "9dd1c3f5eef4421f9a962342e36aa2698d99151913de657d3a7b04ec41fde306",
+      "output_sha256": "9e2bb0cba8bb9637992ec60ed909fa09826cc59e57676b9f7f3cd61bae74bbb1"
+    },
+    {
+      "name": "memory-1-0-127",
+      "instructions": [
+        "7901fe80",
+        "7941fe83"
+      ],
+      "states": 16,
+      "qemu_sha256": "442c0e5ffa1bae1e5b0f0f478039fc1706c7fd98b94440c176410d08704aef9b",
+      "output_sha256": "7d04cc51847843859f72711db6633d0a28ba987bc7c1c90eb8468d42cb38d919"
+    },
+    {
+      "name": "memory-1-31-0",
+      "instructions": [
+        "7900029f",
+        "7940029f"
+      ],
+      "states": 16,
+      "qemu_sha256": "44e396d011a7b904f7ffb430ecf5892c36f9b46f2f0616e4e67c6e767cec4c6c",
+      "output_sha256": "0b17461a69d370b846a1e20f2e2f5a6721207c3d6b9dd8c06987885fd2fcbddf"
+    },
+    {
+      "name": "memory-1-31-1",
+      "instructions": [
+        "7900069f",
+        "7940069f"
+      ],
+      "states": 16,
+      "qemu_sha256": "6a7bc5e57309228da71a878ca1bd46e494af1a969e5c6ce47e90870fe801c841",
+      "output_sha256": "f9d2965553dc22d5147704a44c24fdf611e7ef3d060c387bc98d053afb321277"
+    },
+    {
+      "name": "memory-1-31-7",
+      "instructions": [
+        "79001e9f",
+        "79401e9f"
+      ],
+      "states": 16,
+      "qemu_sha256": "543e7d9cb6a0ab589b9d58809ae6337b117efc1569ab00ed16095c261195eaf4",
+      "output_sha256": "a752e56af798f7068b484df27a530d5548182a9de0de7817d52d5b6792cf3b11"
+    },
+    {
+      "name": "memory-1-31-127",
+      "instructions": [
+        "7901fe9f",
+        "7941fe9f"
+      ],
+      "states": 16,
+      "qemu_sha256": "c302af229c9ce74a6e8e784f3688d27624c0f7659bb83c34eead3b3c5621b595",
+      "output_sha256": "d7092194fef553067a5d2a4ce501023ca07bfb2df75a44f4d43b73b57f463fa5"
+    },
+    {
+      "name": "memory-2-0-0",
+      "instructions": [
+        "b9000280",
+        "b9400283"
+      ],
+      "states": 16,
+      "qemu_sha256": "5265333dd005abadac02be247216dbc992b904322c137524a56823248610da90",
+      "output_sha256": "e345fb98e20710e7c1b490bf9babb59d17e8bc8893559c2606204f62ad5e794a"
+    },
+    {
+      "name": "memory-2-0-1",
+      "instructions": [
+        "b9000680",
+        "b9400683"
+      ],
+      "states": 16,
+      "qemu_sha256": "ba16c06872096dd3f58cc125ee7ca4c866c49424e73d5a862907f7f81ea0529c",
+      "output_sha256": "0372674824f73ebd7a6fde20ef116963e1a03c2f66cd5ee950ff39d473acd2f7"
+    },
+    {
+      "name": "memory-2-0-7",
+      "instructions": [
+        "b9001e80",
+        "b9401e83"
+      ],
+      "states": 16,
+      "qemu_sha256": "d0396f76fbdde6eb5ee17e03da9cc82ef5198b50fe1042eec45ea09e2f496641",
+      "output_sha256": "872dd9e127a1ce2c2cd16c3b64fd2c7c1229766ebad00aa45905e1ac9482c87b"
+    },
+    {
+      "name": "memory-2-0-63",
+      "instructions": [
+        "b900fe80",
+        "b940fe83"
+      ],
+      "states": 16,
+      "qemu_sha256": "5f3ee6cc62bed50d4c6f7947e6b347ea6cb9c5fabb04b99ba852aa369eb62fba",
+      "output_sha256": "d4d223cde9c092dec2f14a4fa49cfd9f95771611f8a9e2ab340c6888c50a9aa2"
+    },
+    {
+      "name": "memory-2-31-0",
+      "instructions": [
+        "b900029f",
+        "b940029f"
+      ],
+      "states": 16,
+      "qemu_sha256": "332ff248e5f194a88a4f79ef1c798d11484affc9af98c4265d0b1a7de8e932d1",
+      "output_sha256": "8d9a80f8150cab0809a641f68a998830a769ff59086f4a0408d2ffea68813538"
+    },
+    {
+      "name": "memory-2-31-1",
+      "instructions": [
+        "b900069f",
+        "b940069f"
+      ],
+      "states": 16,
+      "qemu_sha256": "238654ada64410a10adb4b27aa78d9cacf8da4b52c9deaa00497f82c86a926e8",
+      "output_sha256": "50fd04dbe5697b4eb89fbbb5c9e1fe441db41276738b8e2cb679ff2643e897b3"
+    },
+    {
+      "name": "memory-2-31-7",
+      "instructions": [
+        "b9001e9f",
+        "b9401e9f"
+      ],
+      "states": 16,
+      "qemu_sha256": "6ab97c4203ea45036133282eac3deaabf579782c20af9a50c584ad12c1a4afb5",
+      "output_sha256": "daae3d29db9f8936f7a316fed30fe676156e8487a2f7d4ddfc4799509af6a9e9"
+    },
+    {
+      "name": "memory-2-31-63",
+      "instructions": [
+        "b900fe9f",
+        "b940fe9f"
+      ],
+      "states": 16,
+      "qemu_sha256": "96343121cd28f8be5d2663e62cab125cf1cae7f5f89ac456b2abda8f01e01edb",
+      "output_sha256": "31b2acc0fdbe16dbbf96cdf16378562bf2f613739d70b0ac3c6673ab54a05141"
+    },
+    {
+      "name": "memory-3-0-0",
+      "instructions": [
+        "f9000280",
+        "f9400283"
+      ],
+      "states": 16,
+      "qemu_sha256": "ccde1ebd140ada9c4ca07b920a8d63ceff50a0a328c7eec75fd7b047f1bd970d",
+      "output_sha256": "f61d3f06015f89121849e209cc514ac5a2f6925e686064ceedd580f9d24923b0"
+    },
+    {
+      "name": "memory-3-0-1",
+      "instructions": [
+        "f9000680",
+        "f9400683"
+      ],
+      "states": 16,
+      "qemu_sha256": "33f156eaba8fd0e2df0c1a0c0cd8af742ac5b7675bd4fee215da81115548024c",
+      "output_sha256": "34802d207ef06f990459388602884c6fb5cf60a97b23b16945b6fcbc707d038c"
+    },
+    {
+      "name": "memory-3-0-7",
+      "instructions": [
+        "f9001e80",
+        "f9401e83"
+      ],
+      "states": 16,
+      "qemu_sha256": "7e30847d962b471b7165148c2013ab756195ffdcf2f17832a1ca8bb653621aae",
+      "output_sha256": "d6c4a1dbed3b6bc952ee3a69a387a07501754684a7f9b30d3dd3cea01e5c4d5f"
+    },
+    {
+      "name": "memory-3-0-31",
+      "instructions": [
+        "f9007e80",
+        "f9407e83"
+      ],
+      "states": 16,
+      "qemu_sha256": "19e061fa66a07432b266c73805366944f32fdf123bd57180b9711b79408c0f16",
+      "output_sha256": "883da06db46d3ff092b5c7be090120fc9e56b0c443683f4a22798354662f2dad"
+    },
+    {
+      "name": "memory-3-31-0",
+      "instructions": [
+        "f900029f",
+        "f940029f"
+      ],
+      "states": 16,
+      "qemu_sha256": "4b6282080a7e5db1761ab4a6df347ca80cc1e8080940d1332c9890ded32edee6",
+      "output_sha256": "19d065a9e4535615bfe5475dcd0bb95fa4f9f47794aee73b8cb699736bc8fc99"
+    },
+    {
+      "name": "memory-3-31-1",
+      "instructions": [
+        "f900069f",
+        "f940069f"
+      ],
+      "states": 16,
+      "qemu_sha256": "e4f83313126498f017a4f72e7e2009bac80dd169a7ee3b9a10e10bdaeff573ad",
+      "output_sha256": "2526c18d06ab5ad3f12cf04ddbc770047792459447d8c74457688cfd60fd7d35"
+    },
+    {
+      "name": "memory-3-31-7",
+      "instructions": [
+        "f9001e9f",
+        "f9401e9f"
+      ],
+      "states": 16,
+      "qemu_sha256": "9bfa510cd9fa7ef5b7e43d27143bf6daf08a08e39d32de99ed2ccb14374f1a67",
+      "output_sha256": "846533607997875fa442df7aa91a5d22e55ea91283225113977748d39b2dbe6e"
+    },
+    {
+      "name": "memory-3-31-31",
+      "instructions": [
+        "f9007e9f",
+        "f9407e9f"
+      ],
+      "states": 16,
+      "qemu_sha256": "b9ce5856a13fa20cbdc6f765ceeb11129179415b468e90f12525afec54957496",
+      "output_sha256": "9b051dce7097f695c224004075117b22339b44ddcea0a1aa8f367d560593d4d6"
+    },
+    {
+      "name": "backward-loop",
+      "instructions": [
+        "d28000a0",
+        "f1000400",
+        "54ffffe1"
+      ],
+      "states": 16,
+      "qemu_sha256": "76ca8740b10b80b311a5a7a445ef9c5a652130aac7ecdd254c680e25cc66f99f",
+      "output_sha256": "f1ffe4d95218d869d7640c5f340e0bfc9f838fee94e6fca78bed3eb181e11463"
+    },
+    {
+      "name": "unconditional-skip",
+      "instructions": [
+        "14000002",
+        "d2800020",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "7d3c465a3a958f6371acbc9c079f5af856a790865501072d9db556d60d6febac",
+      "output_sha256": "48944e8eb35e2ce3174feafdf7c8d0fc953ad850feb0c48df73840c0c22af844"
+    },
+    {
+      "name": "sp-roundtrip",
+      "instructions": [
+        "d10043ff",
+        "910043ff"
+      ],
+      "states": 16,
+      "qemu_sha256": "478a02f2a1bbc29a63a739245c9b3d6190a82535b3e475cf84ea5e5185250b1a",
+      "output_sha256": "e35e2f4f93a3730d5bbdb86436c591e389e6b74575a13defb1757f044d303547"
+    },
+    {
+      "name": "compare-sp",
+      "instructions": [
+        "f10003ff"
+      ],
+      "states": 16,
+      "qemu_sha256": "c4334d06b4eb7962bf9dee7181a81e248f108746dbd2d4f6815b8fd40006599f",
+      "output_sha256": "3ce7779f9e504f09ce61c8a602ba0d2d7203bbe19c6b8dc96992b06fae1ac7e1"
+    },
+    {
+      "name": "cbz",
+      "instructions": [
+        "b4000040",
+        "d2800021",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "2706e196861e435d3c2e3e9fab0e56c932b5e010de0766479dac087f7cd89360",
+      "output_sha256": "0ad1230e1a8abc619177ab1e2738a8c8d2fbd229e69fefe8f7366fbb23042baf"
+    },
+    {
+      "name": "cbnz32",
+      "instructions": [
+        "35000040",
+        "d2800021",
+        "d503201f"
+      ],
+      "states": 16,
+      "qemu_sha256": "7a540247cabcb830855d54979267cd7b0fd1c1e01064829facd7a694faee21dc",
+      "output_sha256": "0a3cd51414f21a5e2a1a03388a41eb03e9a03fd780a1366f925301da697bb8db"
+    },
+    {
+      "name": "mixed-0",
+      "instructions": [
+        "711cded1",
+        "713556b5",
+        "1299b6c8",
+        "91331e6b",
+        "b131d536",
+        "f29f1de0",
+        "d2b24c50",
+        "f2839f44",
+        "d2a1ebb0",
+        "d2c340b5",
+        "51216f03",
+        "f11d8ba5"
+      ],
+      "states": 16,
+      "qemu_sha256": "ddaf203532119c71e5417b708f6e024ef636da458bad789f41331cfa4a4c706e",
+      "output_sha256": "1b31f7c3bd09ba82bc98b893c6bb43e91fa4e016df3e1dea2bd3725d3c8f0959"
+    },
+    {
+      "name": "mixed-1",
+      "instructions": [
+        "f2889fb3",
+        "11277a41",
+        "7138b3fe",
+        "12a0f10b",
+        "f2850e6f",
+        "91115b0a",
+        "d29cce2b",
+        "310d55bd",
+        "911420a3",
+        "311b0b31",
+        "92a77eca",
+        "92fda843"
+      ],
+      "states": 16,
+      "qemu_sha256": "02deee8e61b8b7e2ab29ddc1fdfb9d4d9685cf653159a36d6e57494f8afd749f",
+      "output_sha256": "107bfe02fd7faa7d191839724660a7c95b0a5474583d62a1144a79f5c98454b4"
+    },
+    {
+      "name": "mixed-2",
+      "instructions": [
+        "d2f08cd1",
+        "f29c742c",
+        "f2b1f555",
+        "7293c768",
+        "92a69353",
+        "911f71f1",
+        "b1231cbb",
+        "b10085e6",
+        "110c4782",
+        "713d623c",
+        "f1346112",
+        "313bc979"
+      ],
+      "states": 16,
+      "qemu_sha256": "a7faaa1feb082b8b52d58df2b771c31f8431f0578730ceb56bd5ba57c9baa687",
+      "output_sha256": "4800084b7891689ba9dd136a40ced4096342aa6b0f466f0f901db82f8d502716"
+    },
+    {
+      "name": "mixed-3",
+      "instructions": [
+        "511be7de",
+        "12a299b9",
+        "129f0064",
+        "7288f631",
+        "51187d58",
+        "92e64d67",
+        "f2aa0144",
+        "f2948ba0",
+        "31190146",
+        "b112d986",
+        "71236ceb",
+        "71215719"
+      ],
+      "states": 16,
+      "qemu_sha256": "fb2944cb08f7fa983c06820000defebe3f216fcf6bf086e9997cea062283edc7",
+      "output_sha256": "0518f6fda771b15038aeecc8110e4b915132dbc387618ff11d733a085b046d49"
+    },
+    {
+      "name": "mixed-4",
+      "instructions": [
+        "12bb709b",
+        "12b0b67c",
+        "92a0df52",
+        "b118e516",
+        "72988887",
+        "51126a89",
+        "b1107c89",
+        "51303c85",
+        "f29aab11",
+        "b127b6d2",
+        "52b132c7",
+        "f104cb52"
+      ],
+      "states": 16,
+      "qemu_sha256": "20936d811c77f0d1525ed02b0e1d2afc8504a436eae74f5c7dc2db122952d86c",
+      "output_sha256": "fed6cc00ae469c1487dc1370a6eb50d4afb7cfd508194f6f87bf4cec68256c6c"
+    },
+    {
+      "name": "mixed-5",
+      "instructions": [
+        "d1103e38",
+        "91375a69",
+        "513a84af",
+        "12a5baaa",
+        "7127f99a",
+        "52bf44a2",
+        "b12eb1d7",
+        "72b084cb",
+        "312513c2",
+        "5133a922",
+        "3130af3a",
+        "128dfb6d"
+      ],
+      "states": 16,
+      "qemu_sha256": "58cac7d01ed06bd0a79cd22af341f6ed519d19e90eb6aad043fb41a3c0f7376c",
+      "output_sha256": "481f36832403881c7e73c0d83d12ca15d3dd078db3abcdcc61ad1b4f0348b2a3"
+    },
+    {
+      "name": "mixed-6",
+      "instructions": [
+        "529fca98",
+        "911c82f8",
+        "91380573",
+        "92cc5ef3",
+        "52a1d0b5",
+        "512673f1",
+        "91024731",
+        "92be6fb1",
+        "92c2e2d6",
+        "b1274898",
+        "72b82889",
+        "72a2819e"
+      ],
+      "states": 16,
+      "qemu_sha256": "8966dd9f88fa7b9b1669fcdcb049e7d143d33dfa542428b6c9aa4bf3b820163a",
+      "output_sha256": "865537d3c57cee73951d84ac456c3e4b28ff1b7a6d1d5207a79622720bcb2ab5"
+    },
+    {
+      "name": "mixed-7",
+      "instructions": [
+        "7281f4fd",
+        "d2f263bc",
+        "128e7d88",
+        "b13acded",
+        "511a76bd",
+        "d2d377af",
+        "f129bc32",
+        "72860fea",
+        "92a5095e",
+        "f1314b80",
+        "92aa53cb",
+        "d292f4c6"
+      ],
+      "states": 16,
+      "qemu_sha256": "db9f52bd946e3480fef5851d8d5fa761f65a936e8108c084e1c3e2fca4f41d37",
+      "output_sha256": "02bb48bc7dc357a26cc0442a54d00f97172e6cb6dc6b5e067f2c513f77eb12b4"
+    },
+    {
+      "name": "mixed-8",
+      "instructions": [
+        "1130c799",
+        "d29951c0",
+        "11258b8c",
+        "12aa506e",
+        "1295db3d",
+        "913de51a",
+        "712574ca",
+        "7299d803",
+        "d2a33ebd",
+        "f29bbcf3",
+        "52aa6850",
+        "71361255"
+      ],
+      "states": 16,
+      "qemu_sha256": "25ed64e561ba1f6c983b4519ff345ab91f7779695514f04e3ce7387f6abdf2f6",
+      "output_sha256": "a43fbd4f4795f0fe491e9d768cd7cfa92ae40c5e142c232bb94129464be5d298"
+    },
+    {
+      "name": "mixed-9",
+      "instructions": [
+        "b110e71e",
+        "913c78fb",
+        "72b83dd6",
+        "510c9e58",
+        "f2c53799",
+        "f2e0de35",
+        "313fd4ed",
+        "f2c24840",
+        "5125ef5c",
+        "92ef6365",
+        "d10697ac",
+        "f1273d8a"
+      ],
+      "states": 16,
+      "qemu_sha256": "ade4ba390a7105c350740a6f7827e62efe35173e27bb4371416f4b0376ae8c18",
+      "output_sha256": "227a69052b58dc96cc137b29d7af249dd417b43110da4c65f9cfaea40dc76207"
+    },
+    {
+      "name": "mixed-10",
+      "instructions": [
+        "f12c9fa7",
+        "b125931e",
+        "12a865aa",
+        "f132cd33",
+        "1291be37",
+        "9105c672",
+        "311de91e",
+        "b13f3b51",
+        "72aadcbc",
+        "5109cd4d",
+        "d1117d33",
+        "d1120390"
+      ],
+      "states": 16,
+      "qemu_sha256": "6ee5f90c6492db3b2d6f5c13b2b47d2bf91d13931b7a89695f23040f82c462de",
+      "output_sha256": "5b99b6167ddc0241077a6768dbe738abfeb6dba7f66474798db7c422c2bfa684"
+    },
+    {
+      "name": "mixed-11",
+      "instructions": [
+        "f2d25922",
+        "f2a4ca3b",
+        "511b3da8",
+        "929bcbf3",
+        "f2c1f8a3",
+        "9103eb5b",
+        "72a41448",
+        "129cb382",
+        "d2e3ad1b",
+        "712679b8",
+        "113c15b8",
+        "52915166"
+      ],
+      "states": 16,
+      "qemu_sha256": "86f8893f02d0e665331f303c20cf4997f0e36c1955133a32122f8fa06767c9b7",
+      "output_sha256": "ab521af7ac126708387f985d8c8ea2fe0141ade2ab5dcda05916f0928482b737"
+    },
+    {
+      "name": "mixed-12",
+      "instructions": [
+        "b13b6862",
+        "911b45a6",
+        "91045f0e",
+        "928ea12e",
+        "512da24c",
+        "f2cad30e",
+        "92fc6ddc",
+        "b13f6039",
+        "f13caacc",
+        "910cd727",
+        "528f7820",
+        "f1218065"
+      ],
+      "states": 16,
+      "qemu_sha256": "7ebb228c9fab0efbd0e42e275dc5cb20282bc8cc5b8559b37331369f2c9c8da8",
+      "output_sha256": "bcedd83436f84e2a4a46e65e0e2556ff1c07899059972814433fbdd8367fda56"
+    },
+    {
+      "name": "mixed-13",
+      "instructions": [
+        "12b5fa57",
+        "513bfe67",
+        "11126148",
+        "51005fc6",
+        "d2ed3da0",
+        "72bc350e",
+        "d299a368",
+        "d2e9a330",
+        "11122e98",
+        "52a46e11",
+        "7297d0d1",
+        "5100f08e"
+      ],
+      "states": 16,
+      "qemu_sha256": "5d6da97fd2652957a82dca028e29a8009c9894d650699fba5002205a3cf7a03e",
+      "output_sha256": "5e687cff4bd88d8286b71b520a22c1ebab784fc64a85008f396ad551cbc9688f"
+    },
+    {
+      "name": "mixed-14",
+      "instructions": [
+        "92d17bd1",
+        "d2e5f3ec",
+        "b13762c1",
+        "112cc9ee",
+        "d2b012e8",
+        "72aea584",
+        "f2d2686f",
+        "d12636a3",
+        "72ae3027",
+        "f2995645",
+        "929ec44c",
+        "91311af0"
+      ],
+      "states": 16,
+      "qemu_sha256": "1a0eddeb39d6ede9d059783c2ee8ded9c4bd378549ffb2e0667b3d67bf3c2580",
+      "output_sha256": "3f360c30fd1f85cf3b1618f76fe52c7f20017802d6b3231a8bcaf8963799f5c7"
+    },
+    {
+      "name": "mixed-15",
+      "instructions": [
+        "913de9b1",
+        "711887d8",
+        "1127e3ef",
+        "1101f476",
+        "92ab9c78",
+        "513b6670",
+        "528a6556",
+        "d29bea3e",
+        "5105b31c",
+        "510ac8de",
+        "b1284bd8",
+        "72931df5"
+      ],
+      "states": 16,
+      "qemu_sha256": "b2b967f1b5376ce5f7017b636ed5e86eac639fbeb4e51e5734fecd7c2804fae1",
+      "output_sha256": "aff8097e3ff9a422fc2cd51efd97b2cc1cf7d9d3c6b3cc24810a54acaf4e7a49"
+    },
+    {
+      "name": "mixed-16",
+      "instructions": [
+        "128686a0",
+        "128ac4e8",
+        "d10b7ba7",
+        "72b2ee9e",
+        "f2c201b5",
+        "511b1ba0",
+        "f29adf6e",
+        "f2f680e3",
+        "72a21572",
+        "5299b66e",
+        "312633b2",
+        "3103bacf"
+      ],
+      "states": 16,
+      "qemu_sha256": "b6e2ae8090eaa28bf0daf10346ff11ad79803bbad7e1257fade6f7e30ff27c65",
+      "output_sha256": "3e9449547963fbf7fa462b11dc8a6b8eca57f34393d554b31d6bf261975414ee"
+    },
+    {
+      "name": "mixed-17",
+      "instructions": [
+        "728b89ce",
+        "b10844c4",
+        "f2bae86a",
+        "d2e52211",
+        "911d0102",
+        "d11fe56b",
+        "92b0b723",
+        "f2e6f6c0",
+        "3117be60",
+        "b10c9eb6",
+        "12aff186",
+        "710efa44"
+      ],
+      "states": 16,
+      "qemu_sha256": "0532d9fcab03757cd4b1cc4451715c16b0c146eb1b0274b66900b16b8de9d3e5",
+      "output_sha256": "82ac3c11c8de302c56fbf0d3fbac86f55f8724dbdb718b38b7668a661b744658"
+    },
+    {
+      "name": "mixed-18",
+      "instructions": [
+        "9101877b",
+        "111a3702",
+        "f1347ac0",
+        "912ce888",
+        "12af991b",
+        "1118c768",
+        "b12ced6d",
+        "12937b6d",
+        "72bc1cc6",
+        "72869308",
+        "911ab2a9",
+        "f28fbf12"
+      ],
+      "states": 16,
+      "qemu_sha256": "cc3dfc6ad65fc315c3809cde1b12f42243810653aebcd99b26e57743ede01161",
+      "output_sha256": "d5772a612963cbf85e2710e29fe2144dddd7f0af76c05ca6a7ee698312bbd8a5"
+    },
+    {
+      "name": "mixed-19",
+      "instructions": [
+        "92f4f17e",
+        "52950309",
+        "d113fc95",
+        "511437a7",
+        "52b48f38",
+        "5294eb30",
+        "528140b7",
+        "5107f29a",
+        "528a4259",
+        "113b7ae8",
+        "91161901",
+        "113bc4ef"
+      ],
+      "states": 16,
+      "qemu_sha256": "e5db8a63c1ddeb9a22c513461dd1691f0c1965f718f0c1ad3b6fd73356b1bd93",
+      "output_sha256": "4b58de5ad32ee9bf9acd752205eb91740646e394c0633fbbc4032b9519b83167"
+    },
+    {
+      "name": "mixed-20",
+      "instructions": [
+        "f12b6728",
+        "92bf38a7",
+        "d10ac321",
+        "f28e8db8",
+        "52b9afed",
+        "d13334f3",
+        "12a900aa",
+        "112d42d0",
+        "f1199be7",
+        "12a91aed",
+        "1103683e",
+        "913c6725"
+      ],
+      "states": 16,
+      "qemu_sha256": "370c84e27b0650cb0fb53b554f612c8e6ec8b49fbc02eea3c931829cb7576061",
+      "output_sha256": "75f700e6881cb5fe2702a59f34b789618fb6e4cc73ed8d50babfb64f141ec1e3"
+    },
+    {
+      "name": "mixed-21",
+      "instructions": [
+        "111183ad",
+        "52a189de",
+        "112cd1d3",
+        "513d965a",
+        "12941013",
+        "d299ecfb",
+        "f115b4a4",
+        "52992db6",
+        "92cc03e1",
+        "72a6f446",
+        "f2db540a",
+        "710e9101"
+      ],
+      "states": 16,
+      "qemu_sha256": "1cc0c8ddd7ff08333c75109a96795b4f03e41921b10f2258d03782d539ac65af",
+      "output_sha256": "212b37b4ecf385cbf2d335885a5e90e09208cfc5652092db8b58d08391a2707d"
+    },
+    {
+      "name": "mixed-22",
+      "instructions": [
+        "1125bae8",
+        "f2f74961",
+        "71068c92",
+        "11173b2f",
+        "1133b036",
+        "52946ae1",
+        "f13811cb",
+        "310f4661",
+        "511efa00",
+        "f290f7c6",
+        "111af575",
+        "f2b88e88"
+      ],
+      "states": 16,
+      "qemu_sha256": "75b0d1dd09ec9eece23ab6612a8d05c516a8e012611de1cdd2800a81146410c9",
+      "output_sha256": "624caf638cff20a6d6097312054917d7d5f3d96e6a437a816c7e28c511dae011"
+    },
+    {
+      "name": "mixed-23",
+      "instructions": [
+        "12812160",
+        "f113947b",
+        "f287ae4c",
+        "711c1896",
+        "1297764a",
+        "11072376",
+        "312e3df0",
+        "31182f0d",
+        "5284c1ac",
+        "d2b55be7",
+        "d1110059",
+        "129b1a2f"
+      ],
+      "states": 16,
+      "qemu_sha256": "277ac915c026bbf0c3fc37447541dfb5b802b7809cdab1454f4d1cb44ba78c9c",
+      "output_sha256": "b8e73a97d6d4293fbaf02850febf5fcd1af0681fd9239f0b466ea5744db1ce29"
+    },
+    {
+      "name": "mixed-24",
+      "instructions": [
+        "92b403c5",
+        "92af96a3",
+        "52a4a6dd",
+        "528e5c87",
+        "d2a0c262",
+        "91331a07",
+        "f11652fd",
+        "b12017e0",
+        "728be5fe",
+        "f11fa6a4",
+        "92861c30",
+        "31239040"
+      ],
+      "states": 16,
+      "qemu_sha256": "56cef38b5d913ad4ccec0edf6361d7ca5eb3ac91abe07c639d7003e96951a5c6",
+      "output_sha256": "c34bf951dfe9dd4d6b9aec4fd421a0333a97f46b37934cd7d612b39d2bfc87aa"
+    },
+    {
+      "name": "mixed-25",
+      "instructions": [
+        "f114dad8",
+        "529def41",
+        "12a42d48",
+        "9136d4be",
+        "72862227",
+        "b13a89e3",
+        "d1062022",
+        "12ad02ec",
+        "913657e8",
+        "d136619a",
+        "52a8bfb3",
+        "b101e133"
+      ],
+      "states": 16,
+      "qemu_sha256": "ceb6f18dc93992b6bef48fb2b05d0ee4db01d9a28230f6eec7d4805e07517b6f",
+      "output_sha256": "e849efa6f430f165a6cf7276432e7995a5a42cf049d44756b9268fe1659e17e3"
+    },
+    {
+      "name": "mixed-26",
+      "instructions": [
+        "d13df70c",
+        "f138138b",
+        "b13b9de9",
+        "d104361a",
+        "12ab827b",
+        "d2c458b0",
+        "529155c7",
+        "92da1c7d",
+        "1293e9cf",
+        "7136134e",
+        "92a97f68",
+        "51352af2"
+      ],
+      "states": 16,
+      "qemu_sha256": "e993ce15babc90ff291741b17eaf40aed4b1e32120b11a98e2863cc8dcb8036a",
+      "output_sha256": "59f5e2b743998fdf522ceefa132d78fe893b720b468f551511980c463a28987e"
+    },
+    {
+      "name": "mixed-27",
+      "instructions": [
+        "52b097d8",
+        "9100eb87",
+        "b125a380",
+        "d13ab310",
+        "d2ad1ce9",
+        "51346d38",
+        "52979776",
+        "72b7e6b9",
+        "12adb607",
+        "710b6391",
+        "52b0c3aa",
+        "712fa658"
+      ],
+      "states": 16,
+      "qemu_sha256": "6600b0fe9cf9d8447e48b1c9ec543ee27298466d27f97950993a16d4a5458b19",
+      "output_sha256": "c2b58f351c48baed9e869567e14dba9a743aceadec49d1ab8121afd23839e7c6"
+    },
+    {
+      "name": "mixed-28",
+      "instructions": [
+        "12be679c",
+        "510cb9be",
+        "d115066d",
+        "d1281a90",
+        "91061ed2",
+        "111dcb8e",
+        "d2ac3610",
+        "1117c062",
+        "712491e0",
+        "3127b212",
+        "d2a0b64c",
+        "d2dbf920"
+      ],
+      "states": 16,
+      "qemu_sha256": "a2bcd1457ba410b106659018c348440826e67b820639feb6a32ca929ea9c88ce",
+      "output_sha256": "ca9d4058fcf30790f0a6c201ceda1c35aeea72555191ad42c25bef68eedae577"
+    },
+    {
+      "name": "mixed-29",
+      "instructions": [
+        "d29ebbae",
+        "91197cc4",
+        "52b14e58",
+        "912ac659",
+        "7121cf50",
+        "72924d9a",
+        "91222feb",
+        "d11b59f3",
+        "72b89f7e",
+        "728aa023",
+        "12a894e1",
+        "911c1135"
+      ],
+      "states": 16,
+      "qemu_sha256": "bc8dbadd7f18ed36c5d9c85683cb6c90a81a82aa75f941275e8bee4cc8d8bc01",
+      "output_sha256": "371b229c2e52e98801c0f6597120d622c4b6cad3b3539e7425b38a14d3c6041c"
+    },
+    {
+      "name": "mixed-30",
+      "instructions": [
+        "f13e1241",
+        "529a28f6",
+        "d28e9690",
+        "d13a209b",
+        "d13187ad",
+        "d297e28e",
+        "d28dc89b",
+        "12a655e0",
+        "111277a0",
+        "710202d0",
+        "3100b88e",
+        "72a9be2d"
+      ],
+      "states": 16,
+      "qemu_sha256": "f587cbc8a0b176f2a9bcd634afb026cdd48a24351cbf54382f96ddff22283519",
+      "output_sha256": "a112480bd81a551effa8613becbc8acf3a2cb6328107fe329ddc70b1197c9e57"
+    },
+    {
+      "name": "mixed-31",
+      "instructions": [
+        "d29a3d05",
+        "12b9561a",
+        "12a0daa7",
+        "7284e426",
+        "710add8d",
+        "12ae9ee0",
+        "9280ece7",
+        "52ad7359",
+        "d290881b",
+        "31204f98",
+        "72aa0796",
+        "d289ec11"
+      ],
+      "states": 16,
+      "qemu_sha256": "0e6e79c7fce98210f12e63d36191e73cbb72b7b7426372f3a0c2d95ada7568d9",
+      "output_sha256": "7db8f4508a47edda2510c2d3e4428dec501f9161470cccc0352e3a001d399065"
+    }
+  ]
+}

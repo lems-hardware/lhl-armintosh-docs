@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "upstream_commit": "9ba551af1a8206571471a7ae3bd91ca6016eeed6",
+  "compiler_source_sha256": "6370546303e821624f3d6d29ccf811f375d16360331a89fb0ca0cc990c870086",
+  "scope": "Upstream ignored SM3/SM4 tests; destination vectors against QEMU, plus their native/model checks; not full architectural state",
+  "oracles": [
+    {
+      "family": "sm3",
+      "cases": 7296,
+      "vector_bytes_per_case": 16,
+      "artifacts": {
+        "expected.bin": {
+          "bytes": 116736,
+          "sha256": "b1366cb62cdfb87851918fc6b85556f91266da675ba8d39d7010f47eceaafd1d"
+        },
+        "inputs.bin": {
+          "bytes": 3735552,
+          "sha256": "b9a47b30734f4eb0a669ab087c8c4083b813bfc862e1ce785786f2a41c0a6036"
+        },
+        "lowered-Round { second: false, nonlinear: false, lane: 0 }.bin": {
+          "bytes": 114,
+          "sha256": "20fdd0d3e5fd3be52e8cc4c3a304556a6e6ad0f964607cb9bea6731355ddbf1d"
+        },
+        "lowered-Round { second: false, nonlinear: false, lane: 1 }.bin": {
+          "bytes": 114,
+          "sha256": "f5d81d048c514ba9d2b40819a28ee2f8061cb71d842d70ecb7b9d8627f140b13"
+        },
+        "lowered-Round { second: false, nonlinear: false, lane: 2 }.bin": {
+          "bytes": 114,
+          "sha256": "55dd7498b97750f71915b2b9a1be17db1ba19fa044372a068ea23a380a257a9e"
+        },
+        "lowered-Round { second: false, nonlinear: false, lane: 3 }.bin": {
+          "bytes": 114,
+          "sha256": "59897f4033184ca4a61e844cdf6252d086f5adb43e0731b9c986423355fea99c"
+        },
+        "lowered-Round { second: false, nonlinear: true, lane: 0 }.bin": {
+          "bytes": 123,
+          "sha256": "6c7e837a4696151efa6071a8efa954b5ea76e2032e822593c7c56d4affbd185e"
+        },
+        "lowered-Round { second: false, nonlinear: true, lane: 1 }.bin": {
+          "bytes": 123,
+          "sha256": "ee90cf0d5b0810de15542c9b78174728b79e5b3004365c6b34d4a5dfb055f47a"
+        },
+        "lowered-Round { second: false, nonlinear: true, lane: 2 }.bin": {
+          "bytes": 123,
+          "sha256": "285cffb96e6274907aa73bc2fc068e08e3ff4eb008492cde21201808cfcf3ac0"
+        },
+        "lowered-Round { second: false, nonlinear: true, lane: 3 }.bin": {
+          "bytes": 123,
+          "sha256": "f9effb7de3c899b5ec414a493f851bc6d773cecdd38db87874525e2240f07ec8"
+        },
+        "lowered-Round { second: true, nonlinear: false, lane: 0 }.bin": {
+          "bytes": 124,
+          "sha256": "ec2f24cfb3c6e72875aee7fc8922b1b8fcc8aed0c738889588b44705d84535b2"
+        },
+        "lowered-Round { second: true, nonlinear: false, lane: 1 }.bin": {
+          "bytes": 124,
+          "sha256": "036b9d7a031d609662cbce7355bb5b64d611dd330092b548097bfa514e026703"
+        },
+        "lowered-Round { second: true, nonlinear: false, lane: 2 }.bin": {
+          "bytes": 124,
+          "sha256": "9949db5c8316874b2c950506567f0892455f8d3c0ded43a229d6caeaaefa3fec"
+        },
+        "lowered-Round { second: true, nonlinear: false, lane: 3 }.bin": {
+          "bytes": 124,
+          "sha256": "15917ab127234a4cc344f2bf78fc49e584107001305bfcec862a9f1a779becc1"
+        },
+        "lowered-Round { second: true, nonlinear: true, lane: 0 }.bin": {
+          "bytes": 130,
+          "sha256": "992c73ba106e14a450039022e336a1c8bd2127de6cd56c91de08eac59911c7d2"
+        },
+        "lowered-Round { second: true, nonlinear: true, lane: 1 }.bin": {
+          "bytes": 130,
+          "sha256": "5fd3ef08ad15cbc514121b49698fc1eb2e7ff45fe615cd71df3ee6fba02b403d"
+        },
+        "lowered-Round { second: true, nonlinear: true, lane: 2 }.bin": {
+          "bytes": 130,
+          "sha256": "ef03c3162244dc994a467bcea1bed879249aa8e798274307d3e849a539b12835"
+        },
+        "lowered-Round { second: true, nonlinear: true, lane: 3 }.bin": {
+          "bytes": 130,
+          "sha256": "22a7b5ae749b8daade9e4102a7ac489f2d85194e2d1fa13d4b97c6f2070181f6"
+        },
+        "lowered-Schedule1.bin": {
+          "bytes": 227,
+          "sha256": "add2ead73fd544b68947407794eb16aa4ddbf036175a4729a9c7e8ad34ff53cf"
+        },
+        "lowered-Schedule2.bin": {
+          "bytes": 188,
+          "sha256": "cd15434647b975fc18e816f7eeecc2628970dc5271a2d5db72b813e36503f7d2"
+        },
+        "lowered-Sum { third: 3 }.bin": {
+          "bytes": 79,
+          "sha256": "c62a2966f3d5ad8266ab384848e5d864153bf2890d949d8262c94779014b6510"
+        },
+        "oracle": {
+          "bytes": 3941032,
+          "sha256": "054d487db3011f1db22002f8a3c2ef64ba42454cb60b0f647015649b222a02e5"
+        },
+        "oracle.S": {
+          "bytes": 1014392,
+          "sha256": "051f5d99240c9d3c19cf3b10cf306b6e6adc9020bc2fe78ae30ab5da3d017c49"
+        },
+        "oracle.o": {
+          "bytes": 3940848,
+          "sha256": "092b75b2ab94aaae13e505f7920e3b16f284f77f7c57aa1c0b7c3360683a7e74"
+        },
+        "qemu-results.bin": {
+          "bytes": 116736,
+          "sha256": "b1366cb62cdfb87851918fc6b85556f91266da675ba8d39d7010f47eceaafd1d"
+        },
+        "qemu-stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "family": "sm4",
+      "cases": 576,
+      "vector_bytes_per_case": 16,
+      "artifacts": {
+        "expected.bin": {
+          "bytes": 9216,
+          "sha256": "92ef49a7b4204007f2b4fc7abca32ea8c7fbb185da314ca5fba6197309f281d1"
+        },
+        "inputs.bin": {
+          "bytes": 294912,
+          "sha256": "ceac5b48b4c906e89f176c8b794c68d5ce9640511cade8f0a419d8bc7943c3d2"
+        },
+        "lowered-Encrypt-0-0-0-gfnifalse.bin": {
+          "bytes": 24299,
+          "sha256": "5563683f6292860a6d21daac442cae327dfb07e5f37f551d709b8798c534db7c"
+        },
+        "lowered-Encrypt-0-0-0-gfnitrue.bin": {
+          "bytes": 503,
+          "sha256": "2211fa5e32c161e5adf9967c90573d6dd50f1617c958e44d3271344fb9a047e8"
+        },
+        "lowered-Encrypt-0-0-2-gfnifalse.bin": {
+          "bytes": 24299,
+          "sha256": "039b3727918ef795a0cc45bba22647499e9f368294cb635d4f1722d0082b5ce9"
+        },
+        "lowered-Encrypt-0-0-2-gfnitrue.bin": {
+          "bytes": 503,
+          "sha256": "b8d36f43e5b7ba418f4bcceccebd7cd05e72d8563a1c02f4b78bd875b6c92178"
+        },
+        "lowered-Encrypt-31-31-2-gfnifalse.bin": {
+          "bytes": 24299,
+          "sha256": "69f6bbd53df10f1bdf2723b08f55aab000a0fc7780c3085b8738d9840a3a4e70"
+        },
+        "lowered-Encrypt-31-31-2-gfnitrue.bin": {
+          "bytes": 503,
+          "sha256": "03617fb90966b7ed7eeebe7e2ae445d79b810958e59cec12d51d9bee6b04241b"
+        },
+        "lowered-Encrypt-31-31-31-gfnifalse.bin": {
+          "bytes": 24299,
+          "sha256": "cc76c4d14c6196a008cf2d9d02f60933971fad730cd771a28b124bb09d2a78fe"
+        },
+        "lowered-Encrypt-31-31-31-gfnitrue.bin": {
+          "bytes": 503,
+          "sha256": "68ebc7e4e04a255c31d411cebe771e74357ba0494e21c7d32a0349f3f9b5dd96"
+        },
+        "lowered-ExpandKey-0-0-0-gfnifalse.bin": {
+          "bytes": 24243,
+          "sha256": "5770c14fcd94cc8dd023299a98e1247934856adeb40e4dbf00acfb24a778c62b"
+        },
+        "lowered-ExpandKey-0-0-0-gfnitrue.bin": {
+          "bytes": 447,
+          "sha256": "3e88e5eadc78fb666f9a88e1ea751de2df96cd7e349b7785c7bdd649d8967ead"
+        },
+        "lowered-ExpandKey-0-0-2-gfnifalse.bin": {
+          "bytes": 24243,
+          "sha256": "e786badc12b717088a5d7bb72f39bc50ec6b258767bb4112ff0635bb598a5367"
+        },
+        "lowered-ExpandKey-0-0-2-gfnitrue.bin": {
+          "bytes": 447,
+          "sha256": "b5d0aa60b28cf2d38cf4059f4bfc7788a1c7390efc08d883a907f5f72f2c8156"
+        },
+        "lowered-ExpandKey-0-1-0-gfnifalse.bin": {
+          "bytes": 24243,
+          "sha256": "f3f74e7a5f071b87d03bf48b6afe7f6929018f72db9f773f8e7fffbc5499dc0b"
+        },
+        "lowered-ExpandKey-0-1-0-gfnitrue.bin": {
+          "bytes": 447,
+          "sha256": "b129f79dbf2d6030593f8a4e5535181b7785074acdc1d4062d7e18fb9cb54699"
+        },
+        "lowered-ExpandKey-0-1-1-gfnifalse.bin": {
+          "bytes": 24243,
+          "sha256": "fdcc7869dbb80f24186e62fc20bbd88f8979d7bd06547cf99240a387f2ef05a4"
+        },
+        "lowered-ExpandKey-0-1-1-gfnitrue.bin": {
+          "bytes": 447,
+          "sha256": "2afc9de66cc4b3c58a75168d358d892ffeb4b0b4d06df706ca5be54ed8261a94"
+        },
+        "lowered-ExpandKey-0-1-2-gfnifalse.bin": {
+          "bytes": 24243,
+          "sha256": "5b9581b2c4e52a0fc4a0c79a4f6168d113a24d89776413470b2912734376599d"
+        },
+        "lowered-ExpandKey-0-1-2-gfnitrue.bin": {
+          "bytes": 447,
+          "sha256": "cdb09f6f24bf78d852a7eb0dc4d6921fb611eb5d4cc6e78aefed563277358f96"
+        },
+        "lowered-ExpandKey-31-1-1-gfnifalse.bin": {
+          "bytes": 24243,
+          "sha256": "13def3d178c206b0ec4ec7c512233a11b68151d41c4b70d858756b6007a3dda1"
+        },
+        "lowered-ExpandKey-31-1-1-gfnitrue.bin": {
+          "bytes": 447,
+          "sha256": "a68f468c0c89338fae593855c2fced390e784675243c23bef99adc26093aef53"
+        },
+        "lowered-ExpandKey-31-1-2-gfnifalse.bin": {
+          "bytes": 24243,
+          "sha256": "b7fe2ceecd0cb9c763f2d8552377644cc1e879c63b2da5d0be485aac3309ef85"
+        },
+        "lowered-ExpandKey-31-1-2-gfnitrue.bin": {
+          "bytes": 447,
+          "sha256": "85ce0e141f7a0c6c12f0db78365bbad7dad216a36045451954abe7b90bce01a7"
+        },
+        "lowered-ExpandKey-31-1-31-gfnifalse.bin": {
+          "bytes": 24243,
+          "sha256": "12cfd5dbd60135a421413f31debb437c1cbca61f5c5b48bbaaa7558dafa7697a"
+        },
+        "lowered-ExpandKey-31-1-31-gfnitrue.bin": {
+          "bytes": 447,
+          "sha256": "fa5242c834ef62448acfe710f2eed0f34054063893ef1edeaed3965040e3695e"
+        },
+        "lowered-ExpandKey-31-31-2-gfnifalse.bin": {
+          "bytes": 24243,
+          "sha256": "a1b63a1cc10e48a83269481f94768bfc15fa75b8f2df5185402740667929b09e"
+        },
+        "lowered-ExpandKey-31-31-2-gfnitrue.bin": {
+          "bytes": 447,
+          "sha256": "e28f96758df85f9c4fd1a1c7c6d1416df78c49c222ac80974254867bb0953cbf"
+        },
+        "lowered-ExpandKey-31-31-31-gfnifalse.bin": {
+          "bytes": 24243,
+          "sha256": "f8f5f477d202588efd8f42ff649b7a527b6ace394811ca921e4ee86201440c9b"
+        },
+        "lowered-ExpandKey-31-31-31-gfnitrue.bin": {
+          "bytes": 447,
+          "sha256": "21b6b0b40a03edb53aec8d2357fb78203bc4dadc5b93dc1f7a702bb423cd629a"
+        },
+        "oracle": {
+          "bytes": 309928,
+          "sha256": "1b185a9eb0f3834b7aea0fe9776f93cd2096dfe5fedb93a8a8d541fa54a5acff"
+        },
+        "oracle.S": {
+          "bytes": 64115,
+          "sha256": "875569411821fa8f301b064e6a027395977369af57b2046ba3e4d4a6528a1b0a"
+        },
+        "oracle.o": {
+          "bytes": 309744,
+          "sha256": "0b57f437a0c60be9994c8c55c83a61e44c54565e4c4bbba10642fb8758fafec3"
+        },
+        "qemu-results.bin": {
+          "bytes": 9216,
+          "sha256": "92ef49a7b4204007f2b4fc7abca32ea8c7fbb185da314ca5fba6197309f281d1"
+        },
+        "qemu-stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "tools": {
+    "llvm-mc": {
+      "sha256": "689e9baa131debefdb2f45da0b4209882fc3c7507e16a690cf4922b83f424784",
+      "version": [
+        "LLVM (http://llvm.org/):",
+        "  LLVM version 23.1.5",
+        "  Optimized build."
+      ]
+    },
+    "qemu": {
+      "sha256": "52edc34033807d9ece92b32d4c5ef79cd18cc931165ff21a4b8d01f7d049c524",
+      "version": [
+        "qemu-aarch64 version 11.1.4",
+        "Copyright (c) 2003-2026 Fabrice Bellard and the QEMU Project developers"
+      ]
+    },
+    "linker": {
+      "sha256": "12773ef1123eaeaf5a21d2e6384f1f75809c185b419abd852a7bb0ce8dc5023b",
+      "version": [
+        "LLD 23.1.4 (compatible with GNU linkers)"
+      ]
+    }
+  }
+}

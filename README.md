@@ -20,20 +20,20 @@ The translation direction is **ARM64 to x86-64**. The goal is to retain ARM macO
 
 ## Current Progress
 
-**Research status: Stage 1, December 13, 2026. Initial Anathema and Stambha source audits are recorded against pinned revisions. The Linux-hosted native/QEMU baseline passes 96 workload checksum comparisons and six harness tests. An x8TA instruction translator, full-system execution and macOS integration remain unimplemented.**
+**Research status: Stage 1, December 13, 2026. Initial Anathema and Stambha source audits are recorded against pinned revisions. The Linux-hosted baseline passes 96 workload checksum comparisons. The x8TA architectural reference passes 2,176 state comparisons across 136 programs against QEMU, with zero skipped cases. Native code generation, full-system execution and macOS integration remain unimplemented.**
 
 | Component | Status | Notes |
 |---|---|---|
-| Anathema source audit | Initial static review complete | Recovered its historical ARM translator before removal. Current Intel-kernel boot strategy does not satisfy the project objective. |
-| Stambha source audit | Initial static review complete | Identified existing shadow paging, register retention, tiered regions and retained translation contexts. Performance opportunities remain hypotheses. |
+| Anathema source audit | Source review and isolated tests recorded | 22 decoder/emitter tests pass; a known ignored emitter defect and PACGA mismatch were reproduced. |
+| Stambha source audit | Source review and compiler tests recorded | 1,602 passed, 21 ignored; separate SM3/SM4 QEMU checks passed. Engine, shadow MMU and boot host remain unexecuted. |
 | Linux baseline harness | Working in recorded run | Builds static x86-64 and ARM64 ELF workloads from the same C source. |
 | Workload correctness | Verified for bounded fixtures | 96 backend comparisons against an independent Python model. This does not qualify arbitrary ARM instructions. |
 | Baseline performance | Initial measurements recorded | Three workloads, seven samples per backend, 20 million iterations each, logical CPU 0. |
-| Harness regression checks | Working in local tests | Six tests cover output validation and comparison behavior, including deliberate slowdown detection. |
-| CI workflow | Template prepared, not enabled | Covers harness tests and bounded native/QEMU workloads; no timing threshold on shared runners. |
-| Host-independent design | Initial boundary established | Workload logic is separate from Linux entry, I/O and timing. Execution-core portability remains a design objective. |
-| x8TA translator / instruction oracle | Not implemented | Decoder/emitter reuse and the IR remain undecided. |
-| FP, NEON, atomics and ARM64e | Not qualified | No x8TA architectural execution or hardware differential results. |
+| Harness regression checks | Working in local tests | Nine Python and six Rust tests cover acceptance, deliberate mutations, bounds and fault-state preservation. |
+| CI workflow | Template prepared, not enabled | Covers harness tests, instruction comparisons and bounded native/QEMU workloads; no timing threshold on shared runners. |
+| Host-independent design | Initial boundary established | Allocation-free `no_std` reference core; hosted I/O and RAM adapter are separate. Bare-metal portability is untested. |
+| x8TA instruction reference / oracle | Bounded slice verified against QEMU | 136 programs × 16 states compare GPRs, SP, terminal PC, flags, preserved FP/vector state and RAM. Native emitter and IR remain undecided. |
+| FP, NEON, atomics and ARM64e | Not qualified | Preservation checks only for FP/vector state; no FP/NEON arithmetic or physical-hardware differential results. |
 | Full-system ARM Linux / multicore | Not attempted | User-mode TCG measurements do not exercise guest page tables or system devices. |
 | Bare-metal runtime / ARM XNU | Not attempted | No standalone runtime, macOS boot or release compatibility result. |
 | B390 / BE211 integration | Future investigation | Prior Intel macOS hardware research is context, not ARM guest compatibility evidence. |
@@ -46,7 +46,8 @@ These results are specific to the recorded host and workloads. Source inspection
 - **Early UEFI demonstration:** A separate three-instruction AOT prototype returned 42 in local x86 tests. Firmware launch was untested. That prototype is not the x8TA engine or evidence of macOS compatibility.
 - **Research collection:** Gathered MMU, system-level DBT, floating-point, hybrid compilation and differential-testing papers. Their results are treated as experiment guidance rather than predicted x8TA speedups.
 - **Source audits, December 13:** Pinned Anathema and Stambha; recovered Anathema's removed ARM implementation; identified reuse boundaries and limitations.
-- **Baseline harness, December 13:** Built both ELF targets, passed 96 checksum comparisons and six harness tests, and recorded native/QEMU measurements with identities and raw samples.
+- **Baseline harness, December 13:** Built both ELF targets, passed 96 checksum comparisons and six initial harness tests, and recorded native/QEMU measurements with identities and raw samples.
+- **Instruction reference, December 13:** Implemented the bounded host-independent semantic core and QEMU state oracle. Passed 2,176 comparisons, nine Python tests and six Rust tests; recorded historical Anathema runtime failures.
 
 The [research log](logs/research-log.md) records the sequence and unresolved questions. Its entries are separate from the Intel Hackintosh project's attempt numbers.
 
@@ -68,12 +69,13 @@ The [baseline evidence](logs/baseline-evidence.md) records timing scope, hashes,
 - [Source audits](SOURCE-AUDITS.md) - pinned implementation evidence and qualification limits.
 - [Research log](logs/research-log.md) - dated milestones and unsuccessful or superseded approaches.
 - [Baseline evidence](logs/baseline-evidence.md) - actual measurements and validation scope.
+- [Instruction evidence](logs/instruction-evidence.md) - x8TA state comparisons and isolated upstream test results.
 - [Research papers](research/papers.md) - bibliography and applicability notes.
 - [x8TA subsystem](x8TA/README.md) - harness source, commands, architecture decision and development boundaries.
 
 ## Research Priorities
 
-1. **Correctness:** Establish instruction-level state, memory and fault comparison against QEMU, then physical Apple Silicon. Record accepted cases and oracle failures explicitly.
+1. **Correctness:** Expand the bounded instruction-state oracle to exception comparison and physical Apple Silicon. Record accepted cases and oracle failures explicitly.
 2. **Execution design:** Choose a reusable decoder boundary, intermediate representation and host-service interface before selecting a permanent execution ABI.
 3. **Measured optimization:** Compare custom code generation and LLVM, state retention across regions, linking, tiering and persistent caching with isolated experiments.
 4. **Memory:** Qualify direct mappings, 16 KiB guest pages, permissions, invalidation and precise faults. Assess shadow paging and VMX/EPT without assuming either is a free speedup.

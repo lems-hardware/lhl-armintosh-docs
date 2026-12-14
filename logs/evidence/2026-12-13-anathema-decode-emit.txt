@@ -1,0 +1,29 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests/decode_emit.rs (x8TA/research/isolated-anathema/anathema-xlat/target/debug/deps/decode_emit-472a499300d2f8d0)
+
+running 23 tests
+test absolute_disp32_operand ... ignored, known bug: absolute [disp32] operand encodes rdi as index (see review notes)
+test alu_immediates_pick_short_or_long_form ... ok
+test add_sub_immediate ... ok
+test branch_terminates_a_block ... ok
+test branches ... ok
+test encodings_real_hardware_rejects_are_undefined ... ok
+test alu_register_forms ... ok
+test byte_stores_from_sil_dil_need_a_rex_prefix ... ok
+test fcvt_between_single_and_double ... ok
+test jumps_and_patching ... ok
+test loads_and_stores ... ok
+test indirect_jumps_calls_and_stack ... ok
+test loads_extend_correctly ... ok
+test exceptions_and_system ... ok
+test logical_immediate_bitmasks ... ok
+test memory_operands_handle_the_rsp_rbp_r12_r13_special_cases ... ok
+test mov_immediate_picks_the_shortest_correct_form ... ok
+test move_wide ... ok
+test pc_relative_addresses ... ok
+test register_31_is_sp_or_zr_depending_on_the_instruction ... ok
+test reserved_simd_fp_encodings_are_undefined ... ok
+test setcc_on_sil_needs_rex ... ok
+test every_word_decodes_without_panicking ... ok
+
+test result: ok. 22 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s

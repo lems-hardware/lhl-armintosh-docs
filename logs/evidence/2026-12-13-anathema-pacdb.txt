@@ -1,0 +1,20 @@
+   Compiling anathema-xlat v0.1.0 (<research-root>/research/isolated-anathema/anathema-xlat)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running tests/diff.rs (x8TA/research/isolated-anathema/anathema-xlat/target/debug/deps/diff-f4b15712e90cf903)
+
+running 1 test
+PACDB X3,X8; initial X3=1 X8=0; QEMU X3=0xc000000000001, native X3=0x1
+
+thread 'audit_minimal_pacdb' (84) panicked at tests/diff.rs:117:5:
+assertion failed: diff(&expected.0, &expected.1, &actual.0, &actual.1).is_none()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test audit_minimal_pacdb ... FAILED
+
+failures:
+
+failures:
+    audit_minimal_pacdb
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `--test diff`
