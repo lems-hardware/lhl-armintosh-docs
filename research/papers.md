@@ -1,6 +1,6 @@
 # Research papers and applicability
 
-**Scope:** System-level DBT, memory virtualization, floating-point translation and differential testing for x8TA.
+**Scope:** System-level DBT, memory virtualization, compiler optimization, exception recovery, floating-point translation and differential testing for x8TA.
 
 **Coverage:** Research reviewed through December 14, 2026; applicability, full-text findings and linked implementation experiments.
 
@@ -10,6 +10,8 @@
 - [Paper collection](#paper-collection)
 - [Experiments suggested by the collection](#experiments-suggested-by-the-collection)
 - [Full-text findings](#full-text-findings)
+- [Additional compiler and concurrency references](#additional-compiler-and-concurrency-references)
+- [Local source identity and access](#local-source-identity-and-access)
 - [Recorded compiler adaptations](#recorded-compiler-adaptations)
 
 ## Review scope
@@ -28,6 +30,14 @@ My initial review used accessible author manuscripts and institutional abstracts
 | EXAMINER: Automatically Locating Inconsistent Instructions between Real Devices and CPU Emulators for ARM, 2022 | [DOI 10.1145/3503222.3507736](https://dl.acm.org/doi/epdf/10.1145/3503222.3507736) | ASL-constraint-driven test generation covering A64, A32 and Thumb, with register, memory, status and signal comparisons. Distinguishes emulator bugs from permitted architectural variation. |
 | Lasagne: A Static Binary Translator for Weak Memory Model Architectures, 2022 | [DOI 10.1145/3519939.3523719](https://dl.acm.org/doi/epdf/10.1145/3519939.3523719) | Static translation and concurrency semantics; direction differs from ARM-to-x86. |
 | Arancini: A Hybrid Binary Translator for Weak Memory Model Architectures, 2026 | [DOI 10.1145/3779212.3790127](https://dl.acm.org/doi/epdf/10.1145/3779212.3790127), [preprint](https://dse.in.tum.de/wp-content/uploads/2026/03/Arancini_asplos_preprint.pdf) | Shared static/dynamic IR and fallback model. Its x86-to-ARM/RISC-V userspace implementation is not a drop-in system-level ARM-to-x86 engine. |
+| CrossMapping: Harmonizing Memory Consistency in Cross-ISA Binary Translation, Gao et al., 2024 | [Source](https://www.usenix.org/conference/atc24/presentation/gao-chen) | Memory-model specification tables and guest-to-IR / IR-to-host mappings. Relevant to ARM64 barriers and atomics; the current single-threaded RAM benchmarks cannot validate concurrency. |
+| Precise Exception Semantics in Dynamic Compilation, Gschwind and Altman, 2002 | [Source](https://doi.org/10.1007/3-540-45937-5_9) | Repair notes and reconstruction of state removed by optimization. Relevant before eliminating more state stores or moving instructions across faulting accesses. |
+| A General Persistent Code Caching Framework for Dynamic Binary Translation (DBT), Wang et al., 2016 | [Source](https://www.usenix.org/conference/atc16/technical-sessions/presentation/wang) | Persistent translation reuse, relocatable host code and guest-code identification, including dynamically generated code. Addresses cold-start cost rather than only warm execution. |
+| Optimizing Indirect Branches in Dynamic Binary Translators, d’Antras et al., 2016 | [Source](https://doi.org/10.1145/2866573) | Software return prediction combined with host return prediction, branch-table inference and a shared atomic lookup table. Evaluated in MAMBO-X64, AArch32-to-AArch64, rather than ARM64-to-x86. |
+| Exploiting SIMD Asymmetry in ARM-to-x86 Dynamic Binary Translation, Liu et al., 2019 | [Source](https://doi.org/10.1145/3301488) | Spill-aware SLP combines short guest SIMD operations/registers into wider host SIMD, with alias guards and a packing cost model. Directly relevant direction, but x8TA does not yet translate NEON arithmetic. |
+| Efficient Code Generation in a Region-based Dynamic Binary Translator, Spink et al., 2014 | [Source](https://doi.org/10.1145/2597809.2597810) | Controlled region entry points, branch-type information, chaining and alias analysis. ARMv5T/LLVM study; useful for evaluating broader regions without exposing every internal label. |
+| Global register allocation during dynamic binary translation, Batuzov, 2016 | [Source](https://doi.org/10.15514/ISPRAS-2016-28(5)-12) | Compatible register mappings at block boundaries plus local allocation. QEMU 1.0 experiment includes a synthetic gain and regressions on most SPEC CINT2000 tests. |
+| Copy-and-Patch Compilation: A fast compilation algorithm for high-level languages and bytecode, Xu and Kjolstad, 2021 | [Source](https://arxiv.org/abs/2011.13127v3) | Precompiled binary stencils, patching and supernodes as a possible low-latency baseline compiler. Evaluated for WebAssembly and a high-level language, not an ARM64 system translator. |
 
 ## Experiments suggested by the collection
 
@@ -64,6 +74,42 @@ The four source PDFs were reviewed locally and are not redistributed in this rep
 
 The [Edinburgh author manuscript](https://www.pure.ed.ac.uk/ws/portalfiles/portal/138858871/A_Retargetable_System_Level_SPINK_DOA27022020_AFV.pdf) describes DAG specialization and a live-range allocator related to simplified graph coloring, with dead-instruction elimination. This differs from the 2016 linear-scan description. My current usage-ranked retention scheme is simpler; its [measured optimizations](../logs/optimization-evidence.md) are independent experiments, not a reproduction of Captive's compiler or SPEC results.
 
+## Additional compiler and concurrency references
+
+**Review:** December 14, 2026; eight supplied full PDFs, with targeted reading of their mechanisms and applicability. These are research references, not reproduced experiments or implemented x8TA features.
+
+### Precise exception recovery
+
+Gschwind and Altman describe repair notes that retain enough information to reconstruct architectural state removed by optimizations, including dead-code elimination. Exception visibility affects liveness: a value dead on the ordinary execution path can still be needed by an exception handler. My bounded precise-budget path does not establish that arbitrary reordered instructions are recoverable. Before moving or deleting more state updates, I need a mapping from each faulting host location to the guest PC and recoverable register, flag and memory state. Guest-visible stores require particular care because reconstructing registers alone cannot undo a committed memory effect.
+
+### Region compilation and register allocation
+
+Spink et al. restrict externally visible region entries and indirect targets rather than exposing every direct-branch label to the dispatcher. Their design combines profiling, chaining and alias analysis to preserve optimization opportunities inside a region. This is relevant to a comparison of bounded trace regions against a true control-flow graph; my existing regions do not reproduce their LLVM-based compiler.
+
+Batuzov separates cross-block register boundary conditions from local allocation, selecting compatible mappings at synchronization points. This gives a concrete alternative to my usage-ranked register retention. Section 4 reports a 29.6% synthetic elapsed-time reduction but small slowdowns on most SPEC CINT2000 tests, with an improvement on bzip2. I need to measure allocation cost, spills, boundary moves and end-to-end execution separately; the synthetic result alone does not qualify the method.
+
+### Indirect branches and returns
+
+The MAMBO-X64 paper separates function returns, inferred branch tables and general indirect branches. Its software return stack also exploits host hardware return prediction; the remaining lookups use an atomic shared hash table. My current native dispatch table is a different mechanism. A comparable experiment needs call-heavy, recursion, mismatched-return and indirect-target workloads, plus invalidation of predicted targets. The shared-table concurrency result does not establish correctness for my single-threaded cache or its future reclamation scheme.
+
+### Persistent code and compilation latency
+
+Wang et al. distinguish identification of reusable guest code from relocation of the generated host code. Their framework includes dynamically generated guest code. My content-addressed shared-object cache already reuses a particular generated assembly artifact, but does not establish reuse across guest layouts, arbitrary processes or memory regimes. A cache experiment needs cold and warm process timings, relocation tests and explicit identities for source bytes, host features, compiler ABI and specialization assumptions.
+
+Xu and Kjolstad generate binary stencil libraries ahead of time, then copy and patch selected variants at runtime. Supernodes combine operations across node boundaries. This is a candidate for avoiding the current external assembler/linker path during cold translation. It is not evidence of faster steady-state ARM64 execution. A comparison needs construction latency, hot throughput, library size, relocation validation and precise fault metadata; stencil generation still has an offline toolchain cost.
+
+### SIMD asymmetry
+
+Liu et al. combine short ARMv8 SIMD operations and live values into wider AVX2/AVX-512 operations using spill-aware SLP. Runtime alias checks protect some reordered memory accesses, while a cost model accounts for packing and unpacking. This closely matches the translation direction I am investigating, but packing is not a free register-capacity increase. My current FP/vector preservation tests do not implement NEON arithmetic. Instruction semantics, exceptions and boundary-state reconstruction need qualification before a packing performance comparison.
+
+### Memory-model mappings
+
+CrossMapping represents guest, IR and host ordering requirements explicitly and derives mappings between them, including concurrent primitives. Section 5.3 covers ARMv8/RISC-V-to-x86, making it more than an x86-to-ARM reference. For ordinary shared RAM, stronger host hardware ordering does not by itself constrain compiler transformations or supply correct exclusive-monitor and atomic semantics. My current single-threaded timings cannot measure fence savings or establish multicore correctness. A concurrency implementation needs litmus tests and independently checked atomic mappings; device memory and full-system barriers require a separate contract.
+
+## Local source identity and access
+
+The eight December 14 additions are indexed with their original filenames, SHA-256 hashes, byte lengths, page counts and source links in [paper-sources.json](paper-sources.json). This identifies the exact supplied versions, including the Edinburgh manuscript cover and arXiv v3. The PDFs remain local and are not committed. Open access is recorded separately from permission to redistribute: the ACM copies restrict reposting, the Edinburgh cover retains copyright, and the arXiv record uses its non-exclusive distribution license. No general redistribution grant was identified for the other supplied copies. Repository licensing does not replace the papers' notices.
+
 ## Recorded compiler adaptations
 
-My [ELF execution experiments](../logs/elf-execution-evidence.md) and [decision record](../x8TA/docs/adr/0006-elf-regions-and-guarded-specialization.md) map selected paper mechanisms to code and ablations. The records distinguish adaptation from reproduction, include independent correctness checks and retain cases where fewer instructions did not improve elapsed time. The experiments do not reproduce the papers' full-system environments or benchmark speedups.
+My [ELF execution experiments](../logs/elf-execution-evidence.md) and [decision record](../x8TA/docs/adr/0006-elf-regions-and-guarded-specialization.md) map selected paper mechanisms to code and ablations. The [guarded RW span experiment](../logs/rw-span-evidence.md) separately records permission specialization and its invalidation dependencies. The records distinguish adaptation from reproduction, include independent correctness checks and retain cases where fewer instructions did not improve elapsed time. The experiments do not reproduce the papers' full-system environments or benchmark speedups.

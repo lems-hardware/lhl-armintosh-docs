@@ -19,6 +19,7 @@ This log is independent of the Intel Hackintosh attempt journal. Entries record 
 - [December 14, 2026 - control flow, cache costs and broader workloads](#december-14-2026---control-flow-cache-costs-and-broader-workloads)
 - [December 14, 2026 - ELF execution and paper-guided compiler experiments](#december-14-2026---elf-execution-and-paper-guided-compiler-experiments)
 - [December 14, 2026 - guarded permission specialization](#december-14-2026---guarded-permission-specialization)
+- [December 14, 2026 - compiler research collection](#december-14-2026---compiler-research-collection)
 - [Decisions and rejected assumptions](#decisions-and-rejected-assumptions)
 
 ## Initial exploration - before December 13, 2026
@@ -92,6 +93,12 @@ I used specific Captive and AArch64 translation-paper mechanisms to guide specia
 I adapted compile-time specialization to a verified RW/non-executable data span. The native fast path uses a range guard and retains full checks outside the span. Data-permission changes retire proof-dependent regions even when code pages and the global W^X premise are unchanged. I qualified both paths with 128 ELF CPU/RAM records, 56 budget prefixes, 294 existing memory cases and 681 additional boundary/dependency comparisons per round. The bounded engine also remains correct.
 
 Two matched-control timing rounds beat the prior checked backend and warmed QEMU across the four recorded ELF fixtures. Hardware counters corroborate fewer instructions and cycles. The costs are more generated code, a guard on misses and coarse invalidation. The [RW span evidence](rw-span-evidence.md) preserves the exact control, tradeoffs, raw samples and limited execution contract.
+
+## December 14, 2026 - compiler research collection
+
+Added eight supplied references to the [paper collection](../research/papers.md#additional-compiler-and-concurrency-references): CrossMapping, precise exception semantics, persistent caching, MAMBO-X64 indirect branches, SIMD asymmetry, region code generation, global register allocation and copy-and-patch compilation. Recorded the exact local file identities and source links without redistributing the PDFs.
+
+Outcome: mapped candidate mechanisms to x8TA's existing paths and missing correctness contracts. Preserved Batuzov's larger-workload regressions alongside its synthetic improvement. This was a targeted literature review; no compiler implementation, correctness result or performance measurement changed.
 
 ## Decisions and rejected assumptions
 
