@@ -1,0 +1,21 @@
+
+x8TA/build/codegen/memory-cell-native:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000201180 <run>:
+  201180:	48 89 f8             	mov    %rdi,%rax
+  201183:	66 66 66 66 2e 0f 1f 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  20118a:	84 00 00 00 00 00
+  201190:	48 8b 11             	mov    (%rcx),%rdx
+  201193:	48 83 c0 07          	add    $0x7,%rax
+  201197:	48 31 d0             	xor    %rdx,%rax
+  20119a:	48 89 01             	mov    %rax,(%rcx)
+  20119d:	48 ff ce             	dec    %rsi
+  2011a0:	75 ee                	jne    201190 <run+0x10>
+  2011a2:	49 c7 00 00 00 00 00 	movq   $0x0,(%r8)
+  2011a9:	49 89 50 08          	mov    %rdx,0x8(%r8)
+  2011ad:	49 c7 40 10 00 00 00 	movq   $0x60000000,0x10(%r8)
+  2011b4:	60
+  2011b5:	c3                   	ret

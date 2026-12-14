@@ -3,7 +3,8 @@
 Stage 1 research workspace for an ARM64-to-x86-64 execution engine. The first
 deliverables are pinned source audits and a Linux-hosted baseline harness.
 A bounded architectural reference and QEMU instruction oracle are implemented.
-Native code generation and macOS integration remain unimplemented.
+An experimental AOT assembly backend covers two loop shapes. General native
+translation and macOS integration remain unimplemented.
 
 ## Run
 
@@ -94,3 +95,18 @@ See the [state protocol decision](docs/adr/0002-reference-state-and-oracle.md) a
 Upstream checkouts are ignored research inputs. No third-party translator code
 has been copied into the x8TA implementation. Anathema's historical MIT code and
 Stambha's GPL/mixed components need their notices preserved if later incorporated.
+
+## Bounded code-generation benchmarks
+
+```sh
+cargo build --locked
+python3 tools/codegen_bench.py --iterations 200000000 --repeats 7 --cpu 0
+```
+
+This admits two specific loops, emits x86 assembly and uses Clang to assemble
+and link it. It compares native C, generated code and QEMU using internal
+kernel timing. The architectural interpreter and Python model check small
+fixtures. See [recorded results and limits](../logs/codegen-evidence.md).
+This backend has a temporary kernel ABI and direct access to a vetted RAM cell;
+it is separate from the full-state reference runner and has no general dispatch,
+MMU or exception machinery.

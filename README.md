@@ -20,7 +20,7 @@ The translation direction is **ARM64 to x86-64**. The goal is to retain ARM macO
 
 ## Current Progress
 
-**Research status: Stage 1, December 13, 2026. Initial Anathema and Stambha source audits are recorded against pinned revisions. The Linux-hosted baseline passes 96 workload checksum comparisons. The x8TA architectural reference passes 2,176 state comparisons across 136 programs against QEMU, with zero skipped cases. Native code generation, full-system execution and macOS integration remain unimplemented.**
+**Research status: Stage 1, December 13, 2026. Initial Anathema and Stambha source audits are recorded against pinned revisions. The Linux-hosted baseline passes 96 workload checksum comparisons. The x8TA architectural reference passes 2,176 state comparisons across 136 programs against QEMU, with zero skipped cases. A bounded AOT backend now executes two loop shapes; general native translation, full-system execution and macOS integration remain unimplemented.**
 
 | Component | Status | Notes |
 |---|---|---|
@@ -29,10 +29,10 @@ The translation direction is **ARM64 to x86-64**. The goal is to retain ARM macO
 | Linux baseline harness | Working in recorded run | Builds static x86-64 and ARM64 ELF workloads from the same C source. |
 | Workload correctness | Verified for bounded fixtures | 96 backend comparisons against an independent Python model. This does not qualify arbitrary ARM instructions. |
 | Baseline performance | Initial measurements recorded | Three workloads, seven samples per backend, 20 million iterations each, logical CPU 0. |
-| Harness regression checks | Working in local tests | Nine Python and six Rust tests cover acceptance, deliberate mutations, bounds and fault-state preservation. |
+| Harness regression checks | Working in local tests | Ten Python and six Rust tests cover acceptance, deliberate mutations, bounds and fault-state preservation. |
 | CI workflow | Template prepared, not enabled | Covers harness tests, instruction comparisons and bounded native/QEMU workloads; no timing threshold on shared runners. |
 | Host-independent design | Initial boundary established | Allocation-free `no_std` reference core; hosted I/O and RAM adapter are separate. Bare-metal portability is untested. |
-| x8TA instruction reference / oracle | Bounded slice verified against QEMU | 136 programs × 16 states compare GPRs, SP, terminal PC, flags, preserved FP/vector state and RAM. Native emitter and IR remain undecided. |
+| x8TA instruction reference / oracle | Bounded slice verified against QEMU | 136 programs × 16 states compare GPRs, SP, terminal PC, flags, preserved FP/vector state and RAM. The experimental assembly backend covers two loop shapes; general emitter and IR remain undecided. |
 | FP, NEON, atomics and ARM64e | Not qualified | Preservation checks only for FP/vector state; no FP/NEON arithmetic or physical-hardware differential results. |
 | Full-system ARM Linux / multicore | Not attempted | User-mode TCG measurements do not exercise guest page tables or system devices. |
 | Bare-metal runtime / ARM XNU | Not attempted | No standalone runtime, macOS boot or release compatibility result. |
@@ -69,6 +69,7 @@ The [baseline evidence](logs/baseline-evidence.md) records timing scope, hashes,
 - [Source audits](SOURCE-AUDITS.md) - pinned implementation evidence and qualification limits.
 - [Research log](logs/research-log.md) - dated milestones and unsuccessful or superseded approaches.
 - [Baseline evidence](logs/baseline-evidence.md) - actual measurements and validation scope.
+- [Code-generation benchmarks](logs/codegen-evidence.md) - specialized loop results, compilation costs and limits.
 - [Instruction evidence](logs/instruction-evidence.md) - x8TA state comparisons and isolated upstream test results.
 - [Research papers](research/papers.md) - bibliography and applicability notes.
 - [x8TA subsystem](x8TA/README.md) - harness source, commands, architecture decision and development boundaries.

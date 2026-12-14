@@ -47,3 +47,14 @@ Outcome: the instruction correctness path is working for the bounded slice. Nati
 - Stambha implements shadow paging and register retention; our audit focuses on the costs and boundaries of those implementations.
 - Bare-metal execution is not automatically faster than hosted execution. Faults, mappings and generated-code costs require measurements.
 - Paper speedups and successful workload checks do not establish 75%-native throughput or complete architectural correctness.
+
+## December 13, 2026 - bounded AOT code-generation benchmarks
+
+Implemented a two-shape ARM64-to-x86 assembly backend and matched freestanding
+benchmark driver. Corrected an initial native-baseline inlining mismatch before
+retaining two seven-sample trials. Thirty-two fixtures agree on results, RAM,
+counter, key and NZCV against native C, QEMU and the architectural reference;
+ten Python tests pass. Recorded build time, emission samples and code size.
+The generated loops use a temporary kernel ABI and direct RAM pointer; general
+translation, full-state native execution, dispatch and MMU costs remain open.
+See [code-generation evidence](codegen-evidence.md).

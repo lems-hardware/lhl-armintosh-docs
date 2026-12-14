@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "timestamp_utc": "2026-12-14T01:33:56Z",
+  "scope": "Bounded AOT assembly backend; two loop shapes; internal CLOCK_MONOTONIC timings exclude process startup and compilation",
+  "cpu": 0,
+  "iterations": 200000000,
+  "repeats": 7,
+  "cpu_model": "Intel(R) Core(TM) Ultra X7 358H",
+  "governor": "powersave",
+  "host": "Linux lemlnn 7.3.6-arch1-1 #1 SMP PREEMPT_DYNAMIC Tue, 24 Nov 2026 04:08:01 +0000 x86_64 GNU/Linux",
+  "tools": {
+    "clang": {
+      "version": "clang version 23.1.5",
+      "sha256": "ff89ab5fa1c49c203cd4eb4fd61acab7672fd34cd8d33762542c1e1218b4f298"
+    },
+    "linker": {
+      "version": "LLD 23.1.4 (compatible with GNU linkers)",
+      "sha256": "12773ef1123eaeaf5a21d2e6384f1f75809c185b419abd852a7bb0ce8dc5023b"
+    },
+    "qemu": {
+      "version": "qemu-aarch64 version 11.1.4",
+      "sha256": "52edc34033807d9ece92b32d4c5ef79cd18cc931165ff21a4b8d01f7d049c524"
+    }
+  },
+  "workloads": {
+    "integer-branch": {
+      "instructions": [
+        "91001c00",
+        "ca020000",
+        "f1000421",
+        "54ffffa1"
+      ],
+      "x86_code_bytes": 108,
+      "python_emission_ns_single_sample": 32144,
+      "build_ns_including_driver_and_assembler": {
+        "native": 59602350,
+        "x8ta": 70561392,
+        "qemu": 70852964
+      },
+      "samples_ns": {
+        "native": [
+          56658573,
+          55303908,
+          57464274,
+          56913014,
+          63565003,
+          62182881,
+          61434016
+        ],
+        "x8ta": [
+          55860482,
+          55155875,
+          58291693,
+          55838864,
+          65958395,
+          60733320,
+          60338345
+        ],
+        "qemu": [
+          291536913,
+          284059145,
+          296084036,
+          296686948,
+          361678463,
+          317378406,
+          300997048
+        ]
+      },
+      "medians_ns": {
+        "native": 57464274,
+        "x8ta": 58291693,
+        "qemu": 296686948
+      },
+      "binary_sha256": {
+        "native": "4113d7c1b40341103ebf36ebe754fe8479d3da72617e6b4fa471e48a13a1f67b",
+        "x8ta": "a6133c12b2a1afc76383dc14044af66e9e8056a64470fd3a14255441179db6f8",
+        "qemu": "fe61beafada4bd41b96eb347423ffc7b854de233ed1484940084b9fb22255bbf"
+      }
+    },
+    "memory-cell": {
+      "instructions": [
+        "f9400062",
+        "91001c00",
+        "ca020000",
+        "f9000060",
+        "f1000421",
+        "54ffff61"
+      ],
+      "x86_code_bytes": 114,
+      "python_emission_ns_single_sample": 14918,
+      "build_ns_including_driver_and_assembler": {
+        "native": 54535341,
+        "x8ta": 72551002,
+        "qemu": 71978477
+      },
+      "samples_ns": {
+        "native": [
+          58816610,
+          78792533,
+          64269655,
+          64393248,
+          83157216,
+          101910926,
+          75360888
+        ],
+        "x8ta": [
+          98570252,
+          106858779,
+          65324757,
+          77737126,
+          91746488,
+          114597025,
+          117922586
+        ],
+        "qemu": [
+          339488789,
+          336849378,
+          345205978,
+          350204524,
+          444505604,
+          395580518,
+          351440492
+        ]
+      },
+      "medians_ns": {
+        "native": 75360888,
+        "x8ta": 98570252,
+        "qemu": 350204524
+      },
+      "binary_sha256": {
+        "native": "42cd7c78d87b10e8adc13f5e55754ff79435ff70797f03f35a67fea30cbe2d1d",
+        "x8ta": "8883b2e8bc94c3854b508d32460a19253519ef1534cbc108c723ade045df979e",
+        "qemu": "d70f690c32fd439f4b24e70705ad9d61dc583dc6cbaa4f0d518676331eb708c7"
+      }
+    }
+  },
+  "correctness_fixtures": 32,
+  "sources": {
+    "tools/codegen_bench.py": "07e67c59f31ff95886a6e2c6623fe6e20735afa1ba9a4591d97558508aaf9a11",
+    "bench/codegen/driver.c": "432b6af8baf39c470cb68ed5cb17ee4426acd6b722e660fac527664e1d19ef73",
+    "bench/start_x86_64.S": "86be28d89598b6169eac44f7d2db0e7ed266751a71a3a650c7e0378a304cf11f",
+    "bench/start_aarch64.S": "d4947c7d60807853229c11cd2576c5224a9758e1d21ae7292bcbe73b5dca843d",
+    "crates/core/src/lib.rs": "c71ac60b022c97d30a5cf1e940ebf4f9dbe3a1690bf406566bc2ad4b33ec4ce3"
+  }
+}

@@ -1,0 +1,43 @@
+
+x8TA/build/codegen/memory-cell-x8ta:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002012ac <run>:
+  2012ac:	48 89 f8             	mov    %rdi,%rax
+  2012af:	49 89 f1             	mov    %rsi,%r9
+  2012b2:	48 8b 11             	mov    (%rcx),%rdx
+  2012b5:	48 83 c0 07          	add    $0x7,%rax
+  2012b9:	48 31 d0             	xor    %rdx,%rax
+  2012bc:	48 89 01             	mov    %rax,(%rcx)
+  2012bf:	49 83 e9 01          	sub    $0x1,%r9
+  2012c3:	75 ed                	jne    2012b2 <run+0x6>
+  2012c5:	9c                   	pushf
+  2012c6:	41 5a                	pop    %r10
+  2012c8:	4d 89 08             	mov    %r9,(%r8)
+  2012cb:	49 89 50 08          	mov    %rdx,0x8(%r8)
+  2012cf:	45 31 db             	xor    %r11d,%r11d
+  2012d2:	4c 89 d6             	mov    %r10,%rsi
+  2012d5:	48 c1 ee 07          	shr    $0x7,%rsi
+  2012d9:	83 e6 01             	and    $0x1,%esi
+  2012dc:	48 c1 e6 1f          	shl    $0x1f,%rsi
+  2012e0:	49 09 f3             	or     %rsi,%r11
+  2012e3:	4c 89 d6             	mov    %r10,%rsi
+  2012e6:	48 c1 ee 06          	shr    $0x6,%rsi
+  2012ea:	83 e6 01             	and    $0x1,%esi
+  2012ed:	48 c1 e6 1e          	shl    $0x1e,%rsi
+  2012f1:	49 09 f3             	or     %rsi,%r11
+  2012f4:	4c 89 d6             	mov    %r10,%rsi
+  2012f7:	48 c1 ee 00          	shr    $0x0,%rsi
+  2012fb:	83 e6 01             	and    $0x1,%esi
+  2012fe:	83 f6 01             	xor    $0x1,%esi
+  201301:	48 c1 e6 1d          	shl    $0x1d,%rsi
+  201305:	49 09 f3             	or     %rsi,%r11
+  201308:	4c 89 d6             	mov    %r10,%rsi
+  20130b:	48 c1 ee 0b          	shr    $0xb,%rsi
+  20130f:	83 e6 01             	and    $0x1,%esi
+  201312:	48 c1 e6 1c          	shl    $0x1c,%rsi
+  201316:	49 09 f3             	or     %rsi,%r11
+  201319:	4d 89 58 10          	mov    %r11,0x10(%r8)
+  20131d:	c3                   	ret
