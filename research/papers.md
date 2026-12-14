@@ -1,6 +1,6 @@
 # Research papers and applicability
 
-Reviewed through December 13, 2026. Our initial review used accessible author manuscripts and institutional abstracts. We subsequently accessed the full PDFs of BTMMU, Captive (2016), the AArch64 floating-point paper and EXAMINER. The notes distinguish implementation details from applicability to x8TA; none of the papers' experimental results has been reproduced here.
+Reviewed through December 13, 2026. My initial review used accessible author manuscripts and institutional abstracts. I subsequently accessed the full PDFs of BTMMU, Captive (2016), the AArch64 floating-point paper and EXAMINER. The notes distinguish implementation details from applicability to x8TA; none of the papers' experimental results has been reproduced here.
 
 | Paper | Link | Relevance / boundary |
 |---|---|---|
@@ -32,14 +32,14 @@ BTMMU uses Dual-TLB support present in the Loongson 3A4000, rather than only a s
 
 ### Captive - TACO 2016, section 3
 
-The implementation explicitly assumes a 32-bit ARMv7-A guest and a 64-bit x86 host. KVM creates a native x86 VM containing the translation execution engine. The guest's smaller address space leaves room for the engine and its state. It uses page-bounded compilation, direct block chaining, a host register for the guest PC, partial evaluation and linear-scan register allocation. These mechanisms are relevant references, while ARM64 address layout requires separate treatment. Captive's 2020 system-level paper is the closer reference for our ARM64 target.
+The implementation explicitly assumes a 32-bit ARMv7-A guest and a 64-bit x86 host. KVM creates a native x86 VM containing the translation execution engine. The guest's smaller address space leaves room for the engine and its state. It uses page-bounded compilation, direct block chaining, a host register for the guest PC, partial evaluation and linear-scan register allocation. These mechanisms are relevant references, while ARM64 address layout requires separate treatment. Captive's 2020 system-level paper is the closer reference for my ARM64 target.
 
 ### AArch64 floating-point translation - ICPP 2019, section 3
 
-The implementation supplements LLVM-generated arithmetic with software handling for rounding modes, NaN behavior, flush-to-zero and floating-point exceptions. It does not demonstrate that native x86 floating-point arithmetic alone reproduces ARM semantics. Its statements about LLVM support concern the toolchain used in 2019 and are not an assessment of current LLVM. Our correctness contract needs explicit FPCR/FPSR state and coverage of result bits, rounding and exceptions before comparing fast paths.
+The implementation supplements LLVM-generated arithmetic with software handling for rounding modes, NaN behavior, flush-to-zero and floating-point exceptions. It does not demonstrate that native x86 floating-point arithmetic alone reproduces ARM semantics. Its statements about LLVM support concern the toolchain used in 2019 and are not an assessment of current LLVM. My correctness contract needs explicit FPCR/FPSR state and coverage of result bits, rounding and exceptions before comparing fast paths.
 
 ### EXAMINER - ASPLOS 2022, sections 3 and 4
 
-The test generator derives representative encodings from constraints in ARM's ASL specification, including A64 as well as A32/Thumb. The execution harness compares architectural state, memory effects and signals under controlled initial conditions. Reported discrepancies include emulator bugs and behavior for which the architecture permits different outcomes. Our differential-testing design therefore needs to classify these cases rather than count every difference as an implementation defect. This is the most immediately applicable methodology for Stage 1; full-system memory techniques become relevant at the system-execution gate.
+The test generator derives representative encodings from constraints in ARM's ASL specification, including A64 as well as A32/Thumb. The execution harness compares architectural state, memory effects and signals under controlled initial conditions. Reported discrepancies include emulator bugs and behavior for which the architecture permits different outcomes. My differential-testing design therefore needs to classify these cases rather than count every difference as an implementation defect. This is the most immediately applicable methodology for Stage 1; full-system memory techniques become relevant at the system-execution gate.
 
 The four source PDFs were reviewed locally and are not redistributed in this repository. Their SHA-256 identities are recorded in [paper-sources.json](paper-sources.json). No x8TA code or baseline measurements changed during this review.

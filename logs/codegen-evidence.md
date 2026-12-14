@@ -73,7 +73,3 @@ python3 tools/codegen_bench.py --iterations 200000000 --repeats 7 --cpu 0
 to `results/codegen.json`; generated assembly and ELF files remain under
 `build/codegen/`. Use an allowed affinity CPU. Build timing is single-sample;
 the raw execution samples are the repeatability evidence.
-
-Next qualification: a general block emitter using the architectural state ABI,
-full-state differential execution, dispatch/linking overhead, broader memory
-working sets and isolated compilation measurements.

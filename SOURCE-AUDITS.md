@@ -23,7 +23,7 @@ from Intel macOS components. The historical translator remains separately useful
 
 Evidence: [current README](https://github.com/summythq/anathema/blob/ddc5a3d319944a8a7e81984ade7b32230666ba06/README.md),
 [original translator](https://github.com/summythq/anathema/blob/5490dc2cb5aeb5dc941bea35d8f5f19a11c3bf19/crates/anathema-xlat/src/trans.rs).
-Audited files and SHA-256 digests are in [`sources.lock.json`](research/sources.lock.json). We reviewed isolated local checkouts at the recorded revisions.
+Audited files and SHA-256 digests are in [`sources.lock.json`](research/sources.lock.json). I reviewed isolated local checkouts at the recorded revisions.
 
 ## Anathema: implementation and reuse
 
@@ -32,7 +32,7 @@ Source root for links below is the historical pre-removal revision.
 | Area | Source observation | x8TA decision |
 |---|---|---|
 | Decoder/emitter | Separate ARM decoder and hand-written x86 encoder; translator lowers decoded instructions directly. | Candidate decoder/emitter source; encoding and edge-case qualification remains open. |
-| Host boundary | `lib.rs` supports `no_std` with `alloc`; runner has Unix mmap code and a freestanding allocator hook. | Our design uses explicit host services for memory ownership and executable permissions. The `no_std` split is a useful reference. |
+| Host boundary | `lib.rs` supports `no_std` with `alloc`; runner has Unix mmap code and a freestanding allocator hook. | My design uses explicit host services for memory ownership and executable permissions. The `no_std` split is a useful reference. |
 | Register ABI | `Config` pins up to 11 guest scalar registers into host GPRs, with a separate vector pin map. Temporary registers and fixed state offsets are global assumptions. | Fixed register pinning provides a comparison point. x8TA's execution ABI and allocation strategy remain undecided. |
 | Linking | `Trace` carries hot/cold code, relocations, exits and per-instruction metadata; runner dispatches and links compiled traces. | Relocation and linking are reuse candidates; displacement bounds, code lifetime and invalidation need qualification. |
 | Memory | `Identity`, `Biased`, `Checked`, and `Exit` modes exist. The runtime chooses `Exit`, and translation stops at memory instructions so the runtime can handle them. | Direct modes can support isolated hosted tests; the full-system exit-per-access path is a reference, not the performance target. |
@@ -68,7 +68,7 @@ component result, not qualification of PAC, fault handling or arbitrary programs
 The oracle requires GNU ARM assembler/linker tools and QEMU; failure disassembly
 uses a fixed `/tmp/anx-dis.bin`, which also needs isolation for parallel runners.
 
-Our instruction-testing requirements include preserved seeds and failing binaries, explicit oracle infrastructure failures, and separate accepted/rejected/skipped counts with minimum coverage.
+My instruction-testing requirements include preserved seeds and failing binaries, explicit oracle infrastructure failures, and separate accepted/rejected/skipped counts with minimum coverage.
 The x8TA workload baseline fails on backend execution errors. The separate
 instruction oracle now enforces exact record counts and state equality for its
 bounded reference-interpreter slice.
@@ -81,7 +81,7 @@ Evidence: [diff tests](https://github.com/summythq/anathema/blob/0a3efff6ce280c1
 |---|---|---|
 | Separation | `stela-compiler` is `no_std` with explicit guest state, targets and lifter interface; engine exposes Host/Devices. | Useful boundary reference; embedding depends on its service and ownership contracts. |
 | Native execution | Boot `engine/host.rs` implements bare-metal shadow tables, fault handling, APIC timer and code arenas. | The boot host manages native execution and uses Linux-derived support code. |
-| Memory | Shadow roots for EL0/EL1/PAN/other views; tagged variants, demand fills, retained roots/PCIDs, targeted invalidation; LA57-aware roots. | Our memory investigation concerns fill, invalidation and context-retention costs within this existing hardware-backed path. |
+| Memory | Shadow roots for EL0/EL1/PAN/other views; tagged variants, demand fills, retained roots/PCIDs, targeted invalidation; LA57-aware roots. | My memory investigation concerns fill, invalidation and context-retention costs within this existing hardware-backed path. |
 | Registers | Scalar regions retain guest values in host registers; allocation/liveness, constants, spill statistics and fault-recovery metadata exist. Region contract settles the full bank at exits. | Cross-region register contracts are a candidate experiment. Gains are unmeasured; precise fault and interrupt recovery remain requirements. |
 | Tiering | Hot blocks promote to superblocks, with side exits and conditional NZCV capture. Contract keeps source contiguous in one page. | Region exclusions, page-boundary exits and promotion costs are relevant profiling targets. |
 | Cache | Tier 1 goes to the persistent store; tier 2 is rebuilt from heat each boot and not stored/rebased. HLE composites and shared blocks are excluded from promotion. | Persistent optimized code and shared-code promotion are concrete research candidates, not proven speedups. |

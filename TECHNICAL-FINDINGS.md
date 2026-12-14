@@ -13,7 +13,7 @@ The Linux baseline compares equivalent C workloads compiled for x86 and ARM agai
 
 Current Anathema revision `ddc5a3d319944a8a7e81984ade7b32230666ba06` describes booting an Intel kernel and using Intel shared-cache components, with selected ARM userspace recompiled. That route does not meet this project's independence requirement.
 
-The original ARM translator introduction (`5490dc2cb5aeb5dc941bea35d8f5f19a11c3bf19`) and the last tree before removal (`0a3efff6ce280c1095d91739d16e1de98e3af292`) were recovered separately. Our ARM translator findings refer to those historical revisions.
+The original ARM translator introduction (`5490dc2cb5aeb5dc941bea35d8f5f19a11c3bf19`) and the last tree before removal (`0a3efff6ce280c1095d91739d16e1de98e3af292`) were recovered separately. My ARM translator findings refer to those historical revisions.
 
 The historical decoder, x86 emitter and oracle generator are candidate reusable components. Its runtime's exit-per-memory-access configuration is a useful reference but unsuitable as the intended fast path. Its PAC lowering and limited compared FP state do not establish complete ARM64e behavior. Reuse remains undecided.
 
@@ -23,7 +23,7 @@ The historical differential test continues after oracle errors and asserts only 
 
 Revision `9ba551af1a8206571471a7ae3bd91ca6016eeed6` includes a custom compiler, guest execution engine and bare-metal host implementation. The host has shadow page-table views, demand fills, PCID/context retention and targeted invalidation. The compiler keeps values in registers within regions and has hot-superblock tiering.
 
-Our audit identified persistent optimized-tier translations, broader eligible regions and reduced state synchronization at compatible exits as areas to investigate. Stambha already implements shadow paging and register retention within regions. We have not benchmarked changes to these paths.
+My audit identified persistent optimized-tier translations, broader eligible regions and reduced state synchronization at compatible exits as areas to investigate. Stambha already implements shadow paging and register retention within regions. I have not benchmarked changes to these paths.
 
 The optimizing tier's sampled comparison against tier 1 excludes memory-writing and faulting cases. Its isolated compiler library suite passed 1,602 tests with 21 ignored. The compiler also has opt-in independent QEMU checks: local SM3 and SM4 runs passed 7,296 and 576 destination-vector comparisons respectively. Broader independent instruction and exception tests remain necessary because models and emitter tiers can share semantic errors.
 
@@ -49,7 +49,7 @@ These results establish measurement plumbing and bounded workload correctness. T
 
 The workload implementation has fixed-width integer inputs and no Linux headers or syscalls. Linux entry, read/write and timing are separate. The instruction reference now extends that boundary: its `no_std` core has no allocation or OS APIs, and the hosted runner supplies bounded RAM and I/O. Bare-metal compilation and execution remain untested.
 
-Our execution design separates instruction semantics, architectural state, code identity and invalidation obligations from host services. Host adapters handle code mappings/protection, fault delivery, scheduling, clocks and I/O. Explicit FPCR/FPSR, memory access classes and precise recovery must precede a permanent CPU-state ABI.
+My execution design separates instruction semantics, architectural state, code identity and invalidation obligations from host services. Host adapters handle code mappings/protection, fault delivery, scheduling, clocks and I/O. Explicit FPCR/FPSR, memory access classes and precise recovery must precede a permanent CPU-state ABI.
 
 The [initial decision record](x8TA/docs/adr/0001-host-independent-core.md) documents this direction. Full-system Linux, multicore, standalone execution and XNU are later qualification gates. OpenCore may serve as a launcher, but does not supply the resident CPU/memory execution engine.
 
