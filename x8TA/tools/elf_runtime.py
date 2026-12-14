@@ -9,6 +9,7 @@ import baseline
 import elf_image
 import instruction_oracle as oracle
 import state_codegen
+import a64_extensions
 
 STOP=0x410000
 class AdmissionError(ValueError):pass
@@ -115,6 +116,9 @@ class Runtime:
             if self.control(word) and (not self.trace_regions or word&0x7c000000==0x14000000 or word&0xfffffc1f in (0xd61f0000,0xd63f0000,0xd65f0000)):break
         track_writes=not(self.wx_proof and not self.has_wx())
         memory_ops=any((w&0x3f000000==0x39000000 or w&0x3f200c00==0x38200800) and ((w>>22)&3)<=1 for w in words)
+        try:extensions=[a64_extensions.decode(w) for w in words]
+        except ValueError as error:raise AdmissionError(str(error)) from error
+        memory_ops=memory_ops or any((ext or {}).get('kind')=='memory' for ext in extensions)
         window=self.writable_window() if self.rw_specialization and memory_ops else None
         relative_window=tuple(v-self.image.base for v in window) if window else None
         try:source=state_codegen.emit(words,code_base=pc,memory_base=self.image.base,memory_size=self.image.size,

@@ -16,10 +16,11 @@
 - [Control-flow execution and persistent cache](#control-flow-execution-and-persistent-cache)
 - [ELF programs and compiler adaptations](#elf-programs-and-compiler-adaptations)
 - [Guarded RW spans](#guarded-rw-spans)
+- [Integer NEON and atomics](#integer-neon-and-atomics)
 
 ## Current result and limits
 
-The Linux-hosted architectural reference and AOT emitter execute recorded Clang-built ARM64 checksum and insertion-sort ELF functions. A fixed-address loader, larger flat RAM image, on-demand regions, native cache slots, exact budgets and code invalidation are implemented. Paper-guided compiler options have independent instruction/ELF checks and measured ablations. This remains a freestanding-function ABI and an admitted integer slice; Linux process compatibility, full-system execution and macOS remain unimplemented.
+The Linux-hosted architectural reference and AOT emitter execute recorded Clang-built ARM64 checksum and insertion-sort ELF functions. A fixed-address loader, larger flat RAM image, on-demand regions, native cache slots, exact budgets and code invalidation are implemented. Paper-guided compiler options have independent instruction/ELF checks and measured ablations. The [integer NEON and atomic slice](../logs/simd-atomic-evidence.md) also executes bounded SIMD, vector memory and ordinary-RAM synchronization instructions. This remains a freestanding-function ABI; Linux process compatibility, full-system execution and macOS remain unimplemented.
 
 ## Baseline workloads
 
@@ -58,7 +59,7 @@ python3 tools/instruction_oracle.py
 
 `--clang`, `--linker`, `--qemu` and `--runner` select explicit tools. The initial run passed **136 programs × 16 states = 2,176 comparisons**, with zero skipped cases. Nine Python harness tests and six Rust tests passed separately.
 
-`crates/core` is an allocation-free `no_std` reference interpreter. The hosted adapter supplies bounded RAM and file I/O. The admitted integer, branch and ordinary-RAM slice compares X0–X30, SP, terminal PC, NZCV, preserved FPCR/FPSR, all preserved vector registers and 256 RAM bytes. It does not implement FP/NEON, PAC, atomics, system instructions or a guest MMU. This is correctness plumbing; interpreter throughput is not a prediction of eventual translated performance.
+`crates/core` is an allocation-free `no_std` reference interpreter. The hosted adapter supplies bounded RAM and file I/O. The original integer, branch and ordinary-RAM suite compares X0–X30, SP, terminal PC, NZCV, preserved FPCR/FPSR, all vector registers and 256 RAM bytes. The separate [NEON/atomic qualification](../logs/simd-atomic-evidence.md) adds integer vector semantics, vector memory, aligned acquire/release and selected LSE operations. FP arithmetic, PAC, exclusive monitors, general system instructions and a guest MMU remain unimplemented. This is correctness plumbing; interpreter throughput is not a prediction of eventual translated performance.
 
 Each backend must return exactly the requested records. Oracle errors and length/state mismatches fail the run. Generated ELF/code files, input records and the seed manifest remain in `build/instruction-oracle/`; mismatching outputs are saved under its `failure/` directory. Reports contain source, tool and binary hashes. The output directory is a single-run workspace; use separate checkouts for concurrent runs.
 
@@ -148,3 +149,12 @@ python3 tools/profile_window.py --qualification results/window-qualified.json
 Direct ELF runtime construction enables `rw_specialization=True`: a runtime-verified data span uses a containment guard and an out-of-line checked fallback. Permission changes invalidate both code and span dependencies before another entry can use the premise. The generic emitter leaves `rw_window` opt-in, while the earlier ELF harness explicitly keeps its checked configuration.
 
 The matched-control suite requires the published tool and guest/comparator identities, then verifies independent CPU/RAM outputs before timing. Each run passes 128 ELF records, 56 budget prefixes, 294 existing memory cases and 681 boundary/dependency comparisons. See [RW span evidence](../logs/rw-span-evidence.md) and [ADR 0007](docs/adr/0007-guarded-rw-permission-spans.md) for results, invalidation obligations and code-size tradeoffs. The execution contract remains single-threaded ordinary RAM with a freestanding-function ABI.
+
+## Integer NEON and atomics
+
+```sh
+cargo build --locked
+python3 tools/simd_atomic_checks.py --build-dir build/simd-atomic-final --output results/simd-atomic-final.json
+```
+
+The native emitter uses SSE2 for integer vector operations and locked x86 instructions for selected LSE operations. LDAR/STLR require natural alignment; STLR retains an RCsc fence. Partial DMB elision is scoped to ordinary write-back RAM and has a conservative comparison mode. Full-state QEMU/Rust checks, paged faults and two-thread native-entry smoke checks are documented in [execution evidence](../logs/simd-atomic-evidence.md) and [ADR 0008](docs/adr/0008-integer-simd-and-ordinary-ram-atomics.md). The host runtime remains single-threaded; AVX2 packing and LDXR/STXR are not implemented. The shared-RAM smoke driver needs Linux memfd and pthreads. This suite has been run locally, not on GitHub CI.

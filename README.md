@@ -101,6 +101,7 @@ The [baseline evidence](logs/baseline-evidence.md) records timing scope, hashes,
 - [State-aware native execution](logs/state-codegen-evidence.md) - full-record correctness, checked memory and host-dispatch costs.
 - [Code-generation benchmarks](logs/codegen-evidence.md) - specialized loop results, compilation costs and limits.
 - [Instruction evidence](logs/instruction-evidence.md) - x8TA state comparisons and isolated upstream test results.
+- [Integer NEON and atomic evidence](logs/simd-atomic-evidence.md) - admitted SIMD/LSE functionality, ordering, faults and native shared-RAM smoke checks.
 - [Research papers](research/papers.md) - bibliography and applicability notes.
 - [x8TA subsystem](x8TA/README.md) - harness source, commands, architecture decision and development boundaries.
 

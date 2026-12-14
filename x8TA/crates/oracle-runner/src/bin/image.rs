@@ -1,6 +1,6 @@
 //! Hosted image adapter for the same allocation-free reference semantics.
 use std::io::{Read, Write};
-use x8ta_core::{Fault, Memory, State};
+use x8ta_core::{AtomicOp, Fault, Memory, State};
 struct Ram {
     base: u64,
     bytes: Vec<u8>,
@@ -32,6 +32,38 @@ impl Ram {
     }
 }
 impl Memory for Ram {
+    fn read128(&mut self, address: u64) -> Result<[u8; 16], Fault> {
+        let at = self.range(address, 16, 1)?;
+        Ok(self.bytes[at..at + 16].try_into().unwrap())
+    }
+    fn write128(&mut self, address: u64, value: [u8; 16]) -> Result<(), Fault> {
+        let at = self.range(address, 16, 2)?;
+        self.bytes[at..at + 16].copy_from_slice(&value);
+        Ok(())
+    }
+    fn atomic(&mut self, address: u64, bytes: u8, op: AtomicOp, value: u64) -> Result<u64, Fault> {
+        self.range(address, bytes, 3)?;
+        let old = self.read(address, bytes)?;
+        let mask = if bytes == 8 {
+            u64::MAX
+        } else {
+            u32::MAX as u64
+        };
+        let replacement = match op {
+            AtomicOp::Add => old.wrapping_add(value) & mask,
+            AtomicOp::Swap => value & mask,
+            AtomicOp::CompareSwap { expected } => {
+                if old == expected & mask {
+                    value & mask
+                } else {
+                    old
+                }
+            }
+        };
+        self.write(address, bytes, replacement)?;
+        Ok(old)
+    }
+
     fn read(&mut self, address: u64, bytes: u8) -> Result<u64, Fault> {
         let at = self.range(address, bytes, 1)?;
         let mut out = [0u8; 8];

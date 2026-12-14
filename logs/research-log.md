@@ -20,6 +20,7 @@ This log is independent of the Intel Hackintosh attempt journal. Entries record 
 - [December 14, 2026 - ELF execution and paper-guided compiler experiments](#december-14-2026---elf-execution-and-paper-guided-compiler-experiments)
 - [December 14, 2026 - guarded permission specialization](#december-14-2026---guarded-permission-specialization)
 - [December 14, 2026 - compiler research collection](#december-14-2026---compiler-research-collection)
+- [December 14, 2026 - integer NEON and atomic execution](#december-14-2026---integer-neon-and-atomic-execution)
 - [Decisions and rejected assumptions](#decisions-and-rejected-assumptions)
 
 ## Initial exploration - before December 13, 2026
@@ -99,6 +100,12 @@ Two matched-control timing rounds beat the prior checked backend and warmed QEMU
 Added eight supplied references to the [paper collection](../research/papers.md#full-text-findings): CrossMapping, precise exception semantics, persistent caching, MAMBO-X64 indirect branches, SIMD asymmetry, region code generation, global register allocation and copy-and-patch compilation. Recorded the exact local file identities and source links without redistributing the PDFs.
 
 Outcome: mapped candidate mechanisms to x8TA's existing paths and missing correctness contracts. Preserved Batuzov's larger-workload regressions alongside its synthetic improvement. This was a targeted literature review; no compiler implementation, correctness result or performance measurement changed.
+
+## December 14, 2026 - integer NEON and atomic execution
+
+Extended the independent Rust reference and native emitter with integer NEON arithmetic/logic, D/Q memory, aligned acquire/release, selected LSE operations and DMB mappings. Retained a conservative STLR fence for RCsc ordering, disabled unaware scalar forwarding for extended blocks and fixed a differential CAS W-register zero-extension failure.
+
+Outcome: recorded full-state QEMU/reference checks, paged fault/invalidation coverage and native shared-RAM smoke tests in [SIMD/atomic evidence](simd-atomic-evidence.md). This establishes bounded functionality, not full SIMD, exclusive monitors, a multicore runtime or a throughput improvement.
 
 ## Decisions and rejected assumptions
 

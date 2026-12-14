@@ -13,6 +13,7 @@ jobs:
       - run: cargo test --locked
       - run: cargo build --locked
       - run: python3 tools/instruction_oracle.py
+      - run: python3 tools/simd_atomic_checks.py
       - run: python3 tools/state_codegen_check.py --iterations 1000 --repeats 3
       - run: python3 tools/baseline.py --iterations 100000 --repeats 3
       - run: python3 tools/execution_suite.py --iterations 10000 --random-programs 16 --repeats 3

@@ -21,6 +21,8 @@
 
 The project investigates ARM64-to-x86-64 translation as a path to running ARM macOS on PC hardware without Intel macOS dependencies. x8TA is the execution/translation subsystem; the surrounding project also needs a boot path, devices and graphics.
 
+The [integer NEON and atomic slice](logs/simd-atomic-evidence.md) adds SIMD arithmetic/logic, D/Q memory access, aligned acquire/release, selected LSE operations and inner-shareable DMB forms. Independent full-state and fault checks cover native SSE2/locked lowering; bounded shared-RAM smoke checks are separate from the still-unqualified multicore runtime. No new throughput claim is made.
+
 The [guarded RW span experiments](logs/rw-span-evidence.md) specialize a verified permission regime and retire dependent code when data permissions change. A/B runs preserve the prior guest binaries and checked native-code identities. The specialized path improves on the checked backend and warmed QEMU across four recorded fixtures; the claim remains specific to this single-threaded flat-memory contract.
 
 The [ELF execution experiments](logs/elf-execution-evidence.md) extend x8TA to fixed-address compiled checksum/sorting functions with larger RAM, on-demand regions, native chaining, exact budgets and code invalidation. Thirteen configurations pass independent CPU/RAM comparisons; compiler adaptations are traced to specific research sections. In that earlier configuration, native-entry sorting was ahead of QEMU while checksum workloads remained behind. The freestanding-function ABI does not implement Linux process startup or guest syscalls.

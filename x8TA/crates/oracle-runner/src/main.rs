@@ -1,6 +1,6 @@
 //! Linux-hosted wire adapter for the no_std reference core. No native code execution.
 use std::io::{Read, Write};
-use x8ta_core::{Fault, Memory, State};
+use x8ta_core::{AtomicOp, Fault, Memory, State};
 const CODE: u64 = 0x420000;
 const DATA: u64 = 0x500000;
 const BYTES: usize = 1056;
@@ -14,13 +14,45 @@ impl Ram {
             write,
         };
         let offset = address.checked_sub(DATA).ok_or(error)?;
-        if !matches!(bytes, 1 | 2 | 4 | 8) || offset > 256 - bytes as u64 {
+        if !matches!(bytes, 1 | 2 | 4 | 8 | 16) || offset > 256 - bytes as u64 {
             return Err(error);
         }
         Ok(offset as usize..offset as usize + bytes as usize)
     }
 }
 impl Memory for Ram {
+    fn read128(&mut self, address: u64) -> Result<[u8; 16], Fault> {
+        let range = self.range(address, 16, false)?;
+        Ok(self.0[range].try_into().unwrap())
+    }
+    fn write128(&mut self, address: u64, value: [u8; 16]) -> Result<(), Fault> {
+        let range = self.range(address, 16, true)?;
+        self.0[range].copy_from_slice(&value);
+        Ok(())
+    }
+    fn atomic(&mut self, address: u64, bytes: u8, op: AtomicOp, value: u64) -> Result<u64, Fault> {
+        self.range(address, bytes, true)?;
+        let old = self.read(address, bytes)?;
+        let mask = if bytes == 8 {
+            u64::MAX
+        } else {
+            u32::MAX as u64
+        };
+        let replacement = match op {
+            AtomicOp::Add => old.wrapping_add(value) & mask,
+            AtomicOp::Swap => value & mask,
+            AtomicOp::CompareSwap { expected } => {
+                if old == expected & mask {
+                    value & mask
+                } else {
+                    old
+                }
+            }
+        };
+        self.write(address, bytes, replacement)?;
+        Ok(old)
+    }
+
     fn read(&mut self, address: u64, bytes: u8) -> Result<u64, Fault> {
         let range = self.range(address, bytes, false)?;
         let mut out = [0; 8];

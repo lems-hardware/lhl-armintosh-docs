@@ -6,6 +6,7 @@ The generated function is int execute(record*, instruction_budget).
 """
 import instruction_oracle as oracle
 from collections import Counter
+import a64_extensions
 
 
 def retained_registers(words, extra=False):
@@ -60,7 +61,7 @@ def invariant_memory_base(words):
     return min(choices, key=lambda n: (-bases[n], n)) if choices else None
 
 
-def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_reg_flags=False, forward_loads=False, rw_window=None, code_base=oracle.CODE, memory_base=oracle.DATA, memory_size=256, paged=False, track_code_writes=True, external=False, native_links=False, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_budget=True, fast_addr=True, fuse_flags=True, lahf=False):
+def emit(words, *, barrier_elision=True, native_flags=False, select_ops=False, extra_gpr=False, fuse_reg_flags=False, forward_loads=False, rw_window=None, code_base=oracle.CODE, memory_base=oracle.DATA, memory_size=256, paged=False, track_code_writes=True, external=False, native_links=False, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_budget=True, fast_addr=True, fuse_flags=True, lahf=False):
     if not 1 <= len(words) <= 64 or any(not 0 <= w <= 0xffffffff for w in words):
         raise ValueError('program must contain 1..64 words')
     if dispatch not in ('linear', 'table'):
@@ -74,6 +75,12 @@ def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_r
             or not 0<=rw_window[0]<rw_window[1]<=memory_size or any(v%4096 for v in rw_window)):
             raise ValueError('RW window must be a page-aligned span inside paged RAM')
         rw_window=tuple(rw_window)
+    extensions=[a64_extensions.decode(w) for w in words]
+    if any(extensions):
+        # The old invariant/forwarding analyses know only scalar instructions.
+        # Extended accesses and ordering boundaries must not inherit their proof.
+        fast_addr=False
+        forward_loads=False
     meta=800+memory_size
     permissions=meta+48
     address_base = invariant_memory_base(words) if fast_addr else None
@@ -224,6 +231,7 @@ def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_r
 
     for i,w in enumerate(words):
         sf=bool(w>>31); rd=w&31; rn=(w>>5)&31
+        ext=extensions[i]
         out.append(f'.Lf{i}:' if batch_budget else f'.Li{i}:')
         memory_op=(w&0x3f000000==0x39000000 or w&0x3f200c00==0x38200800) and ((w>>22)&3)<=1
         cached_load=forward_target is not None and memory_op and bool(w&(1<<22)) and w>>30==3 and rd==forward_target
@@ -233,7 +241,72 @@ def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_r
         if not batch_budget:out.extend(['sub $1,%rsi', f'jb .Lbudget{i}'])
         width='q' if sf else 'l'; a='%rax' if sf else '%eax'; d='%rdx' if sf else '%edx'
         mask=(1<<64)-1 if sf else (1<<32)-1
-        if w == 0xd503201f:
+        if ext and ext['kind']=='simd':
+            rm=(w>>16)&31
+            out.extend([f'movdqu {288+16*rn}(%rdi),%xmm0',f'movdqu {288+16*rm}(%rdi),%xmm1'])
+            op=ext['op']
+            opcode={'and':'pand','or':'por','xor':'pxor'}.get(op)
+            if opcode is None:opcode='p'+op+{1:'b',2:'w',4:'d',8:'q'}[ext['lane']]
+            out.append(f'{opcode} %xmm1,%xmm0')
+            if not ext['q']:out.append('movq %xmm0,%xmm0')
+            out.append(f'movdqu %xmm0,{288+16*rd}(%rdi)')
+        elif ext and ext['kind']=='barrier':
+            # CrossMapping section 5.3: x86 WB memory already orders LL/LS/SS.
+            # Full DMB still orders the store->load pair using MFENCE.
+            if ext['full'] or not barrier_elision:out.append('mfence')
+        elif ext and ext['kind']=='memory':
+            size=ext['size'];op=ext['op'];is_load=ext['load']
+            rmw=op in ('add','swap','cas')
+            load(rn,'rdx',sp=True)
+            if op=='vector':
+                offset=((w>>10)&4095)*size
+                if offset:out.append(f'add ${offset},%rdx')
+            else:
+                out.extend([f'test ${size-1},%rdx',f'jnz .Lunaligned{i}'])
+            out.append(f'sub ${memory_base},%rdx')
+            checks=[f'cmp ${memory_size-size},%rdx',f'ja .Laddress{i}']
+            if paged:
+                permission=3 if rmw else 1 if is_load else 2
+                for displacement in (0,size-1):
+                    checks.extend([f'lea {displacement}(%rdx),%r9','shr $12,%r9',
+                        f'movzbl {permissions}(%rdi,%r9),%r9d',f'and ${permission},%r9d',f'cmp ${permission},%r9d',f'jne .Laddress{i}'])
+            if rw_window is not None:
+                begin,end=rw_window
+                out.extend([f'lea {-begin}(%rdx),%r9',f'cmp ${end-begin-size},%r9',f'ja .Lslowcheck{i}',f'.Laccess{i}:'])
+                slow_checks.extend([f'.Lslowcheck{i}:',*checks,f'jmp .Laccess{i}'])
+            else:out.extend(checks)
+            operand='800(%rdi,%rdx)'
+            if op=='vector':
+                instruction='movdqu' if size==16 else 'movq'
+                if is_load:out.extend([f'{instruction} {operand},%xmm0',f'movdqu %xmm0,{288+16*rd}(%rdi)'])
+                else:out.extend([f'movdqu {288+16*rd}(%rdi),%xmm0',f'{instruction} %xmm0,{operand}'])
+            elif op=='ordered':
+                if is_load:
+                    out.append({1:'movzbq',2:'movzwq',4:'movl',8:'movq'}[size]+f' {operand},'+('%eax' if size==4 else '%rax'));store(rd)
+                else:
+                    load(rd);out.append(f'mov{ {1:"b",2:"w",4:"l",8:"q"}[size]} '+{1:'%al',2:'%ax',4:'%eax',8:'%rax'}[size]+f',{operand}')
+                    # STLR is RCsc: preserve release->later acquire ordering
+                    # across block boundaries, not just x86 store-release.
+                    out.append('mfence')
+            else:
+                rs=(w>>16)&31;suffix='q' if size==8 else 'l';acc='%rax' if size==8 else '%eax'
+                if op=='cas':
+                    load(rd,'r10');load(rs)
+                    out.append(f'lock cmpxchg{suffix} '+('%r10' if size==8 else '%r10d')+f',{operand}')
+                    # CMPXCHG success may leave RAX's high half untouched;
+                    # every ARM W-register result must zero-extend.
+                    if size==4:out.append('mov %eax,%eax')
+                    store(rs)
+                else:
+                    load(rs)
+                    out.append(('lock xadd' if op=='add' else 'xchg')+suffix+f' {acc},{operand}')
+                    store(rd)
+            if paged and track_code_writes and not is_load:
+                out.extend(['mov %rdx,%r9','shr $12,%r9',f'testb $4,{permissions}(%rdi,%r9)',f'jnz .Lcodewrite{i}',
+                            f'lea {size-1}(%rdx),%r9','shr $12,%r9',f'testb $4,{permissions}(%rdi,%r9)',f'jnz .Lcodewrite{i}'])
+            if op!='vector':
+                slow_checks.extend([f'.Lunaligned{i}:',f'sub ${memory_base},%rdx',f'jmp .Laddress{i}'])
+        elif w == 0xd503201f:
             pass
         elif w & 0x1f800000 == 0x12800000:
             opc=(w>>29)&3; shift=((w>>21)&3)*16; imm=((w>>5)&65535)<<shift
@@ -410,9 +483,12 @@ def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_r
     out.extend(slow_checks)
     if paged and track_code_writes:
         for i,w in enumerate(words):
-            if (w & 0x3f000000 == 0x39000000 or w & 0x3f200c00 == 0x38200800) and ((w>>22)&3)==0:
+            ext=extensions[i]
+            extended_store=ext and ext['kind']=='memory' and not ext['load']
+            if extended_store or ((w & 0x3f000000 == 0x39000000 or w & 0x3f200c00 == 0x38200800) and ((w>>22)&3)==0):
+                write_size=ext['size'] if extended_store else 1<<(w>>30)
                 out.extend([f'.Lcodewrite{i}:']+([f'add ${segment_lengths[i]-1},%rsi'] if batch_budget and segment_lengths[i]>1 else [])+[f'lea {memory_base}(%rdx),%r9',f'mov %r9,{meta+32}(%rdi)',
-                            f'movq ${1<<(w>>30)},{meta+40}(%rdi)',f'movq ${code_base+4*(i+1)},256(%rdi)', 'mov $6,%eax','jmp .Lreturn'])
+                            f'movq ${write_size},{meta+40}(%rdi)',f'movq ${code_base+4*(i+1)},256(%rdi)', 'mov $6,%eax','jmp .Lreturn'])
     for i in range(len(words)):
         for label,status in [('address',2),('budget',3)]:
             out.append(f'.L{label}{i}:')
@@ -448,6 +524,6 @@ def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_r
         out.extend(f'.long .Li{i}-.Ltargets' for i in range(len(words)+1))
     assembly = '\n'.join(out)+'\n'
     if batch_budget:
-        precise = emit(words,native_flags=native_flags,select_ops=select_ops,extra_gpr=extra_gpr,fuse_reg_flags=fuse_reg_flags,forward_loads=forward_loads,rw_window=rw_window,code_base=code_base,memory_base=memory_base,memory_size=memory_size,paged=paged,track_code_writes=track_code_writes,external=external,native_links=native_links,link=link,dispatch=dispatch,cache=cache,lazy=lazy,exit_pc=exit_pc,direct_alu=direct_alu,fast_addr=fast_addr,lahf=lahf,batch_budget=False,fuse_flags=False)
+        precise = emit(words,barrier_elision=barrier_elision,native_flags=native_flags,select_ops=select_ops,extra_gpr=extra_gpr,fuse_reg_flags=fuse_reg_flags,forward_loads=forward_loads,rw_window=rw_window,code_base=code_base,memory_base=memory_base,memory_size=memory_size,paged=paged,track_code_writes=track_code_writes,external=external,native_links=native_links,link=link,dispatch=dispatch,cache=cache,lazy=lazy,exit_pc=exit_pc,direct_alu=direct_alu,fast_addr=fast_addr,lahf=lahf,batch_budget=False,fuse_flags=False)
         assembly += '.hidden execute_precise\n' + precise.replace('execute','execute_precise').replace('.L','.LP')
     return assembly

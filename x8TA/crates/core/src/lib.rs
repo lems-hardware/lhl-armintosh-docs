@@ -24,9 +24,45 @@ pub enum Fault {
 
 /// Implementations must perform writes completely or leave memory unchanged.
 /// This initial contract models ordinary little-endian RAM only.
+#[derive(Clone, Copy, Debug)]
+pub enum AtomicOp {
+    Add,
+    Swap,
+    CompareSwap { expected: u64 },
+}
+
 pub trait Memory {
     fn read(&mut self, address: u64, bytes: u8) -> Result<u64, Fault>;
     fn write(&mut self, address: u64, bytes: u8, value: u64) -> Result<(), Fault>;
+    /// Optional all-or-nothing ordinary-RAM operations. Unsupported backends
+    /// reject before modifying memory. Implementations supply synchronization.
+    fn read128(&mut self, address: u64) -> Result<[u8; 16], Fault> {
+        Err(Fault::Address {
+            address,
+            write: false,
+            bytes: 16,
+        })
+    }
+    fn write128(&mut self, address: u64, _value: [u8; 16]) -> Result<(), Fault> {
+        Err(Fault::Address {
+            address,
+            write: true,
+            bytes: 16,
+        })
+    }
+    fn atomic(
+        &mut self,
+        address: u64,
+        bytes: u8,
+        _op: AtomicOp,
+        _value: u64,
+    ) -> Result<u64, Fault> {
+        Err(Fault::Address {
+            address,
+            write: true,
+            bytes,
+        })
+    }
 }
 
 fn reg(s: &State, n: usize, sp: bool) -> u64 {
@@ -82,13 +118,117 @@ fn condition(cond: u32, flags: u32) -> bool {
 }
 
 /// Execute one admitted instruction. On a Fault, state and memory are unchanged.
-/// No interrupt, privilege, PAC, FP arithmetic or alignment-control semantics yet.
+/// Integer SIMD and naturally aligned ordinary-RAM atomics are admitted.
+/// No interrupt, privilege, PAC, FP arithmetic or system alignment-control semantics.
 pub fn step<M: Memory>(s: &mut State, m: &mut M, w: u32) -> Result<(), Fault> {
     let sf = w >> 31 != 0;
     let rd = (w & 31) as usize;
     let rn = ((w >> 5) & 31) as usize;
     let mut next = s.pc.wrapping_add(4);
-    if w == 0xd503201f { // NOP
+    let simd_arith = w & 0xbf20fc00;
+    let simd_logic = w & 0xbfe0fc00;
+    let vector_mem = w & 0xffc00000;
+    let ordered = w & 0x3ffffc00;
+    let lse = w & 0x3f20fc00;
+    let cas = w & 0x3fa07c00 == 0x08a07c00 && w >> 30 >= 2;
+    if matches!(simd_arith, 0x0e208400 | 0x2e208400) {
+        let bytes = if w & (1 << 30) != 0 { 16 } else { 8 };
+        let lane = 1usize << ((w >> 22) & 3);
+        if bytes == 8 && lane == 8 {
+            return Err(Fault::Unsupported(w));
+        }
+        let a = s.vectors[rn];
+        let b = s.vectors[((w >> 16) & 31) as usize];
+        let mut result = [0u8; 16];
+        for at in (0..bytes).step_by(lane) {
+            let mut av = [0u8; 8];
+            let mut bv = [0u8; 8];
+            av[..lane].copy_from_slice(&a[at..at + lane]);
+            bv[..lane].copy_from_slice(&b[at..at + lane]);
+            let a = u64::from_le_bytes(av);
+            let b = u64::from_le_bytes(bv);
+            let value = if simd_arith == 0x2e208400 {
+                a.wrapping_sub(b)
+            } else {
+                a.wrapping_add(b)
+            };
+            result[at..at + lane].copy_from_slice(&value.to_le_bytes()[..lane]);
+        }
+        s.vectors[rd] = result;
+    } else if matches!(simd_logic, 0x0e201c00 | 0x0ea01c00 | 0x2e201c00) {
+        let bytes = if w & (1 << 30) != 0 { 16 } else { 8 };
+        let a = s.vectors[rn];
+        let b = s.vectors[((w >> 16) & 31) as usize];
+        let mut result = [0u8; 16];
+        for at in 0..bytes {
+            result[at] = match simd_logic {
+                0x0e201c00 => a[at] & b[at],
+                0x0ea01c00 => a[at] | b[at],
+                _ => a[at] ^ b[at],
+            };
+        }
+        s.vectors[rd] = result;
+    } else if matches!(
+        vector_mem,
+        0x3dc00000 | 0x3d800000 | 0xfd400000 | 0xfd000000
+    ) {
+        let bytes = if vector_mem >> 24 == 0x3d { 16 } else { 8 };
+        let address = reg(s, rn, true).wrapping_add(((w >> 10) & 4095) as u64 * bytes);
+        if w & (1 << 22) != 0 {
+            let value = if bytes == 16 {
+                m.read128(address)?
+            } else {
+                let mut v = [0u8; 16];
+                v[..8].copy_from_slice(&m.read(address, 8)?.to_le_bytes());
+                v
+            };
+            s.vectors[rd] = value;
+        } else if bytes == 16 {
+            m.write128(address, s.vectors[rd])?;
+        } else {
+            m.write(
+                address,
+                8,
+                u64::from_le_bytes(s.vectors[rd][..8].try_into().unwrap()),
+            )?;
+        }
+    } else if matches!(ordered, 0x08dffc00 | 0x089ffc00)
+        || (w >> 30 >= 2 && matches!(lse, 0x38200000 | 0x38208000))
+        || cas
+    {
+        let bytes = 1u8 << (w >> 30);
+        let address = reg(s, rn, true);
+        let acquire_load = ordered == 0x08dffc00;
+        if address & (bytes as u64 - 1) != 0 {
+            return Err(Fault::Address {
+                address,
+                bytes,
+                write: !acquire_load,
+            });
+        }
+        if acquire_load {
+            let value = m.read(address, bytes)?;
+            put(s, rd, value, false);
+        } else if ordered == 0x089ffc00 {
+            m.write(address, bytes, reg(s, rd, false))?;
+        } else {
+            let rs = ((w >> 16) & 31) as usize;
+            let value = reg(s, if cas { rd } else { rs }, false);
+            let op = if cas {
+                AtomicOp::CompareSwap {
+                    expected: reg(s, rs, false),
+                }
+            } else if lse == 0x38200000 {
+                AtomicOp::Add
+            } else {
+                AtomicOp::Swap
+            };
+            let old = m.atomic(address, bytes, op, value)?;
+            put(s, if cas { rs } else { rd }, old, false);
+        }
+    } else if matches!(w, 0xd5033bbf | 0xd50339bf | 0xd5033abf) {
+        // Single-threaded architectural reference; host adapters own ordering.
+    } else if w == 0xd503201f { // NOP
     } else if w & 0x1f800000 == 0x12800000 {
         // MOVN/MOVZ/MOVK
         let opc = (w >> 29) & 3;
@@ -385,5 +525,36 @@ mod tests {
             step(&mut s, &mut Refuse, 0x4a008000),
             Err(Fault::Unsupported(_))
         ));
+    }
+    #[test]
+    fn refused_vector_and_atomic_accesses_preserve_state() {
+        for word in [0x3dc00280, 0x3d800280, 0xf8e10280, 0xc8e1fe80] {
+            let mut s = State::default();
+            s.x[20] = 0x500000;
+            s.x[1] = 99;
+            s.pc = 0x420000;
+            s.vectors[0] = [0xff; 16];
+            let before = s.clone();
+            assert!(matches!(
+                step(&mut s, &mut Refuse, word),
+                Err(Fault::Address { .. })
+            ));
+            assert_eq!(s, before);
+        }
+    }
+    #[test]
+    fn integer_simd_wraps_per_lane_and_clears_upper_half() {
+        let mut s = State::default();
+        s.vectors[1] = [0xff; 16];
+        s.vectors[2] = [1; 16];
+        s.nzcv = 0xf0000000;
+        step(&mut s, &mut Refuse, 0x0e228420).unwrap(); // ADD V0.8B,V1.8B,V2.8B
+        assert_eq!(s.vectors[0], [0; 16]);
+        assert_eq!(s.nzcv, 0xf0000000);
+        step(&mut s, &mut Refuse, 0x4e628420).unwrap(); // ADD V0.8H,V1.8H,V2.8H
+        assert_eq!(
+            s.vectors[0],
+            [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+        );
     }
 }
