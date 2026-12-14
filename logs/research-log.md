@@ -21,6 +21,7 @@ This log is independent of the Intel Hackintosh attempt journal. Entries record 
 - [December 14, 2026 - guarded permission specialization](#december-14-2026---guarded-permission-specialization)
 - [December 14, 2026 - compiler research collection](#december-14-2026---compiler-research-collection)
 - [December 14, 2026 - integer NEON and atomic execution](#december-14-2026---integer-neon-and-atomic-execution)
+- [December 14, 2026 - SIMD retention and AVX2 packing](#december-14-2026---simd-retention-and-avx2-packing)
 - [Decisions and rejected assumptions](#decisions-and-rejected-assumptions)
 
 ## Initial exploration - before December 13, 2026
@@ -106,6 +107,12 @@ Outcome: mapped candidate mechanisms to x8TA's existing paths and missing correc
 Extended the independent Rust reference and native emitter with integer NEON arithmetic/logic, D/Q memory, aligned acquire/release, selected LSE operations and DMB mappings. Retained a conservative STLR fence for RCsc ordering, disabled unaware scalar forwarding for extended blocks and fixed a differential CAS W-register zero-extension failure.
 
 Outcome: recorded full-state QEMU/reference checks, paged fault/invalidation coverage and native shared-RAM smoke tests in [SIMD/atomic evidence](simd-atomic-evidence.md). This establishes bounded functionality, not full SIMD, exclusive monitors, a multicore runtime or a throughput improvement.
+
+## December 14, 2026 - SIMD retention and AVX2 packing
+
+Implemented opt-in SIMD retention and fixed-pair AVX2 packing, preserving independent second-instruction entry and unfused precise-budget fallback. Compared retained SSE2/AVX128, packed capacity without fusion, pair fusion and a static selector against unchanged state-mode output and warmed QEMU.
+
+Outcome: [packing evidence](simd-packing-evidence.md) records full CPU/vector/RAM qualification, same-region faults, repeated timings, counters, code-size costs and slower forced-packing cases. Fixed an AVX feature-identity JSON mismatch exposed by persistent cache reuse. This is a bounded adaptation of the SIMD asymmetry paper, not its complete SLP/allocator or general application performance.
 
 ## Decisions and rejected assumptions
 

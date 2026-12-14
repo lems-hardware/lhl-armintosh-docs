@@ -7,6 +7,7 @@ The generated function is int execute(record*, instruction_budget).
 import instruction_oracle as oracle
 from collections import Counter
 import a64_extensions
+import simd_packing
 
 
 def retained_registers(words, extra=False):
@@ -61,7 +62,7 @@ def invariant_memory_base(words):
     return min(choices, key=lambda n: (-bases[n], n)) if choices else None
 
 
-def emit(words, *, barrier_elision=True, native_flags=False, select_ops=False, extra_gpr=False, fuse_reg_flags=False, forward_loads=False, rw_window=None, code_base=oracle.CODE, memory_base=oracle.DATA, memory_size=256, paged=False, track_code_writes=True, external=False, native_links=False, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_budget=True, fast_addr=True, fuse_flags=True, lahf=False):
+def emit(words, *, simd_mode="state", pack_fusion=True, barrier_elision=True, native_flags=False, select_ops=False, extra_gpr=False, fuse_reg_flags=False, forward_loads=False, rw_window=None, code_base=oracle.CODE, memory_base=oracle.DATA, memory_size=256, paged=False, track_code_writes=True, external=False, native_links=False, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_budget=True, fast_addr=True, fuse_flags=True, lahf=False):
     if not 1 <= len(words) <= 64 or any(not 0 <= w <= 0xffffffff for w in words):
         raise ValueError('program must contain 1..64 words')
     if dispatch not in ('linear', 'table'):
@@ -76,6 +77,10 @@ def emit(words, *, barrier_elision=True, native_flags=False, select_ops=False, e
             raise ValueError('RW window must be a page-aligned span inside paged RAM')
         rw_window=tuple(rw_window)
     extensions=[a64_extensions.decode(w) for w in words]
+    vector_plan=simd_packing.plan(words,simd_mode,pack_fusion and batch_budget)
+    vector_mode=vector_plan["mode"]
+    vector_registers=vector_plan["registers"];vector_pairs=vector_plan["pairs"]
+    avx=vector_mode in ("avx2","packed")
     if any(extensions):
         # The old invariant/forwarding analyses know only scalar instructions.
         # Extended accesses and ordering boundaries must not inherit their proof.
@@ -110,6 +115,9 @@ def emit(words, *, barrier_elision=True, native_flags=False, select_ops=False, e
         out.append('push %rbp')
         source = '%'+pinned[address_base][0] if address_base in pinned else f'{8*address_base}(%rdi)'
         out.extend([f'mov {source},%rbp',f'sub ${memory_base},%rbp', 'lea 800(%rdi,%rbp),%r11'])
+    for n,host in vector_registers.items():
+        out.append(f'{"v" if avx else ""}movdqu {288+16*n}(%rdi),%xmm{host}')
+    for n,host in vector_pairs.items():out.append(f'vmovdqu {288+32*n}(%rdi),%ymm{host}')
     if lazy: out.append('xor %ecx,%ecx')  # 0=materialized, 2=ADD, 3=SUB
     if flag_image:
         # Native-shaped initial NZCV image; ECX remains clean so an exit without
@@ -153,6 +161,23 @@ def emit(words, *, barrier_elision=True, native_flags=False, select_ops=False, e
             out.append(f'mov %rax,%{pinned[n][0]}')
         elif n != 31 or sp:
             out.append(f'mov %rax,{248 if n == 31 else 8*n}(%rdi)')
+
+    def vector_load(n,scratch):
+        if n//2 in vector_pairs:
+            host=vector_pairs[n//2]
+            if n&1:out.append(f'vextracti128 $1,%ymm{host},%xmm{scratch}')
+            else:out.append(f'vmovdqa %xmm{host},%xmm{scratch}')
+        elif n in vector_registers:
+            out.append(f'{"v" if avx else ""}movdqa %xmm{vector_registers[n]},%xmm{scratch}')
+        else:out.append(f'{"v" if avx else ""}movdqu {288+16*n}(%rdi),%xmm{scratch}')
+
+    def vector_store(n):
+        if n//2 in vector_pairs:
+            host=vector_pairs[n//2]
+            out.append(f'vinserti128 ${n&1},%xmm0,%ymm{host},%ymm{host}')
+        elif n in vector_registers:
+            out.append(f'{"v" if avx else ""}movdqa %xmm0,%xmm{vector_registers[n]}')
+        else:out.append(f'{"v" if avx else ""}movdqu %xmm0,{288+16*n}(%rdi)')
 
     def target(i, value, bits):
         if value & (1 << (bits-1)): value -= 1 << bits
@@ -229,7 +254,9 @@ def emit(words, *, barrier_elision=True, native_flags=False, select_ops=False, e
         out.append(f'{jump} {dest}')
         if lazy:out.append(f'{done}:')
 
+    second_labels={i+1 for i in vector_plan["fusions"]}
     for i,w in enumerate(words):
+        instruction_start=len(out)
         sf=bool(w>>31); rd=w&31; rn=(w>>5)&31
         ext=extensions[i]
         out.append(f'.Lf{i}:' if batch_budget else f'.Li{i}:')
@@ -243,13 +270,38 @@ def emit(words, *, barrier_elision=True, native_flags=False, select_ops=False, e
         mask=(1<<64)-1 if sf else (1<<32)-1
         if ext and ext['kind']=='simd':
             rm=(w>>16)&31
-            out.extend([f'movdqu {288+16*rn}(%rdi),%xmm0',f'movdqu {288+16*rm}(%rdi),%xmm1'])
+            pair=vector_plan["fusions"].get(i)
             op=ext['op']
             opcode={'and':'pand','or':'por','xor':'pxor'}.get(op)
             if opcode is None:opcode='p'+op+{1:'b',2:'w',4:'d',8:'q'}[ext['lane']]
-            out.append(f'{opcode} %xmm1,%xmm0')
-            if not ext['q']:out.append('movq %xmm0,%xmm0')
-            out.append(f'movdqu %xmm0,{288+16*rd}(%rdi)')
+            if pair:
+                out.append(f'v{opcode} %ymm{pair["rm"]},%ymm{pair["rn"]},%ymm{pair["rd"]}')
+                # Both operations were prepaid. The second instruction's
+                # independent-entry body is emitted out of line below, leaving
+                # the fused hot path free of jump-over-body branches.
+            elif vector_mode in ('sse2','avx2') and rd in vector_registers and ext['q']:
+                dest=f'%xmm{vector_registers[rd]}'
+                operand=f'%xmm{vector_registers[rm]}' if rm in vector_registers else f'{288+16*rm}(%rdi)'
+                if avx:
+                    if rn in vector_registers:source=f'%xmm{vector_registers[rn]}'
+                    else:vector_load(rn,0);source='%xmm0'
+                    out.append(f'v{opcode} {operand},{source},{dest}')
+                elif rd==rn:out.append(f'{opcode} {operand},{dest}')
+                elif rd==rm:
+                    if op!='sub':
+                        operand=f'%xmm{vector_registers[rn]}' if rn in vector_registers else f'{288+16*rn}(%rdi)'
+                        out.append(f'{opcode} {operand},{dest}')
+                    else:
+                        vector_load(rn,0);out.append(f'{opcode} {operand},%xmm0');vector_store(rd)
+                else:
+                    source=f'%xmm{vector_registers[rn]}' if rn in vector_registers else f'{288+16*rn}(%rdi)'
+                    move='movdqa' if rn in vector_registers else 'movdqu'
+                    out.extend([f'{move} {source},{dest}',f'{opcode} {operand},{dest}'])
+            else:
+                vector_load(rn,0);vector_load(rm,1)
+                out.append(f'v{opcode} %xmm1,%xmm0,%xmm0' if avx else f'{opcode} %xmm1,%xmm0')
+                if not ext['q']:out.append(f'{"v" if avx else ""}movq %xmm0,%xmm0')
+                vector_store(rd)
         elif ext and ext['kind']=='barrier':
             # CrossMapping section 5.3: x86 WB memory already orders LL/LS/SS.
             # Full DMB still orders the store->load pair using MFENCE.
@@ -277,9 +329,16 @@ def emit(words, *, barrier_elision=True, native_flags=False, select_ops=False, e
             else:out.extend(checks)
             operand='800(%rdi,%rdx)'
             if op=='vector':
-                instruction='movdqu' if size==16 else 'movq'
-                if is_load:out.extend([f'{instruction} {operand},%xmm0',f'movdqu %xmm0,{288+16*rd}(%rdi)'])
-                else:out.extend([f'movdqu {288+16*rd}(%rdi),%xmm0',f'{instruction} %xmm0,{operand}'])
+                instruction=('v' if avx else '')+('movdqu' if size==16 else 'movq')
+                if rd in vector_registers:
+                    host=f'%xmm{vector_registers[rd]}'
+                    out.append(f'{instruction} {operand},{host}' if is_load else f'{instruction} {host},{operand}')
+                elif not is_load and rd%2==0 and rd//2 in vector_pairs:
+                    out.append(f'{instruction} %xmm{vector_pairs[rd//2]},{operand}')
+                elif is_load:
+                    out.append(f'{instruction} {operand},%xmm0');vector_store(rd)
+                else:
+                    vector_load(rd,0);out.append(f'{instruction} %xmm0,{operand}')
             elif op=='ordered':
                 if is_load:
                     out.append({1:'movzbq',2:'movzwq',4:'movl',8:'movq'}[size]+f' {operand},'+('%eax' if size==4 else '%rax'));store(rd)
@@ -477,6 +536,10 @@ def emit(words, *, barrier_elision=True, native_flags=False, select_ops=False, e
             if batch_budget:out.append(f'jmp .Li{i+1}')
         else:
             raise ValueError(f'unsupported instruction {w:08x}')
+        if i in second_labels:
+            body=out[instruction_start:];del out[instruction_start:]
+            body.append(f'jmp .Lf{i+1}' if i+1<len(words) else f'jmp .Li{len(words)}')
+            slow_checks.extend(body)
     out.extend([f'.Li{len(words)}:', f'movq ${code_base+4*len(words)},256(%rdi)', 'xor %eax,%eax','jmp .Lreturn'])
     for n in sorted(edges):
         out.extend([edge_label(n)+':', f'mov ${code_base+4*n},%rax', 'jmp .Linvalid' if not 0 <= n <= len(words) else 'jmp .Ldispatch'])
@@ -501,6 +564,9 @@ def emit(words, *, barrier_elision=True, native_flags=False, select_ops=False, e
     out.append('.Lreturn:')
     if batch_budget:out.extend(['xor %r11d,%r11d','.Lsettle:'])
     for n,(host,_) in pinned.items():out.append(f'mov %{host},{8*n}(%rdi)')
+    for n,host in vector_registers.items():out.append(f'{"v" if avx else ""}movdqu %xmm{host},{288+16*n}(%rdi)')
+    for n,host in vector_pairs.items():out.append(f'vmovdqu %ymm{host},{288+32*n}(%rdi)')
+    if avx:out.append('vzeroupper')
     if lazy:
         out.extend(['test %ecx,%ecx','jz .Lsettled','xor %r9d,%r9d'])
         for source,destination in [(7,31),(6,30),(0,29),(11,28)]:
@@ -524,6 +590,6 @@ def emit(words, *, barrier_elision=True, native_flags=False, select_ops=False, e
         out.extend(f'.long .Li{i}-.Ltargets' for i in range(len(words)+1))
     assembly = '\n'.join(out)+'\n'
     if batch_budget:
-        precise = emit(words,barrier_elision=barrier_elision,native_flags=native_flags,select_ops=select_ops,extra_gpr=extra_gpr,fuse_reg_flags=fuse_reg_flags,forward_loads=forward_loads,rw_window=rw_window,code_base=code_base,memory_base=memory_base,memory_size=memory_size,paged=paged,track_code_writes=track_code_writes,external=external,native_links=native_links,link=link,dispatch=dispatch,cache=cache,lazy=lazy,exit_pc=exit_pc,direct_alu=direct_alu,fast_addr=fast_addr,lahf=lahf,batch_budget=False,fuse_flags=False)
+        precise = emit(words,simd_mode=simd_mode,pack_fusion=pack_fusion,barrier_elision=barrier_elision,native_flags=native_flags,select_ops=select_ops,extra_gpr=extra_gpr,fuse_reg_flags=fuse_reg_flags,forward_loads=forward_loads,rw_window=rw_window,code_base=code_base,memory_base=memory_base,memory_size=memory_size,paged=paged,track_code_writes=track_code_writes,external=external,native_links=native_links,link=link,dispatch=dispatch,cache=cache,lazy=lazy,exit_pc=exit_pc,direct_alu=direct_alu,fast_addr=fast_addr,lahf=lahf,batch_budget=False,fuse_flags=False)
         assembly += '.hidden execute_precise\n' + precise.replace('execute','execute_precise').replace('.L','.LP')
     return assembly

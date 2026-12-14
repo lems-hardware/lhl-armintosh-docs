@@ -1,0 +1,3525 @@
+{
+  "scope": "Preflight only: jump-over-second layout; not full packing qualification; 100k iterations, three samples, unpinned CPU",
+  "source_sha256": "163782504e99fcc1048f499d45936805f216b39b7ee7364279e4253563b114d7",
+  "benchmarks": {
+    "paired": {
+      "words": [
+        "4ea28400",
+        "4ea38421",
+        "6e241c42",
+        "6e251c63",
+        "6ea08484",
+        "6ea184a5",
+        "f1000400",
+        "54ffff21"
+      ],
+      "iterations": 100000,
+      "budget": 800000,
+      "samples_ns": {
+        "state": [
+          627010,
+          501067,
+          609203
+        ],
+        "sse2": [
+          179536,
+          222212,
+          169363
+        ],
+        "avx2": [
+          169854,
+          184289,
+          180228
+        ],
+        "packed-single": [
+          655242,
+          793572,
+          664590
+        ],
+        "packed": [
+          190138,
+          181502,
+          242295
+        ],
+        "auto": [
+          185454,
+          199672,
+          237002
+        ],
+        "qemu": [
+          768833,
+          997521,
+          651077
+        ]
+      },
+      "medians_ns": {
+        "state": 609203,
+        "sse2": 179536,
+        "avx2": 180228,
+        "packed-single": 664590,
+        "packed": 190138,
+        "auto": 199672,
+        "qemu": 768833
+      },
+      "mad_ns": {
+        "state": 17807,
+        "sse2": 10173,
+        "avx2": 4061,
+        "packed-single": 9348,
+        "packed": 8636,
+        "auto": 14218,
+        "qemu": 117756
+      },
+      "builds": {
+        "state": {
+          "assembly_sha256": "eaf78322a8edc348904f57f6b1cfa5c01c927cfb437e559093369d18625494a4",
+          "library_sha256": "5efcd5536bbf0a8619b8a1919f017411a5f8e684e3a6408b7d347fa8c47f10d9",
+          "emission_ns": 733815,
+          "construction_ns": 58525171,
+          "code_bytes": {
+            "execute": 1029,
+            "execute_precise": 828
+          },
+          "plan": {
+            "mode": "state",
+            "registers": {},
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "sse2": {
+          "assembly_sha256": "e88f0049a529d2a5a1ea8d19f135ca4678a0e77c797b979ae4846998a67f144b",
+          "library_sha256": "24853811a2bb3938103a31252aa1536b8169cf0742f31d60a8e492625163a2d4",
+          "emission_ns": 671796,
+          "construction_ns": 63335257,
+          "code_bytes": {
+            "execute": 969,
+            "execute_precise": 776
+          },
+          "plan": {
+            "mode": "sse2",
+            "registers": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7
+            },
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "avx2": {
+          "assembly_sha256": "21d98bced66d6bdfd68bc202572bd38cf77fb93464342a072fca80fcec85935c",
+          "library_sha256": "e5a6353ddb5237fc80834a4ba78820a081590d406b2ec4f3cf2e20bdae30b978",
+          "emission_ns": 506564,
+          "construction_ns": 60701819,
+          "code_bytes": {
+            "execute": 972,
+            "execute_precise": 779
+          },
+          "plan": {
+            "mode": "avx2",
+            "registers": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7
+            },
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "packed-single": {
+          "assembly_sha256": "42638840bcccdc2b1a5148906e4d827517273c8ad63951705d96a2ea780e1752",
+          "library_sha256": "7c75eed46478865827926eb8f6e3fff1ff18383d4a2131db0ac0b807a7bcca7f",
+          "emission_ns": 707014,
+          "construction_ns": 68027336,
+          "code_bytes": {
+            "execute": 1032,
+            "execute_precise": 831
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "0": 2,
+              "1": 3,
+              "2": 4
+            },
+            "fusions": {}
+          }
+        },
+        "packed": {
+          "assembly_sha256": "a3d39c0c0ade91834fedff0483106df916027976f8001a8e1830c5c4be906924",
+          "library_sha256": "eacdfb2d2979f761b8c6e10acf089e712f11352c960175edb66c79d757eaec14",
+          "emission_ns": 600756,
+          "construction_ns": 66726954,
+          "code_bytes": {
+            "execute": 993,
+            "execute_precise": 831
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "0": 2,
+              "1": 3,
+              "2": 4
+            },
+            "fusions": {
+              "0": {
+                "rd": 2,
+                "rn": 2,
+                "rm": 3
+              },
+              "2": {
+                "rd": 3,
+                "rn": 3,
+                "rm": 4
+              },
+              "4": {
+                "rd": 4,
+                "rn": 4,
+                "rm": 2
+              }
+            }
+          }
+        },
+        "auto": {
+          "assembly_sha256": "1b4160dcf4371234c6aa896c975a87a79141263742de9db96f1c8e2f64b1cb9b",
+          "library_sha256": "a614dab36391733b6e08eadcc451b667aa477a997bde9cac7859641a8d955d35",
+          "emission_ns": 674146,
+          "construction_ns": 72500406,
+          "code_bytes": {
+            "execute": 993,
+            "execute_precise": 776
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "0": 2,
+              "1": 3,
+              "2": 4
+            },
+            "fusions": {
+              "0": {
+                "rd": 2,
+                "rn": 2,
+                "rm": 3
+              },
+              "2": {
+                "rd": 3,
+                "rn": 3,
+                "rm": 4
+              },
+              "4": {
+                "rd": 4,
+                "rn": 4,
+                "rm": 2
+              }
+            },
+            "requested": "auto",
+            "estimated_short": 6,
+            "estimated_long": 3
+          }
+        }
+      },
+      "counters": {
+        "state": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 584804,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 584804,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 584804,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 584804,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 634418,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 634418,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 634418,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 634418,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 707450,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 707450,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 707450,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 707450,
+              "running_ns": 0
+            }
+          }
+        ],
+        "sse2": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 241217,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 241217,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 241217,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 241217,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 235611,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 235611,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 235611,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 235611,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 235144,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 235144,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 235144,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 235144,
+              "running_ns": 0
+            }
+          }
+        ],
+        "avx2": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 239494,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 239494,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 239494,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 239494,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 235109,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 235109,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 235109,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 235109,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 247857,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 247857,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 247857,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 247857,
+              "running_ns": 0
+            }
+          }
+        ],
+        "packed-single": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 899465,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 899465,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 899465,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 899465,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 843147,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 843147,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 843147,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 843147,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 901376,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 901376,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 901376,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 901376,
+              "running_ns": 0
+            }
+          }
+        ],
+        "packed": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 343478,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 343478,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 343478,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 343478,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 339219,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 339219,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 339219,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 339219,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 352595,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 352595,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 352595,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 352595,
+              "running_ns": 0
+            }
+          }
+        ],
+        "auto": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 345422,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 345422,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 345422,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 345422,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 269829,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 269829,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 269829,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 269829,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 268926,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 268926,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 268926,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 268926,
+              "running_ns": 0
+            }
+          }
+        ]
+      },
+      "pmu_unavailable": null,
+      "qemu_sha256": "733fb70557d4a38c1273536458976ebb0c1be389ecc36c481394e4f5e32da22c",
+      "input_sha256": "3cf5e9131f884110bba0401c59de3f082ed898b0135f2078d2b32290420c17fc",
+      "output_sha256": "5151f7c8d3a0a75b736e87269595de586e3e5b6c84abc3b745d7482d45ef17da"
+    },
+    "pressure28": {
+      "words": [
+        "4ea28400",
+        "4ea38421",
+        "4ea48442",
+        "4ea58463",
+        "4ea68484",
+        "4ea784a5",
+        "4ea884c6",
+        "4ea984e7",
+        "4eaa8508",
+        "4eab8529",
+        "4eac854a",
+        "4ead856b",
+        "4eae858c",
+        "4eaf85ad",
+        "4eb085ce",
+        "4eb185ef",
+        "4eb28610",
+        "4eb38631",
+        "4eb48652",
+        "4eb58673",
+        "4eb68694",
+        "4eb786b5",
+        "4eb886d6",
+        "4eb986f7",
+        "4eba8718",
+        "4ebb8739",
+        "4ea0875a",
+        "4ea1877b",
+        "f1000400",
+        "54fffc61"
+      ],
+      "iterations": 100000,
+      "budget": 3000000,
+      "samples_ns": {
+        "state": [
+          1265903,
+          1068763,
+          1061177
+        ],
+        "sse2": [
+          685859,
+          814282,
+          596627
+        ],
+        "avx2": [
+          709930,
+          565026,
+          787863
+        ],
+        "packed-single": [
+          2397215,
+          2227641,
+          2245543
+        ],
+        "packed": [
+          496103,
+          668892,
+          1024357
+        ],
+        "auto": [
+          466016,
+          468954,
+          528654
+        ],
+        "qemu": [
+          3368495,
+          3145413,
+          3244839
+        ]
+      },
+      "medians_ns": {
+        "state": 1068763,
+        "sse2": 685859,
+        "avx2": 709930,
+        "packed-single": 2245543,
+        "packed": 668892,
+        "auto": 468954,
+        "qemu": 3244839
+      },
+      "mad_ns": {
+        "state": 7586,
+        "sse2": 89232,
+        "avx2": 77933,
+        "packed-single": 17902,
+        "packed": 172789,
+        "auto": 2938,
+        "qemu": 99426
+      },
+      "builds": {
+        "state": {
+          "assembly_sha256": "556ae650c513d307f805ce3e5a1c15422d0be9f5235ccd63d3bef602c88e1c90",
+          "library_sha256": "460e86deeb63cbfd96af0c8d30b58148e82143e65fbc3071ed3114ed46fc77bb",
+          "emission_ns": 1349342,
+          "construction_ns": 68548996,
+          "code_bytes": {
+            "execute": 3251,
+            "execute_precise": 2588
+          },
+          "plan": {
+            "mode": "state",
+            "registers": {},
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "sse2": {
+          "assembly_sha256": "d39babe631af81c0716b309576b9cce6896144a72463653ada2223a9b5088c96",
+          "library_sha256": "625e709422e4a2f1af67496e24465c67d07af4514dd8b5f4e28c0dd610003ed7",
+          "emission_ns": 1332298,
+          "construction_ns": 67090227,
+          "code_bytes": {
+            "execute": 3165,
+            "execute_precise": 2502
+          },
+          "plan": {
+            "mode": "sse2",
+            "registers": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7,
+              "6": 8,
+              "7": 9,
+              "8": 10,
+              "9": 11,
+              "10": 12,
+              "11": 13,
+              "12": 14,
+              "13": 15
+            },
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "avx2": {
+          "assembly_sha256": "9be4596fdcb2cb0d90bc8726890bc6cd680bb6bffe4e9594d4fa0132275f63f5",
+          "library_sha256": "19d8e383c37526d898ca4930499e67fc650fa678adf5055900be396f3b3b9d93",
+          "emission_ns": 1263190,
+          "construction_ns": 72563289,
+          "code_bytes": {
+            "execute": 3148,
+            "execute_precise": 2485
+          },
+          "plan": {
+            "mode": "avx2",
+            "registers": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7,
+              "6": 8,
+              "7": 9,
+              "8": 10,
+              "9": 11,
+              "10": 12,
+              "11": 13,
+              "12": 14,
+              "13": 15
+            },
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "packed-single": {
+          "assembly_sha256": "1742454d77401c662118223ea98366f6a329ce8640aa7da22ca0dbee15847262",
+          "library_sha256": "ad2ca922e83c210fee00bc15c6644fb2b26c4fae9e0224237735288bd5bc1d47",
+          "emission_ns": 1223207,
+          "construction_ns": 73719104,
+          "code_bytes": {
+            "execute": 3254,
+            "execute_precise": 2591
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7,
+              "6": 8,
+              "7": 9,
+              "8": 10,
+              "9": 11,
+              "10": 12,
+              "11": 13,
+              "12": 14,
+              "13": 15
+            },
+            "fusions": {}
+          }
+        },
+        "packed": {
+          "assembly_sha256": "f5205dd9cc8168be6b9df2930301be5d737e82114c38d77ae92321bd2b5b1941",
+          "library_sha256": "f827ce123adae754e1953a68632bda9b1d15fd089fd59b94c269787fd7d76c12",
+          "emission_ns": 1632316,
+          "construction_ns": 72980881,
+          "code_bytes": {
+            "execute": 3093,
+            "execute_precise": 2591
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7,
+              "6": 8,
+              "7": 9,
+              "8": 10,
+              "9": 11,
+              "10": 12,
+              "11": 13,
+              "12": 14,
+              "13": 15
+            },
+            "fusions": {
+              "0": {
+                "rd": 2,
+                "rn": 2,
+                "rm": 3
+              },
+              "2": {
+                "rd": 3,
+                "rn": 3,
+                "rm": 4
+              },
+              "4": {
+                "rd": 4,
+                "rn": 4,
+                "rm": 5
+              },
+              "6": {
+                "rd": 5,
+                "rn": 5,
+                "rm": 6
+              },
+              "8": {
+                "rd": 6,
+                "rn": 6,
+                "rm": 7
+              },
+              "10": {
+                "rd": 7,
+                "rn": 7,
+                "rm": 8
+              },
+              "12": {
+                "rd": 8,
+                "rn": 8,
+                "rm": 9
+              },
+              "14": {
+                "rd": 9,
+                "rn": 9,
+                "rm": 10
+              },
+              "16": {
+                "rd": 10,
+                "rn": 10,
+                "rm": 11
+              },
+              "18": {
+                "rd": 11,
+                "rn": 11,
+                "rm": 12
+              },
+              "20": {
+                "rd": 12,
+                "rn": 12,
+                "rm": 13
+              },
+              "22": {
+                "rd": 13,
+                "rn": 13,
+                "rm": 14
+              },
+              "24": {
+                "rd": 14,
+                "rn": 14,
+                "rm": 15
+              },
+              "26": {
+                "rd": 15,
+                "rn": 15,
+                "rm": 2
+              }
+            }
+          }
+        },
+        "auto": {
+          "assembly_sha256": "7ac8da2e7d09a7af75e18b44b8f154ad4314b23096639e5a1b43240358242430",
+          "library_sha256": "7d47a7f49b770c047ae262973051c2b62a7b6074935ce4637428ca3259a85689",
+          "emission_ns": 2021490,
+          "construction_ns": 75909393,
+          "code_bytes": {
+            "execute": 3093,
+            "execute_precise": 2502
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7,
+              "6": 8,
+              "7": 9,
+              "8": 10,
+              "9": 11,
+              "10": 12,
+              "11": 13,
+              "12": 14,
+              "13": 15
+            },
+            "fusions": {
+              "0": {
+                "rd": 2,
+                "rn": 2,
+                "rm": 3
+              },
+              "2": {
+                "rd": 3,
+                "rn": 3,
+                "rm": 4
+              },
+              "4": {
+                "rd": 4,
+                "rn": 4,
+                "rm": 5
+              },
+              "6": {
+                "rd": 5,
+                "rn": 5,
+                "rm": 6
+              },
+              "8": {
+                "rd": 6,
+                "rn": 6,
+                "rm": 7
+              },
+              "10": {
+                "rd": 7,
+                "rn": 7,
+                "rm": 8
+              },
+              "12": {
+                "rd": 8,
+                "rn": 8,
+                "rm": 9
+              },
+              "14": {
+                "rd": 9,
+                "rn": 9,
+                "rm": 10
+              },
+              "16": {
+                "rd": 10,
+                "rn": 10,
+                "rm": 11
+              },
+              "18": {
+                "rd": 11,
+                "rn": 11,
+                "rm": 12
+              },
+              "20": {
+                "rd": 12,
+                "rn": 12,
+                "rm": 13
+              },
+              "22": {
+                "rd": 13,
+                "rn": 13,
+                "rm": 14
+              },
+              "24": {
+                "rd": 14,
+                "rn": 14,
+                "rm": 15
+              },
+              "26": {
+                "rd": 15,
+                "rn": 15,
+                "rm": 2
+              }
+            },
+            "requested": "auto",
+            "estimated_short": 70,
+            "estimated_long": 14
+          }
+        }
+      },
+      "counters": {
+        "state": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1207436,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1207436,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1207436,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1207436,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1450006,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1450006,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1450006,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1450006,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1229710,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1229710,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1229710,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1229710,
+              "running_ns": 0
+            }
+          }
+        ],
+        "sse2": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 834046,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 834046,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 834046,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 834046,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 823689,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 823689,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 823689,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 823689,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 870804,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 870804,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 870804,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 870804,
+              "running_ns": 0
+            }
+          }
+        ],
+        "avx2": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 829242,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 829242,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 829242,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 829242,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 888376,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 888376,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 888376,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 888376,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 849409,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 849409,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 849409,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 849409,
+              "running_ns": 0
+            }
+          }
+        ],
+        "packed-single": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 2637966,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 2637966,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 2637966,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 2637966,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 2430767,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 2430767,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 2430767,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 2430767,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 2500688,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 2500688,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 2500688,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 2500688,
+              "running_ns": 0
+            }
+          }
+        ],
+        "packed": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 722892,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 722892,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 722892,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 722892,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 532746,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 532746,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 532746,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 532746,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 566926,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 566926,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 566926,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 566926,
+              "running_ns": 0
+            }
+          }
+        ],
+        "auto": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 539588,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 539588,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 539588,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 539588,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 642777,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 642777,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 642777,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 642777,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 557399,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 557399,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 557399,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 557399,
+              "running_ns": 0
+            }
+          }
+        ]
+      },
+      "pmu_unavailable": null,
+      "qemu_sha256": "7ef45e3094e007b01ab6c8ea64a315f73b451bcc1c343d6d4dc5740e98abb1bd",
+      "input_sha256": "3cf5e9131f884110bba0401c59de3f082ed898b0135f2078d2b32290420c17fc",
+      "output_sha256": "6f28df98e0fa5aa6ea6a283f30755512b12c93a41a12eea65aa5d9ba9e660284"
+    },
+    "pressure32": {
+      "words": [
+        "4ea28400",
+        "4ea38421",
+        "4ea48442",
+        "4ea58463",
+        "4ea68484",
+        "4ea784a5",
+        "4ea884c6",
+        "4ea984e7",
+        "4eaa8508",
+        "4eab8529",
+        "4eac854a",
+        "4ead856b",
+        "4eae858c",
+        "4eaf85ad",
+        "4eb085ce",
+        "4eb185ef",
+        "4eb28610",
+        "4eb38631",
+        "4eb48652",
+        "4eb58673",
+        "4eb68694",
+        "4eb786b5",
+        "4eb886d6",
+        "4eb986f7",
+        "4eba8718",
+        "4ebb8739",
+        "4ebc875a",
+        "4ebd877b",
+        "4ebe879c",
+        "4ebf87bd",
+        "4ea087de",
+        "4ea187ff",
+        "f1000400",
+        "54fffbe1"
+      ],
+      "iterations": 100000,
+      "budget": 3400000,
+      "samples_ns": {
+        "state": [
+          1130125,
+          1188349,
+          1194535
+        ],
+        "sse2": [
+          813567,
+          914901,
+          695226
+        ],
+        "avx2": [
+          745312,
+          906304,
+          764007
+        ],
+        "packed-single": [
+          2379580,
+          2190411,
+          2284888
+        ],
+        "packed": [
+          947016,
+          777446,
+          747056
+        ],
+        "auto": [
+          1022993,
+          669957,
+          856132
+        ],
+        "qemu": [
+          3320074,
+          3347205,
+          3423254
+        ]
+      },
+      "medians_ns": {
+        "state": 1188349,
+        "sse2": 813567,
+        "avx2": 764007,
+        "packed-single": 2284888,
+        "packed": 777446,
+        "auto": 856132,
+        "qemu": 3347205
+      },
+      "mad_ns": {
+        "state": 6186,
+        "sse2": 101334,
+        "avx2": 18695,
+        "packed-single": 94477,
+        "packed": 30390,
+        "auto": 166861,
+        "qemu": 27131
+      },
+      "builds": {
+        "state": {
+          "assembly_sha256": "81b5dce85f38da4e02a03c21b6a4247b978bed823540a4a47f9102917d92ade6",
+          "library_sha256": "60b9f997a0e0a25055ccc7b27c15fa292b95c82ff8632486fb66e10d7e2ad5d0",
+          "emission_ns": 1537997,
+          "construction_ns": 65936216,
+          "code_bytes": {
+            "execute": 3658,
+            "execute_precise": 2911
+          },
+          "plan": {
+            "mode": "state",
+            "registers": {},
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "sse2": {
+          "assembly_sha256": "a5ebe0d31c3635a64902ae8ad52d1baf5219b0afbb4186ecd6ce8ecf7770691e",
+          "library_sha256": "af6119c4e8512394980ce277d416a08d1bb416e8d0623c702e9a4a531d0b4872",
+          "emission_ns": 1173389,
+          "construction_ns": 64965929,
+          "code_bytes": {
+            "execute": 3572,
+            "execute_precise": 2825
+          },
+          "plan": {
+            "mode": "sse2",
+            "registers": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7,
+              "6": 8,
+              "7": 9,
+              "8": 10,
+              "9": 11,
+              "10": 12,
+              "11": 13,
+              "12": 14,
+              "13": 15
+            },
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "avx2": {
+          "assembly_sha256": "51abd15c04c36df9b1c746bf5def9644a67045744eff9698afb4a4ae0d5e7b4e",
+          "library_sha256": "303557f6d074f20f8942ef29cbabf92535ce0d01dfb456ab75bb9bc2dda18cfc",
+          "emission_ns": 1426225,
+          "construction_ns": 66172021,
+          "code_bytes": {
+            "execute": 3555,
+            "execute_precise": 2808
+          },
+          "plan": {
+            "mode": "avx2",
+            "registers": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7,
+              "6": 8,
+              "7": 9,
+              "8": 10,
+              "9": 11,
+              "10": 12,
+              "11": 13,
+              "12": 14,
+              "13": 15
+            },
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "packed-single": {
+          "assembly_sha256": "2debb915c740689b296f0f2271078a5b946ebbe2d8fecc464964c57dd0b2aabc",
+          "library_sha256": "53edc8ca07f6b11f06a1d8a55f80c4d5ad5b56867d8c8822f5b22f230f65db16",
+          "emission_ns": 1234632,
+          "construction_ns": 64878238,
+          "code_bytes": {
+            "execute": 3661,
+            "execute_precise": 2914
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7,
+              "6": 8,
+              "7": 9,
+              "8": 10,
+              "9": 11,
+              "10": 12,
+              "11": 13,
+              "12": 14,
+              "13": 15
+            },
+            "fusions": {}
+          }
+        },
+        "packed": {
+          "assembly_sha256": "949260510e1ad39c0b7be8d3ece97f95892a3dd025f7765c69dd2c1e0b9e4b19",
+          "library_sha256": "b5143bb21dd69ddd2f3a61a9b5bf9f7818779ef6ea676cafd4ccefc44d8394c1",
+          "emission_ns": 1779255,
+          "construction_ns": 66753088,
+          "code_bytes": {
+            "execute": 3512,
+            "execute_precise": 2914
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7,
+              "6": 8,
+              "7": 9,
+              "8": 10,
+              "9": 11,
+              "10": 12,
+              "11": 13,
+              "12": 14,
+              "13": 15
+            },
+            "fusions": {
+              "0": {
+                "rd": 2,
+                "rn": 2,
+                "rm": 3
+              },
+              "2": {
+                "rd": 3,
+                "rn": 3,
+                "rm": 4
+              },
+              "4": {
+                "rd": 4,
+                "rn": 4,
+                "rm": 5
+              },
+              "6": {
+                "rd": 5,
+                "rn": 5,
+                "rm": 6
+              },
+              "8": {
+                "rd": 6,
+                "rn": 6,
+                "rm": 7
+              },
+              "10": {
+                "rd": 7,
+                "rn": 7,
+                "rm": 8
+              },
+              "12": {
+                "rd": 8,
+                "rn": 8,
+                "rm": 9
+              },
+              "14": {
+                "rd": 9,
+                "rn": 9,
+                "rm": 10
+              },
+              "16": {
+                "rd": 10,
+                "rn": 10,
+                "rm": 11
+              },
+              "18": {
+                "rd": 11,
+                "rn": 11,
+                "rm": 12
+              },
+              "20": {
+                "rd": 12,
+                "rn": 12,
+                "rm": 13
+              },
+              "22": {
+                "rd": 13,
+                "rn": 13,
+                "rm": 14
+              },
+              "24": {
+                "rd": 14,
+                "rn": 14,
+                "rm": 15
+              }
+            }
+          }
+        },
+        "auto": {
+          "assembly_sha256": "cb9df7cec01cd78415dcc528887550ac0ae7f00b01346811a50476efb66a6152",
+          "library_sha256": "0d1640ded6ca3fbc8fce1d8282d74b0611fa1a8a804161371029b60c1a9eabc4",
+          "emission_ns": 1889368,
+          "construction_ns": 69191931,
+          "code_bytes": {
+            "execute": 3512,
+            "execute_precise": 2825
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7,
+              "6": 8,
+              "7": 9,
+              "8": 10,
+              "9": 11,
+              "10": 12,
+              "11": 13,
+              "12": 14,
+              "13": 15
+            },
+            "fusions": {
+              "0": {
+                "rd": 2,
+                "rn": 2,
+                "rm": 3
+              },
+              "2": {
+                "rd": 3,
+                "rn": 3,
+                "rm": 4
+              },
+              "4": {
+                "rd": 4,
+                "rn": 4,
+                "rm": 5
+              },
+              "6": {
+                "rd": 5,
+                "rn": 5,
+                "rm": 6
+              },
+              "8": {
+                "rd": 6,
+                "rn": 6,
+                "rm": 7
+              },
+              "10": {
+                "rd": 7,
+                "rn": 7,
+                "rm": 8
+              },
+              "12": {
+                "rd": 8,
+                "rn": 8,
+                "rm": 9
+              },
+              "14": {
+                "rd": 9,
+                "rn": 9,
+                "rm": 10
+              },
+              "16": {
+                "rd": 10,
+                "rn": 10,
+                "rm": 11
+              },
+              "18": {
+                "rd": 11,
+                "rn": 11,
+                "rm": 12
+              },
+              "20": {
+                "rd": 12,
+                "rn": 12,
+                "rm": 13
+              },
+              "22": {
+                "rd": 13,
+                "rn": 13,
+                "rm": 14
+              },
+              "24": {
+                "rd": 14,
+                "rn": 14,
+                "rm": 15
+              }
+            },
+            "requested": "auto",
+            "estimated_short": 86,
+            "estimated_long": 37
+          }
+        }
+      },
+      "counters": {
+        "state": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1403813,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1403813,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1403813,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1403813,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1517375,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1517375,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1517375,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1517375,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1423333,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1423333,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1423333,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1423333,
+              "running_ns": 0
+            }
+          }
+        ],
+        "sse2": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 982813,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 982813,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 982813,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 982813,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1041105,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1041105,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1041105,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1041105,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1083974,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1083974,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1083974,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1083974,
+              "running_ns": 0
+            }
+          }
+        ],
+        "avx2": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1010553,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1010553,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1010553,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1010553,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1096345,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1096345,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1096345,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1096345,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1043215,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1043215,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1043215,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1043215,
+              "running_ns": 0
+            }
+          }
+        ],
+        "packed-single": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 2368869,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 2368869,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 2368869,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 2368869,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 2411759,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 2411759,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 2411759,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 2411759,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 2499019,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 2499019,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 2499019,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 2499019,
+              "running_ns": 0
+            }
+          }
+        ],
+        "packed": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 957023,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 957023,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 957023,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 957023,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1057939,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1057939,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1057939,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1057939,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 934589,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 934589,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 934589,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 934589,
+              "running_ns": 0
+            }
+          }
+        ],
+        "auto": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 949344,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 949344,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 949344,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 949344,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1008225,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1008225,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1008225,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1008225,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1052135,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1052135,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1052135,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1052135,
+              "running_ns": 0
+            }
+          }
+        ]
+      },
+      "pmu_unavailable": null,
+      "qemu_sha256": "bb77f7f2aebcf31e2ffc8b9885cfa05f46887a4d2af39e1ad6a11fd52fa91828",
+      "input_sha256": "3cf5e9131f884110bba0401c59de3f082ed898b0135f2078d2b32290420c17fc",
+      "output_sha256": "b0201a3c2caaff274bf594114da42f3aada5f13481d4a3d6710dea37de352301"
+    },
+    "singletons": {
+      "words": [
+        "4ea38421",
+        "6e251c63",
+        "6ea184a5",
+        "0e248400",
+        "2e221c84",
+        "2e608442",
+        "f1000400",
+        "54ffff21"
+      ],
+      "iterations": 100000,
+      "budget": 800000,
+      "samples_ns": {
+        "state": [
+          523352,
+          538882,
+          543860
+        ],
+        "sse2": [
+          296307,
+          244328,
+          275053
+        ],
+        "avx2": [
+          201721,
+          187233,
+          292449
+        ],
+        "packed-single": [
+          834664,
+          1058220,
+          822700
+        ],
+        "packed": [
+          901878,
+          880317,
+          764107
+        ],
+        "auto": [
+          273188,
+          186702,
+          225101
+        ],
+        "qemu": [
+          858814,
+          615420,
+          800601
+        ]
+      },
+      "medians_ns": {
+        "state": 538882,
+        "sse2": 275053,
+        "avx2": 201721,
+        "packed-single": 834664,
+        "packed": 880317,
+        "auto": 225101,
+        "qemu": 800601
+      },
+      "mad_ns": {
+        "state": 4978,
+        "sse2": 21254,
+        "avx2": 14488,
+        "packed-single": 11964,
+        "packed": 21561,
+        "auto": 38399,
+        "qemu": 58213
+      },
+      "builds": {
+        "state": {
+          "assembly_sha256": "1f5387a53a1ff1442903a0c66d292d1d47054d121dfdbc3211fa341c5455f50c",
+          "library_sha256": "dd72fec5a7212c888d13247c8c0016158974e89a26eb76c5d19e8db2db00d663",
+          "emission_ns": 688101,
+          "construction_ns": 66335622,
+          "code_bytes": {
+            "execute": 1041,
+            "execute_precise": 840
+          },
+          "plan": {
+            "mode": "state",
+            "registers": {},
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "sse2": {
+          "assembly_sha256": "944983be50f5ebd9d144f4aa0d2df3f619774f96990c29281fda000908714cd1",
+          "library_sha256": "c96c9d4cab4392d169952637117cbccd3317302e184e8b425e81c9d797bb6cbc",
+          "emission_ns": 478927,
+          "construction_ns": 58918336,
+          "code_bytes": {
+            "execute": 1020,
+            "execute_precise": 828
+          },
+          "plan": {
+            "mode": "sse2",
+            "registers": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7
+            },
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "avx2": {
+          "assembly_sha256": "7debc2b4877869c0455bafbaa170b4a2a1d193622a5c6e2e2293f0bd9ffb298f",
+          "library_sha256": "3857871ae299ce9481a039c818ae9de53c901a7585692a1724df0678c089b1b0",
+          "emission_ns": 544163,
+          "construction_ns": 57306147,
+          "code_bytes": {
+            "execute": 1023,
+            "execute_precise": 831
+          },
+          "plan": {
+            "mode": "avx2",
+            "registers": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7
+            },
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "packed-single": {
+          "assembly_sha256": "27a40e14f017a0ed18bea71b261c5da1245892524a2333a5bca85add4e65572a",
+          "library_sha256": "b34b5b9c33032eee1a8031bf5a0267de9af3a22e2ddf4b9b4f4f6dc89c70a461",
+          "emission_ns": 624275,
+          "construction_ns": 57032142,
+          "code_bytes": {
+            "execute": 1044,
+            "execute_precise": 843
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "0": 2,
+              "1": 3,
+              "2": 4
+            },
+            "fusions": {}
+          }
+        },
+        "packed": {
+          "assembly_sha256": "27a40e14f017a0ed18bea71b261c5da1245892524a2333a5bca85add4e65572a",
+          "library_sha256": "b34b5b9c33032eee1a8031bf5a0267de9af3a22e2ddf4b9b4f4f6dc89c70a461",
+          "emission_ns": 658715,
+          "construction_ns": 62125564,
+          "code_bytes": {
+            "execute": 1044,
+            "execute_precise": 843
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "0": 2,
+              "1": 3,
+              "2": 4
+            },
+            "fusions": {}
+          }
+        },
+        "auto": {
+          "assembly_sha256": "944983be50f5ebd9d144f4aa0d2df3f619774f96990c29281fda000908714cd1",
+          "library_sha256": "c96c9d4cab4392d169952637117cbccd3317302e184e8b425e81c9d797bb6cbc",
+          "emission_ns": 639949,
+          "construction_ns": 56950939,
+          "code_bytes": {
+            "execute": 1020,
+            "execute_precise": 828
+          },
+          "plan": {
+            "mode": "sse2",
+            "registers": {
+              "0": 2,
+              "1": 3,
+              "2": 4,
+              "3": 5,
+              "4": 6,
+              "5": 7
+            },
+            "pairs": {},
+            "fusions": {},
+            "requested": "auto",
+            "estimated_short": 18,
+            "estimated_long": 27
+          }
+        }
+      },
+      "counters": {
+        "state": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 713711,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 713711,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 713711,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 713711,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 1362251,
+              "enabled_ns": 600242,
+              "running_ns": 600242
+            },
+            "instructions": {
+              "count": 3600098,
+              "enabled_ns": 600242,
+              "running_ns": 600242
+            },
+            "branches": {
+              "count": 300016,
+              "enabled_ns": 600242,
+              "running_ns": 600242
+            },
+            "branch_misses": {
+              "count": 4,
+              "enabled_ns": 600242,
+              "running_ns": 600242
+            }
+          },
+          {
+            "cycles": {
+              "count": 1365362,
+              "enabled_ns": 663027,
+              "running_ns": 663027
+            },
+            "instructions": {
+              "count": 3600099,
+              "enabled_ns": 663027,
+              "running_ns": 663027
+            },
+            "branches": {
+              "count": 300017,
+              "enabled_ns": 663027,
+              "running_ns": 663027
+            },
+            "branch_misses": {
+              "count": 8,
+              "enabled_ns": 663027,
+              "running_ns": 663027
+            }
+          }
+        ],
+        "sse2": [
+          {
+            "cycles": {
+              "count": 557886,
+              "enabled_ns": 291582,
+              "running_ns": 291582
+            },
+            "instructions": {
+              "count": 2700111,
+              "enabled_ns": 291582,
+              "running_ns": 291582
+            },
+            "branches": {
+              "count": 300017,
+              "enabled_ns": 291582,
+              "running_ns": 291582
+            },
+            "branch_misses": {
+              "count": 4,
+              "enabled_ns": 291582,
+              "running_ns": 291582
+            }
+          },
+          {
+            "cycles": {
+              "count": 400666,
+              "enabled_ns": 205155,
+              "running_ns": 205155
+            },
+            "instructions": {
+              "count": 2700110,
+              "enabled_ns": 205155,
+              "running_ns": 205155
+            },
+            "branches": {
+              "count": 300016,
+              "enabled_ns": 205155,
+              "running_ns": 205155
+            },
+            "branch_misses": {
+              "count": 10,
+              "enabled_ns": 205155,
+              "running_ns": 205155
+            }
+          },
+          {
+            "cycles": {
+              "count": 401198,
+              "enabled_ns": 213768,
+              "running_ns": 213768
+            },
+            "instructions": {
+              "count": 2700110,
+              "enabled_ns": 213768,
+              "running_ns": 213768
+            },
+            "branches": {
+              "count": 300016,
+              "enabled_ns": 213768,
+              "running_ns": 213768
+            },
+            "branch_misses": {
+              "count": 4,
+              "enabled_ns": 213768,
+              "running_ns": 213768
+            }
+          }
+        ],
+        "avx2": [
+          {
+            "cycles": {
+              "count": 401127,
+              "enabled_ns": 210439,
+              "running_ns": 210439
+            },
+            "instructions": {
+              "count": 2700111,
+              "enabled_ns": 210439,
+              "running_ns": 210439
+            },
+            "branches": {
+              "count": 300016,
+              "enabled_ns": 210439,
+              "running_ns": 210439
+            },
+            "branch_misses": {
+              "count": 4,
+              "enabled_ns": 210439,
+              "running_ns": 210439
+            }
+          },
+          {
+            "cycles": {
+              "count": 400612,
+              "enabled_ns": 203145,
+              "running_ns": 203145
+            },
+            "instructions": {
+              "count": 2700111,
+              "enabled_ns": 203145,
+              "running_ns": 203145
+            },
+            "branches": {
+              "count": 300016,
+              "enabled_ns": 203145,
+              "running_ns": 203145
+            },
+            "branch_misses": {
+              "count": 8,
+              "enabled_ns": 203145,
+              "running_ns": 203145
+            }
+          },
+          {
+            "cycles": {
+              "count": 400537,
+              "enabled_ns": 213600,
+              "running_ns": 213600
+            },
+            "instructions": {
+              "count": 2700111,
+              "enabled_ns": 213600,
+              "running_ns": 213600
+            },
+            "branches": {
+              "count": 300016,
+              "enabled_ns": 213600,
+              "running_ns": 213600
+            },
+            "branch_misses": {
+              "count": 1,
+              "enabled_ns": 213600,
+              "running_ns": 213600
+            }
+          }
+        ],
+        "packed-single": [
+          {
+            "cycles": {
+              "count": 2415673,
+              "enabled_ns": 1152833,
+              "running_ns": 1152833
+            },
+            "instructions": {
+              "count": 3600106,
+              "enabled_ns": 1152833,
+              "running_ns": 1152833
+            },
+            "branches": {
+              "count": 300017,
+              "enabled_ns": 1152833,
+              "running_ns": 1152833
+            },
+            "branch_misses": {
+              "count": 4,
+              "enabled_ns": 1152833,
+              "running_ns": 1152833
+            }
+          },
+          {
+            "cycles": {
+              "count": 2415125,
+              "enabled_ns": 1177487,
+              "running_ns": 1177487
+            },
+            "instructions": {
+              "count": 3600106,
+              "enabled_ns": 1177487,
+              "running_ns": 1177487
+            },
+            "branches": {
+              "count": 300017,
+              "enabled_ns": 1177487,
+              "running_ns": 1177487
+            },
+            "branch_misses": {
+              "count": 5,
+              "enabled_ns": 1177487,
+              "running_ns": 1177487
+            }
+          },
+          {
+            "cycles": {
+              "count": 2415038,
+              "enabled_ns": 1048452,
+              "running_ns": 1048452
+            },
+            "instructions": {
+              "count": 3600106,
+              "enabled_ns": 1048452,
+              "running_ns": 1048452
+            },
+            "branches": {
+              "count": 300017,
+              "enabled_ns": 1048452,
+              "running_ns": 1048452
+            },
+            "branch_misses": {
+              "count": 4,
+              "enabled_ns": 1048452,
+              "running_ns": 1048452
+            }
+          }
+        ],
+        "packed": [
+          {
+            "cycles": {
+              "count": 2415894,
+              "enabled_ns": 1149830,
+              "running_ns": 1149830
+            },
+            "instructions": {
+              "count": 3600106,
+              "enabled_ns": 1149830,
+              "running_ns": 1149830
+            },
+            "branches": {
+              "count": 300017,
+              "enabled_ns": 1149830,
+              "running_ns": 1149830
+            },
+            "branch_misses": {
+              "count": 4,
+              "enabled_ns": 1149830,
+              "running_ns": 1149830
+            }
+          },
+          {
+            "cycles": {
+              "count": 2415626,
+              "enabled_ns": 1091524,
+              "running_ns": 1091524
+            },
+            "instructions": {
+              "count": 3600107,
+              "enabled_ns": 1091524,
+              "running_ns": 1091524
+            },
+            "branches": {
+              "count": 300018,
+              "enabled_ns": 1091524,
+              "running_ns": 1091524
+            },
+            "branch_misses": {
+              "count": 6,
+              "enabled_ns": 1091524,
+              "running_ns": 1091524
+            }
+          },
+          {
+            "cycles": {
+              "count": 2415442,
+              "enabled_ns": 1091673,
+              "running_ns": 1091673
+            },
+            "instructions": {
+              "count": 3600107,
+              "enabled_ns": 1091673,
+              "running_ns": 1091673
+            },
+            "branches": {
+              "count": 300018,
+              "enabled_ns": 1091673,
+              "running_ns": 1091673
+            },
+            "branch_misses": {
+              "count": 8,
+              "enabled_ns": 1091673,
+              "running_ns": 1091673
+            }
+          }
+        ],
+        "auto": [
+          {
+            "cycles": {
+              "count": 600875,
+              "enabled_ns": 309655,
+              "running_ns": 309655
+            },
+            "instructions": {
+              "count": 2700110,
+              "enabled_ns": 309655,
+              "running_ns": 309655
+            },
+            "branches": {
+              "count": 300016,
+              "enabled_ns": 309655,
+              "running_ns": 309655
+            },
+            "branch_misses": {
+              "count": 3,
+              "enabled_ns": 309655,
+              "running_ns": 309655
+            }
+          },
+          {
+            "cycles": {
+              "count": 400571,
+              "enabled_ns": 214007,
+              "running_ns": 214007
+            },
+            "instructions": {
+              "count": 2700110,
+              "enabled_ns": 214007,
+              "running_ns": 214007
+            },
+            "branches": {
+              "count": 300016,
+              "enabled_ns": 214007,
+              "running_ns": 214007
+            },
+            "branch_misses": {
+              "count": 3,
+              "enabled_ns": 214007,
+              "running_ns": 214007
+            }
+          },
+          {
+            "cycles": {
+              "count": 401107,
+              "enabled_ns": 217480,
+              "running_ns": 217480
+            },
+            "instructions": {
+              "count": 2700111,
+              "enabled_ns": 217480,
+              "running_ns": 217480
+            },
+            "branches": {
+              "count": 300017,
+              "enabled_ns": 217480,
+              "running_ns": 217480
+            },
+            "branch_misses": {
+              "count": 4,
+              "enabled_ns": 217480,
+              "running_ns": 217480
+            }
+          }
+        ]
+      },
+      "pmu_unavailable": null,
+      "qemu_sha256": "8d45ff36a552e87567d4b3b0b7a02523c9c270199faaf7948ea1b45024babdd7",
+      "input_sha256": "3cf5e9131f884110bba0401c59de3f082ed898b0135f2078d2b32290420c17fc",
+      "output_sha256": "c539f1ccd32c0b53f9e9db280ad9fb47abcdc390e99e55dab9a88b6c4d2b4346"
+    },
+    "streamed": {
+      "words": [
+        "3dc00280",
+        "3dc00681",
+        "4ea08442",
+        "4ea18463",
+        "3d800282",
+        "3d800683",
+        "f1000400",
+        "54ffff21"
+      ],
+      "iterations": 100000,
+      "budget": 800000,
+      "samples_ns": {
+        "state": [
+          943774,
+          934865,
+          889562
+        ],
+        "sse2": [
+          292610,
+          310911,
+          270502
+        ],
+        "avx2": [
+          334818,
+          328529,
+          280251
+        ],
+        "packed-single": [
+          933340,
+          640917,
+          727444
+        ],
+        "packed": [
+          556101,
+          400292,
+          508881
+        ],
+        "auto": [
+          502758,
+          426887,
+          444490
+        ],
+        "qemu": [
+          1246181,
+          1308597,
+          1402842
+        ]
+      },
+      "medians_ns": {
+        "state": 934865,
+        "sse2": 292610,
+        "avx2": 328529,
+        "packed-single": 727444,
+        "packed": 508881,
+        "auto": 444490,
+        "qemu": 1308597
+      },
+      "mad_ns": {
+        "state": 8909,
+        "sse2": 18301,
+        "avx2": 6289,
+        "packed-single": 86527,
+        "packed": 47220,
+        "auto": 17603,
+        "qemu": 62416
+      },
+      "builds": {
+        "state": {
+          "assembly_sha256": "9843d57bdf71663473d6f38e635769e1a57a35c5008d3e60ed4420ab3fddc463",
+          "library_sha256": "ebf06f8733776e7bc45c0794f8d325fb0bf9059ec857852eeb751c09b71fa2fc",
+          "emission_ns": 583819,
+          "construction_ns": 54615312,
+          "code_bytes": {
+            "execute": 1101,
+            "execute_precise": 900
+          },
+          "plan": {
+            "mode": "state",
+            "registers": {},
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "sse2": {
+          "assembly_sha256": "1094c87a5e11f5285bfa472f8f67c42c99e2bb86aaae251b60bb1018358cd381",
+          "library_sha256": "fa028b92430a70535d214a39da84678808208fa71e87b1614358277e2b090ae4",
+          "emission_ns": 413984,
+          "construction_ns": 56068825,
+          "code_bytes": {
+            "execute": 1101,
+            "execute_precise": 900
+          },
+          "plan": {
+            "mode": "sse2",
+            "registers": {
+              "2": 2,
+              "3": 3,
+              "0": 4,
+              "1": 5
+            },
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "avx2": {
+          "assembly_sha256": "2aecfbe39f14b4381d27d8a75f425acb6917b0eee2a9999124d62b39266b76b8",
+          "library_sha256": "e7896affbe8b66056dadfa22b7389a9f7070cb0090cf2a9605736c4320d6ddd6",
+          "emission_ns": 435863,
+          "construction_ns": 57355588,
+          "code_bytes": {
+            "execute": 1104,
+            "execute_precise": 903
+          },
+          "plan": {
+            "mode": "avx2",
+            "registers": {
+              "2": 2,
+              "3": 3,
+              "0": 4,
+              "1": 5
+            },
+            "pairs": {},
+            "fusions": {}
+          }
+        },
+        "packed-single": {
+          "assembly_sha256": "b6734bb32e58b963471d59e4912dad30f230f60d08cbd717ced8c38dcfb28648",
+          "library_sha256": "13f9e8031d612850458207ecc2d888102a6d9c1ec003befa01551fe54e862216",
+          "emission_ns": 493831,
+          "construction_ns": 62041106,
+          "code_bytes": {
+            "execute": 1110,
+            "execute_precise": 909
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "1": 2,
+              "0": 3
+            },
+            "fusions": {}
+          }
+        },
+        "packed": {
+          "assembly_sha256": "d0ac232421a1c0d3dc864c40d5496118b6d0be86d6ce0076b1b084b79a8b4160",
+          "library_sha256": "ece2e8ab8d2a66d3a1a4e9d8bcae92e56084957e1a9d71a318f2d3263087b6bc",
+          "emission_ns": 505378,
+          "construction_ns": 57417482,
+          "code_bytes": {
+            "execute": 1098,
+            "execute_precise": 909
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "1": 2,
+              "0": 3
+            },
+            "fusions": {
+              "2": {
+                "rd": 2,
+                "rn": 2,
+                "rm": 3
+              }
+            }
+          }
+        },
+        "auto": {
+          "assembly_sha256": "a467b16d0102a1ece813a5d85f022c39cb2934408c46c7c23e263cf3b08cd3f4",
+          "library_sha256": "15d54b1dd35d5ebd035f0bdaa4b1e59824d61c70115ba11c1bb896540c9ae5e8",
+          "emission_ns": 586771,
+          "construction_ns": 53483016,
+          "code_bytes": {
+            "execute": 1098,
+            "execute_precise": 900
+          },
+          "plan": {
+            "mode": "packed",
+            "registers": {},
+            "pairs": {
+              "1": 2,
+              "0": 3
+            },
+            "fusions": {
+              "2": {
+                "rd": 2,
+                "rn": 2,
+                "rm": 3
+              }
+            },
+            "requested": "auto",
+            "estimated_short": 10,
+            "estimated_long": 9
+          }
+        }
+      },
+      "counters": {
+        "state": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 982448,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 982448,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 982448,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 982448,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1081220,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1081220,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1081220,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1081220,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 1115737,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 1115737,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 1115737,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 1115737,
+              "running_ns": 0
+            }
+          }
+        ],
+        "sse2": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 412707,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 412707,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 412707,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 412707,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 402248,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 402248,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 402248,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 402248,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 409172,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 409172,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 409172,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 409172,
+              "running_ns": 0
+            }
+          }
+        ],
+        "avx2": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 412421,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 412421,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 412421,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 412421,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 416095,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 416095,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 416095,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 416095,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 407898,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 407898,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 407898,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 407898,
+              "running_ns": 0
+            }
+          }
+        ],
+        "packed-single": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 932316,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 932316,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 932316,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 932316,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 941282,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 941282,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 941282,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 941282,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 940520,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 940520,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 940520,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 940520,
+              "running_ns": 0
+            }
+          }
+        ],
+        "packed": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 601328,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 601328,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 601328,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 601328,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 577651,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 577651,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 577651,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 577651,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 568347,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 568347,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 568347,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 568347,
+              "running_ns": 0
+            }
+          }
+        ],
+        "auto": [
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 570821,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 570821,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 570821,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 570821,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 563328,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 563328,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 563328,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 563328,
+              "running_ns": 0
+            }
+          },
+          {
+            "cycles": {
+              "count": 0,
+              "enabled_ns": 593859,
+              "running_ns": 0
+            },
+            "instructions": {
+              "count": 0,
+              "enabled_ns": 593859,
+              "running_ns": 0
+            },
+            "branches": {
+              "count": 0,
+              "enabled_ns": 593859,
+              "running_ns": 0
+            },
+            "branch_misses": {
+              "count": 0,
+              "enabled_ns": 593859,
+              "running_ns": 0
+            }
+          }
+        ]
+      },
+      "pmu_unavailable": null,
+      "qemu_sha256": "1249a335cafe69f430d3ac83a8502f5c8740c4650390c2fdcce72393f15eb387",
+      "input_sha256": "3cf5e9131f884110bba0401c59de3f082ed898b0135f2078d2b32290420c17fc",
+      "output_sha256": "7eb5e66a2763d89bc5fda1fba65e2b4db5dd00aea634f3f6d250fcb613dc4f91"
+    }
+  },
+  "source_snapshots": {
+    "state_codegen.py": "\"\"\"AOT x86 assembly emitter for the admitted integer/control/RAM state protocol.\n\nGuest state is settled to the wire buffer on every return. Optional register\nretention and deferred NZCV do not change the exit contract. No helper fallback.\nThe generated function is int execute(record*, instruction_budget).\n\"\"\"\nimport instruction_oracle as oracle\nfrom collections import Counter\nimport a64_extensions\nimport simd_packing\n\n\ndef retained_registers(words, extra=False):\n    \"\"\"Choose retained GPRs from instruction usage, independent of register IDs.\"\"\"\n    uses = Counter()\n    for w in words:\n        rd, rn, rm = w & 31, (w >> 5) & 31, (w >> 16) & 31\n        registers = []\n        if w & 0x1f800000 == 0x12800000:\n            registers = [rd] * (2 if (w >> 29) & 3 == 3 else 1)\n        elif w & 0x1f800000 == 0x11000000:\n            registers = [rn, rd]\n        elif w & 0x7f200000 == 0x4a000000:\n            registers = [rn, rm, rd]\n        elif w & 0x3f000000 == 0x39000000:\n            registers = [rn, rd]\n        elif w & 0x7e000000 == 0x34000000:\n            registers = [rd]\n        if w & 0xfffffc1f in (0xd61f0000, 0xd63f0000, 0xd65f0000): registers.append(rn)\n        if w & 0xfc000000 == 0x94000000 or w & 0xfffffc1f == 0xd63f0000: registers.append(30)\n        if w & 0x1f200000 == 0x0b000000: registers += [rn,rm,rd]\n        elif (w & 0x1f000000 == 0x0a000000 or w & 0x1f800000 == 0x12000000) and w & 0x7f200000 != 0x4a000000:\n            registers += [rn,rd]+([rm] if w & 0x1f000000 == 0x0a000000 else [])\n        elif w & 0x1f000000 == 0x10000000: registers.append(rd)\n        elif w & 0x7fe00c00 == 0x1a800000: registers += [rn,rm,rd]\n        elif w & 0x3f200c00 == 0x38200800: registers += [rn,rm,rd]\n        uses.update(n for n in registers if n != 31)\n    hosts = [(\"rbx\", \"ebx\"), (\"r12\", \"r12d\"), (\"r13\", \"r13d\"),\n             (\"r14\", \"r14d\"), (\"r15\", \"r15d\")]\n    if extra:hosts.append(('rbp','ebp'))\n    chosen = sorted(uses, key=lambda n: (-uses[n], n))[:len(hosts)]\n    return dict(zip(chosen, hosts))\n\n\ndef invariant_memory_base(words):\n    bases, written = Counter(), set()\n    for w in words:\n        rd, rn = w & 31, (w >> 5) & 31\n        if w & 0x3f000000 == 0x39000000 and ((w >> 22) & 3) <= 1:\n            if rn != 31: bases[rn] += 1\n            if w & (1 << 22): written.add(rd)\n        elif (w & 0x1f800000 in (0x12800000, 0x11000000)\n              or w & 0x7f200000 == 0x4a000000):\n            written.add(rd)\n        if w & 0xfc000000 == 0x94000000 or w & 0xfffffc1f == 0xd63f0000: written.add(30)\n        if (w & 0x1f200000 == 0x0b000000 or w & 0x1f000000 in (0x0a000000,0x12000000,0x10000000)\n            or w & 0x7fe00c00 == 0x1a800000):written.add(rd)\n        if w & 0x3f200c00 == 0x38200800 and ((w>>22)&3)<=1:\n            if rn!=31:bases[rn]+=1\n            if w&(1<<22):written.add(rd)\n    choices = [n for n in bases if n not in written]\n    return min(choices, key=lambda n: (-bases[n], n)) if choices else None\n\n\ndef emit(words, *, simd_mode=\"state\", pack_fusion=True, barrier_elision=True, native_flags=False, select_ops=False, extra_gpr=False, fuse_reg_flags=False, forward_loads=False, rw_window=None, code_base=oracle.CODE, memory_base=oracle.DATA, memory_size=256, paged=False, track_code_writes=True, external=False, native_links=False, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_budget=True, fast_addr=True, fuse_flags=True, lahf=False):\n    if not 1 <= len(words) <= 64 or any(not 0 <= w <= 0xffffffff for w in words):\n        raise ValueError('program must contain 1..64 words')\n    if dispatch not in ('linear', 'table'):\n        raise ValueError('dispatch must be linear or table')\n    if not 0 < memory_size <= 64*1024*1024 or not 0 <= memory_base < (1<<31) or not 0 <= code_base < (1<<31):\n        raise ValueError('unsupported memory/code layout')\n    if paged and (memory_base%4096 or memory_size%4096):\n        raise ValueError('paged execution requires aligned RAM')\n    if rw_window is not None:\n        if (not paged or not isinstance(rw_window,(tuple,list)) or len(rw_window)!=2 or not all(isinstance(v,int) for v in rw_window)\n            or not 0<=rw_window[0]<rw_window[1]<=memory_size or any(v%4096 for v in rw_window)):\n            raise ValueError('RW window must be a page-aligned span inside paged RAM')\n        rw_window=tuple(rw_window)\n    extensions=[a64_extensions.decode(w) for w in words]\n    vector_plan=simd_packing.plan(words,simd_mode,pack_fusion and batch_budget)\n    vector_mode=vector_plan[\"mode\"]\n    vector_registers=vector_plan[\"registers\"];vector_pairs=vector_plan[\"pairs\"]\n    avx=vector_mode in (\"avx2\",\"packed\")\n    if any(extensions):\n        # The old invariant/forwarding analyses know only scalar instructions.\n        # Extended accesses and ordering boundaries must not inherit their proof.\n        fast_addr=False\n        forward_loads=False\n    meta=800+memory_size\n    permissions=meta+48\n    address_base = invariant_memory_base(words) if fast_addr else None\n    pinned = retained_registers(words,extra=extra_gpr and address_base is None) if cache else {}\n    flag_image=native_flags and lazy and not lahf\n    load_counts=Counter(w&31 for w in words if (w&0x3f000000==0x39000000 or w&0x3f200c00==0x38200800)\n                        and ((w>>22)&3)==1 and w>>30==3 and (w&31)<30)\n    eligible=[n for n,count in load_counts.items() if count>=2]\n    forward_target=max(eligible,key=lambda n:(load_counts[n],-n)) if forward_loads and address_base is None and eligible else None\n    preserved = list(pinned.values()) + ([('rbp','ebp')] if address_base is not None else [])\n    def control(w):\n        return (w & 0x7c000000 == 0x14000000 or w & 0xff000010 == 0x54000000\n                or w & 0x7e000000 == 0x34000000\n                or w & 0xfffffc1f in (0xd61f0000, 0xd63f0000, 0xd65f0000))\n    fused = set()\n    if batch_budget and lazy and fuse_flags:\n        fused = {i for i in range(1,len(words)) if words[i] & 0xff000010 == 0x54000000\n                 and (words[i-1] & 0x1f800000 == 0x11000000 or (fuse_reg_flags and words[i-1] & 0x1f200000 == 0x0b000000)) and words[i-1] & (1<<29)}\n    segment_lengths = []\n    for i in range(len(words)):\n        end = next((j for j in range(i,len(words)) if control(words[j])),len(words)-1)\n        segment_lengths.append(end-i+1)\n    out = ['.text', '.p2align 4', '.global execute', '.type execute,@function', 'execute:']\n    for n,(host,_) in pinned.items():\n        out += [f'push %{host}', f'mov {8*n}(%rdi),%{host}']\n    if address_base is not None:\n        out.append('push %rbp')\n        source = '%'+pinned[address_base][0] if address_base in pinned else f'{8*address_base}(%rdi)'\n        out.extend([f'mov {source},%rbp',f'sub ${memory_base},%rbp', 'lea 800(%rdi,%rbp),%r11'])\n    for n,host in vector_registers.items():\n        out.append(f'{\"v\" if avx else \"\"}movdqu {288+16*n}(%rdi),%xmm{host}')\n    for n,host in vector_pairs.items():out.append(f'vmovdqu {288+32*n}(%rdi),%ymm{host}')\n    if lazy: out.append('xor %ecx,%ecx')  # 0=materialized, 2=ADD, 3=SUB\n    if flag_image:\n        # Native-shaped initial NZCV image; ECX remains clean so an exit without\n        # a flag writer preserves the original record rather than canonicalizing.\n        out.extend(['mov 264(%rdi),%r8','shr $24,%r8','and $192,%r8d',\n                    'mov 264(%rdi),%r9','shr $29,%r9','and $1,%r9d','or %r9,%r8',\n                    'mov 264(%rdi),%r9','shr $17,%r9','and $2048,%r9d','or %r9,%r8'])\n    if forward_target is not None:out.append('mov $-1,%r11')\n    out.append('mov 256(%rdi),%rax')\n    out.append('.Ldispatch:')\n    if dispatch == 'table':\n        out.extend(['mov %rax,%rdx', f'sub ${code_base},%rdx',\n                    f'cmp ${4*len(words)},%rdx', 'ja .Linvalid',\n                    'test $3,%edx', 'jnz .Linvalid', 'shr $2,%rdx',\n                    'lea .Ltargets(%rip),%rax', 'movslq (%rax,%rdx,4),%rdx',\n                    'add %rdx,%rax', 'jmp *%rax'])\n    else:\n        for i in range(len(words)+1):\n            out += [f'cmp ${code_base+4*i},%rax', f'je .Li{i}']\n        out.append('jmp .Linvalid')\n    out += ['.Linvalid:', 'mov %rax,256(%rdi)', f'mov ${5 if external else 4},%eax', 'jmp .Lreturn']\n    slow_checks=[]\n    edges = set()\n    def edge_label(n):return f'.Ledge_m{-n}' if n<0 else f'.Ledge{n}'\n    if batch_budget:\n        for i,length in enumerate(segment_lengths):\n            out.extend([f'.Li{i}:', f'cmp ${length},%rsi',f'jb .Lshort{i}',\n                        f'sub ${length},%rsi',f'jmp .Lgeneric{i}' if i in fused else f'jmp .Lf{i}',f'.Lshort{i}:',\n                        f'movq ${code_base+4*i},256(%rdi)','jmp .Lfallback'])\n\n    def load(n, host='rax', sp=False):\n        if n == 31 and not sp:\n            out.append(f'xor %{host},%{host}')\n        elif n in pinned:\n            out.append(f'mov %{pinned[n][0]},%{host}')\n        else:\n            out.append(f'mov {248 if n == 31 else 8*n}(%rdi),%{host}')\n\n    def store(n, sp=False):\n        if n in pinned:\n            out.append(f'mov %rax,%{pinned[n][0]}')\n        elif n != 31 or sp:\n            out.append(f'mov %rax,{248 if n == 31 else 8*n}(%rdi)')\n\n    def vector_load(n,scratch):\n        if n//2 in vector_pairs:\n            host=vector_pairs[n//2]\n            if n&1:out.append(f'vextracti128 $1,%ymm{host},%xmm{scratch}')\n            else:out.append(f'vmovdqa %xmm{host},%xmm{scratch}')\n        elif n in vector_registers:\n            out.append(f'{\"v\" if avx else \"\"}movdqa %xmm{vector_registers[n]},%xmm{scratch}')\n        else:out.append(f'{\"v\" if avx else \"\"}movdqu {288+16*n}(%rdi),%xmm{scratch}')\n\n    def vector_store(n):\n        if n//2 in vector_pairs:\n            host=vector_pairs[n//2]\n            out.append(f'vinserti128 ${n&1},%xmm0,%ymm{host},%ymm{host}')\n        elif n in vector_registers:\n            out.append(f'{\"v\" if avx else \"\"}movdqa %xmm0,%xmm{vector_registers[n]}')\n        else:out.append(f'{\"v\" if avx else \"\"}movdqu %xmm0,{288+16*n}(%rdi)')\n\n    def target(i, value, bits):\n        if value & (1 << (bits-1)): value -= 1 << bits\n        n = i+value\n        if not 0 <= n <= len(words):\n            if not external: raise ValueError('branch outside admitted code')\n            edges.add(n)\n            return edge_label(n)\n        if link: return f'.Li{n}'\n        edges.add(n)\n        return edge_label(n)\n\n    def flags(sub):\n        if lazy:\n            if lahf:\n                # Preserve native flags for a following fused Jcc. SETO follows\n                # the native condition-code approach illustrated in Captive Fig.4.\n                out.extend(['lahf','seto %ch','movzbl %ah,%edx','mov %edx,%r8d',f'mov ${3 if sub else 2},%cl'])\n            else:out.extend(['pushfq', 'pop %r8', f'mov ${3 if sub else 2},%ecx'])\n            return\n        out.extend(['pushfq', 'pop %r8', 'xor %r9d,%r9d'])\n        for source,destination,invert in [(7,31,False),(6,30,False),(0,29,sub),(11,28,False)]:\n            out.extend(['mov %r8,%r10', f'shr ${source},%r10', 'and $1,%r10d'])\n            if invert: out.append('xor $1,%r10d')\n            out.extend([f'shl ${destination},%r10', 'or %r10,%r9'])\n        out.append('mov %r9,264(%rdi)')\n\n    serial = 0\n    def branch_condition(cond, dest):\n        nonlocal serial\n        serial += 1\n        fallback=f'.Lflags_fallback{serial}'\n        done=f'.Lflags_done{serial}'\n        if lazy and cond < 14:\n            if not flag_image:out.extend(['test %ecx,%ecx', f'jz {fallback}'])\n            pair=cond>>1\n            if pair in (0,2,3):\n                if pair==3 and lahf:out.append('test $256,%ecx')\n                else:out.append(f'test ${[64,0,128,2048][pair]},%r8')\n                jump='jnz'\n            elif pair==1:\n                out.extend(['mov %r8,%rax','xor %rcx,%rax','test $1,%eax']);jump='jnz'\n            elif pair==4:\n                out.extend(['mov %r8,%rax','xor %rcx,%rax','and $1,%eax',\n                            'mov %r8,%rdx','shr $5,%rdx','and $2,%edx','or %edx,%eax','cmp $1,%eax']);jump='je'\n            else:\n                if lahf:\n                    out.extend(['mov %r8,%rdx','shr $7,%rdx','mov %ecx,%eax','shr $8,%eax','xor %eax,%edx','and $1,%edx'])\n                    if pair==6:out.extend(['mov %r8,%rax','shr $6,%rax','and $1,%eax','or %eax,%edx'])\n                else:\n                    out.extend(['mov %r8,%rdx','shr $4,%rdx','xor %r8,%rdx','and $128,%edx'])\n                    if pair==6:out.extend(['mov %r8,%rax','shl $1,%rax','and $128,%eax','or %eax,%edx'])\n                out.append('test %edx,%edx');jump='jz'\n            if cond&1:jump={'jnz':'jz','je':'jne','jz':'jnz'}[jump]\n            if flag_image:\n                out.append(f'{jump} {dest}');return\n            out.extend([f'{jump} {dest}', f'jmp {done}', f'{fallback}:'])\n        if cond >= 14:\n            out.append(f'jmp {dest}'); return\n        out.append('mov 264(%rdi),%eax')\n        out.append('shr $28,%eax')\n        pair = cond >> 1\n        if pair <= 3:\n            out.append(f'test ${[4,2,8,1][pair]},%eax')\n            jump = 'jnz'\n        elif pair == 4:\n            out.extend(['and $6,%eax', 'cmp $2,%eax']); jump='je'\n        else:\n            out.extend(['mov %eax,%edx', 'shr $3,%edx', 'xor %eax,%edx', 'and $1,%edx'])\n            if pair == 6:\n                out.extend(['shr $2,%eax', 'and $1,%eax', 'or %eax,%edx'])\n            out.append('test %edx,%edx'); jump='jz'\n        if cond & 1: jump={'jnz':'jz','je':'jne','jz':'jnz'}[jump]\n        out.append(f'{jump} {dest}')\n        if lazy:out.append(f'{done}:')\n\n    for i,w in enumerate(words):\n        sf=bool(w>>31); rd=w&31; rn=(w>>5)&31\n        ext=extensions[i]\n        out.append(f'.Lf{i}:' if batch_budget else f'.Li{i}:')\n        memory_op=(w&0x3f000000==0x39000000 or w&0x3f200c00==0x38200800) and ((w>>22)&3)<=1\n        cached_load=forward_target is not None and memory_op and bool(w&(1<<22)) and w>>30==3 and rd==forward_target\n        if forward_target is not None and ((memory_op and not w&(1<<22)) or (not control(w) and rd==forward_target and not cached_load)):\n            out.append('mov $-1,%r11')\n        if not exit_pc:out.append(f'movq ${code_base+4*i},256(%rdi)')\n        if not batch_budget:out.extend(['sub $1,%rsi', f'jb .Lbudget{i}'])\n        width='q' if sf else 'l'; a='%rax' if sf else '%eax'; d='%rdx' if sf else '%edx'\n        mask=(1<<64)-1 if sf else (1<<32)-1\n        if ext and ext['kind']=='simd':\n            rm=(w>>16)&31\n            pair=vector_plan[\"fusions\"].get(i)\n            op=ext['op']\n            opcode={'and':'pand','or':'por','xor':'pxor'}.get(op)\n            if opcode is None:opcode='p'+op+{1:'b',2:'w',4:'d',8:'q'}[ext['lane']]\n            if pair:\n                out.append(f'v{opcode} %ymm{pair[\"rm\"]},%ymm{pair[\"rn\"]},%ymm{pair[\"rd\"]}')\n                # Both register-only operations were prepaid by the segment.\n                # Keep the second instruction's label for independent entry.\n                out.append(f'jmp .Lf{i+2}' if i+2<len(words) else f'jmp .Li{len(words)}')\n            elif vector_mode in ('sse2','avx2') and rd in vector_registers and ext['q']:\n                dest=f'%xmm{vector_registers[rd]}'\n                operand=f'%xmm{vector_registers[rm]}' if rm in vector_registers else f'{288+16*rm}(%rdi)'\n                if avx:\n                    if rn in vector_registers:source=f'%xmm{vector_registers[rn]}'\n                    else:vector_load(rn,0);source='%xmm0'\n                    out.append(f'v{opcode} {operand},{source},{dest}')\n                elif rd==rn:out.append(f'{opcode} {operand},{dest}')\n                elif rd==rm:\n                    if op!='sub':\n                        operand=f'%xmm{vector_registers[rn]}' if rn in vector_registers else f'{288+16*rn}(%rdi)'\n                        out.append(f'{opcode} {operand},{dest}')\n                    else:\n                        vector_load(rn,0);out.append(f'{opcode} {operand},%xmm0');vector_store(rd)\n                else:\n                    source=f'%xmm{vector_registers[rn]}' if rn in vector_registers else f'{288+16*rn}(%rdi)'\n                    move='movdqa' if rn in vector_registers else 'movdqu'\n                    out.extend([f'{move} {source},{dest}',f'{opcode} {operand},{dest}'])\n            else:\n                vector_load(rn,0);vector_load(rm,1)\n                out.append(f'v{opcode} %xmm1,%xmm0,%xmm0' if avx else f'{opcode} %xmm1,%xmm0')\n                if not ext['q']:out.append(f'{\"v\" if avx else \"\"}movq %xmm0,%xmm0')\n                vector_store(rd)\n        elif ext and ext['kind']=='barrier':\n            # CrossMapping section 5.3: x86 WB memory already orders LL/LS/SS.\n            # Full DMB still orders the store->load pair using MFENCE.\n            if ext['full'] or not barrier_elision:out.append('mfence')\n        elif ext and ext['kind']=='memory':\n            size=ext['size'];op=ext['op'];is_load=ext['load']\n            rmw=op in ('add','swap','cas')\n            load(rn,'rdx',sp=True)\n            if op=='vector':\n                offset=((w>>10)&4095)*size\n                if offset:out.append(f'add ${offset},%rdx')\n            else:\n                out.extend([f'test ${size-1},%rdx',f'jnz .Lunaligned{i}'])\n            out.append(f'sub ${memory_base},%rdx')\n            checks=[f'cmp ${memory_size-size},%rdx',f'ja .Laddress{i}']\n            if paged:\n                permission=3 if rmw else 1 if is_load else 2\n                for displacement in (0,size-1):\n                    checks.extend([f'lea {displacement}(%rdx),%r9','shr $12,%r9',\n                        f'movzbl {permissions}(%rdi,%r9),%r9d',f'and ${permission},%r9d',f'cmp ${permission},%r9d',f'jne .Laddress{i}'])\n            if rw_window is not None:\n                begin,end=rw_window\n                out.extend([f'lea {-begin}(%rdx),%r9',f'cmp ${end-begin-size},%r9',f'ja .Lslowcheck{i}',f'.Laccess{i}:'])\n                slow_checks.extend([f'.Lslowcheck{i}:',*checks,f'jmp .Laccess{i}'])\n            else:out.extend(checks)\n            operand='800(%rdi,%rdx)'\n            if op=='vector':\n                instruction=('v' if avx else '')+('movdqu' if size==16 else 'movq')\n                if is_load:\n                    out.append(f'{instruction} {operand},%xmm0');vector_store(rd)\n                else:\n                    vector_load(rd,0);out.append(f'{instruction} %xmm0,{operand}')\n            elif op=='ordered':\n                if is_load:\n                    out.append({1:'movzbq',2:'movzwq',4:'movl',8:'movq'}[size]+f' {operand},'+('%eax' if size==4 else '%rax'));store(rd)\n                else:\n                    load(rd);out.append(f'mov{ {1:\"b\",2:\"w\",4:\"l\",8:\"q\"}[size]} '+{1:'%al',2:'%ax',4:'%eax',8:'%rax'}[size]+f',{operand}')\n                    # STLR is RCsc: preserve release->later acquire ordering\n                    # across block boundaries, not just x86 store-release.\n                    out.append('mfence')\n            else:\n                rs=(w>>16)&31;suffix='q' if size==8 else 'l';acc='%rax' if size==8 else '%eax'\n                if op=='cas':\n                    load(rd,'r10');load(rs)\n                    out.append(f'lock cmpxchg{suffix} '+('%r10' if size==8 else '%r10d')+f',{operand}')\n                    # CMPXCHG success may leave RAX's high half untouched;\n                    # every ARM W-register result must zero-extend.\n                    if size==4:out.append('mov %eax,%eax')\n                    store(rs)\n                else:\n                    load(rs)\n                    out.append(('lock xadd' if op=='add' else 'xchg')+suffix+f' {acc},{operand}')\n                    store(rd)\n            if paged and track_code_writes and not is_load:\n                out.extend(['mov %rdx,%r9','shr $12,%r9',f'testb $4,{permissions}(%rdi,%r9)',f'jnz .Lcodewrite{i}',\n                            f'lea {size-1}(%rdx),%r9','shr $12,%r9',f'testb $4,{permissions}(%rdi,%r9)',f'jnz .Lcodewrite{i}'])\n            if op!='vector':\n                slow_checks.extend([f'.Lunaligned{i}:',f'sub ${memory_base},%rdx',f'jmp .Laddress{i}'])\n        elif w == 0xd503201f:\n            pass\n        elif w & 0x1f800000 == 0x12800000:\n            opc=(w>>29)&3; shift=((w>>21)&3)*16; imm=((w>>5)&65535)<<shift\n            if opc==1 or (not sf and shift>=32): raise ValueError('reserved move')\n            if opc==3:\n                load(rd); out.extend([f'movabs ${(~(65535<<shift)) & mask},%rdx', 'and %rdx,%rax',f'movabs ${imm},%rdx','or %rdx,%rax'])\n            else: out.append(f'movabs ${(~imm if opc==0 else imm)&mask},%rax')\n            if not sf: out.append('mov %eax,%eax')\n            store(rd)\n        elif w & 0x1f800000 == 0x11000000 or w & 0x1f200000 == 0x0b000000:\n            sub=bool(w&(1<<30)); setflags=bool(w&(1<<29))\n            immediate=w & 0x1f800000 == 0x11000000\n            rm=(w>>16)&31\n            if select_ops and not sub and not setflags:\n                if immediate and rn in pinned and rd in pinned:\n                    imm=((w>>10)&4095) << (12 if w&(1<<22) else 0)\n                    out.append(f'lea {imm}(%{pinned[rn][0]}),%{pinned[rd][0 if sf else 1]}');continue\n                if not immediate and ((w>>22)&3)==0 and ((w>>10)&63)<=3 and rn in pinned and rm in pinned:\n                    destination='%'+pinned[rd][0 if sf else 1] if rd in pinned else a\n                    out.append(f'lea (%{pinned[rn][0]},%{pinned[rm][0]},{1<<((w>>10)&63)}),{destination}')\n                    if rd not in pinned:store(rd)\n                    continue\n            if select_ops and not immediate and not sub and ((w>>10)&63)==0 and rd==rm:rn,rm=rm,rn\n            in_place=direct_alu and rd==rn and rd in pinned\n            if not in_place:load(rn,sp=immediate)\n            if immediate: operand='$'+str(((w>>10)&4095) << (12 if w&(1<<22) else 0))\n            else:\n                shift=(w>>10)&63;kind=(w>>22)&3\n                if kind==3 or (not sf and shift>=32):raise ValueError('reserved add shift')\n                load(rm,'rdx')\n                if shift:out.append(f'{[\"shl\",\"shr\",\"sar\"][kind]}{width} ${shift},{d}')\n                operand=d\n            result=('%'+pinned[rd][0 if sf else 1]) if in_place else a\n            out.append(f'{\"sub\" if sub else \"add\"}{width} {operand},{result}')\n            # A MOV store preserves hardware flags; commit before LAHF can use AH.\n            if not in_place:store(rd,sp=immediate and not setflags)\n            if setflags: flags(sub)\n        elif w & 0x7f200000 == 0x4a000000:\n            shift=(w>>10)&63\n            if not sf and shift>=32: raise ValueError('reserved shift')\n            in_place=direct_alu and rd==rn and rd in pinned\n            rm=(w>>16)&31\n            if not in_place:load(rn)\n            if in_place and not shift and rm in pinned:\n                out.append(f'xor{width} %{pinned[rm][0 if sf else 1]},%{pinned[rd][0 if sf else 1]}')\n                continue\n            load(rm,'rdx')\n            if shift: out.append(f'{[\"shl\",\"shr\",\"sar\",\"ror\"][(w>>22)&3]}{width} ${shift},{d}')\n            result=('%'+pinned[rd][0 if sf else 1]) if in_place else a\n            out.append(f'xor{width} {d},{result}')\n            if not in_place:store(rd)\n        elif w & 0x1f000000 in (0x0a000000,0x12000000):\n            immediate=w & 0x1f000000 == 0x12000000\n            opc=(w>>29)&3;setflags=opc==3\n            operation=['and','or','xor','and'][opc]\n            if select_ops and not immediate and opc==1 and rn==31 and not w&(1<<21) and ((w>>10)&63)==0:\n                rm=(w>>16)&31\n                if rd==31:continue\n                if rd in pinned and rm in pinned:\n                    if rd!=rm or not sf:out.append(f'mov %{pinned[rm][0 if sf else 1]},%{pinned[rd][0 if sf else 1]}')\n                else:\n                    load(rm)\n                    if not sf:out.append('mov %eax,%eax')\n                    store(rd)\n                continue\n            load(rn)\n            if immediate:\n                from a64_decode import logical_immediate\n                value=logical_immediate(w)\n                out.append(f'movabs ${value},%rdx')\n            else:\n                shift=(w>>10)&63\n                if (not sf and shift>=32) or w&(1<<21):raise ValueError('unsupported logical shift')\n                load((w>>16)&31,'rdx')\n                if shift:out.append(f'{[\"shl\",\"shr\",\"sar\",\"ror\"][(w>>22)&3]}{width} ${shift},{d}')\n            out.append(f'{operation}{width} {d},{a}')\n            store(rd,sp=immediate and not setflags)\n            if setflags:flags(False)\n        elif w & 0x1f000000 == 0x10000000:\n            value=((w>>5)&0x7ffff)<<2|((w>>29)&3)\n            if value&(1<<20):value-=1<<21\n            pc=code_base+4*i\n            value=((pc&~4095)+(value<<12)) if w>>31 else pc+value\n            out.append(f'movabs ${value & ((1<<64)-1)},%rax');store(rd)\n        elif w & 0x7fe00c00 == 0x1a800000:\n            branch_condition((w>>12)&15,f'.Lcsel{i}')\n            load((w>>16)&31);out.extend([f'jmp .Lcsel_done{i}',f'.Lcsel{i}:'])\n            load(rn);out.append(f'.Lcsel_done{i}:')\n            if not sf:out.append('mov %eax,%eax')\n            store(rd)\n        elif (w & 0x3f000000 == 0x39000000 or w & 0x3f200c00 == 0x38200800) and ((w>>22)&3)<=1:\n            size=1<<(w>>30); offset=((w>>10)&4095)*size\n            index = 'rdx'\n            indexed=w & 0x3f200c00 == 0x38200800\n            if indexed:\n                option=(w>>13)&7\n                if option not in (2,3,6,7):raise ValueError('unsupported address extension')\n                load(rn,'rdx',sp=True);load((w>>16)&31,'r10')\n                if option==2:out.append('mov %r10d,%r10d')\n                elif option==6:out.append('movslq %r10d,%r10')\n                if w&(1<<12):out.append(f'shl ${w>>30},%r10')\n                out.extend(['add %r10,%rdx',f'sub ${memory_base},%rdx'])\n                offset=0\n            elif rn == address_base:\n                if offset:out.append(f'lea {offset}(%rbp),%rdx')\n                else:index='rbp'\n            else:\n                load(rn,'rdx',sp=True)\n                if offset:out.append(f'add ${offset},%rdx')\n                out.append(f'sub ${memory_base},%rdx')\n            checks=[f'cmp ${memory_size-size},%{index}',f'ja .Laddress{i}']\n            if cached_load:\n                # The invalid forwarding tag cannot bypass the arena bound.\n                out.extend(checks);checks=[]\n                out.extend([f'cmp %r11,%{index}',f'je .Lforwarded{i}'])\n            if paged:\n                for displacement in (0,size-1):\n                    checks.extend([f'lea {displacement}(%{index}),%r9','shr $12,%r9',\n                        f'testb ${1 if w&(1<<22) else 2},{permissions}(%rdi,%r9)',f'jz .Laddress{i}'])\n            if rw_window is not None:\n                begin,end=rw_window\n                # A successful span guard proves bounds and both endpoint R/W\n                # permissions. Permission mutations must retire this proof.\n                out.extend([f'lea {-begin}(%{index}),%r9',f'cmp ${end-begin-size},%r9',f'ja .Lslowcheck{i}',f'.Laccess{i}:'])\n                slow_checks.extend([f'.Lslowcheck{i}:',*checks,f'jmp .Laccess{i}'])\n            else:out.extend(checks)\n            operand = f'{offset}(%r11)' if rn == address_base and not indexed else f'800(%rdi,%{index})'\n            if w&(1<<22):\n                out.append({1:'movzbq',2:'movzwq',4:'movl',8:'movq'}[size]+f' {operand},'+('%eax' if size==4 else '%rax'))\n                store(rd)\n            else:\n                load(rd)\n                out.append(f'mov{ {1:\"b\",2:\"w\",4:\"l\",8:\"q\"}[size]} '+{1:'%al',2:'%ax',4:'%eax',8:'%rax'}[size]+f',{operand}')\n            if cached_load:out.extend([f'mov %{index},%r11',f'.Lforwarded{i}:'])\n            if paged and track_code_writes and not w&(1<<22):\n                out.extend([f'mov %{index},%r9','shr $12,%r9',f'testb $4,{permissions}(%rdi,%r9)',f'jnz .Lcodewrite{i}',\n                            f'lea {size-1}(%{index}),%r9','shr $12,%r9',f'testb $4,{permissions}(%rdi,%r9)',f'jnz .Lcodewrite{i}'])\n        elif w & 0x7c000000 == 0x14000000:\n            if w & (1<<31):\n                if 30 in pinned: out.append(f'mov ${code_base+4*(i+1)},%{pinned[30][0]}')\n                else: out.append(f'movq ${code_base+4*(i+1)},240(%rdi)')\n            out.append('jmp '+target(i,w&0x3ffffff,26))\n        elif w & 0xfffffc1f in (0xd61f0000, 0xd63f0000, 0xd65f0000):\n            # Read the target before BLR writes LR, including BLR X30.\n            load(rn)\n            if w & 0xfffffc1f == 0xd63f0000:\n                if 30 in pinned: out.append(f'mov ${code_base+4*(i+1)},%{pinned[30][0]}')\n                else: out.append(f'movq ${code_base+4*(i+1)},240(%rdi)')\n            out.append('jmp .Ldispatch')\n        elif w & 0xff000010 == 0x54000000:\n            if i in fused:\n                # Fallthrough has live native flags. Arbitrary entry/branches\n                # use the generic label, so this does not assume an entry state.\n                cond=w&15;sub=bool(words[i-1]&(1<<30));dest=target(i,(w>>5)&0x7ffff,19)\n                if cond>=14:out.append(f'jmp {dest}')\n                elif cond in (8,9) and not sub:\n                    if cond==8:out.extend([f'jz .Linext{i}',f'jc {dest}'])\n                    else:out.extend([f'jz {dest}',f'jnc {dest}'])\n                else:\n                    jumps=['je','jne','jnc' if sub else 'jc','jc' if sub else 'jnc',\n                           'js','jns','jo','jno','ja','jbe','jge','jl','jg','jle']\n                    out.append(f'{jumps[cond]} {dest}')\n                out.extend([f'.Linext{i}:', f'jmp .Li{i+1}', f'.Lgeneric{i}:'])\n            branch_condition(w&15,target(i,(w>>5)&0x7ffff,19))\n            if batch_budget:out.append(f'jmp .Li{i+1}')\n        elif w & 0x7e000000 == 0x34000000:\n            load(rd);out.extend([f'test{width} {a},{a}',f'{\"jnz\" if w&(1<<24) else \"jz\"} '+target(i,(w>>5)&0x7ffff,19)])\n            if batch_budget:out.append(f'jmp .Li{i+1}')\n        else:\n            raise ValueError(f'unsupported instruction {w:08x}')\n    out.extend([f'.Li{len(words)}:', f'movq ${code_base+4*len(words)},256(%rdi)', 'xor %eax,%eax','jmp .Lreturn'])\n    for n in sorted(edges):\n        out.extend([edge_label(n)+':', f'mov ${code_base+4*n},%rax', 'jmp .Linvalid' if not 0 <= n <= len(words) else 'jmp .Ldispatch'])\n    out.extend(slow_checks)\n    if paged and track_code_writes:\n        for i,w in enumerate(words):\n            ext=extensions[i]\n            extended_store=ext and ext['kind']=='memory' and not ext['load']\n            if extended_store or ((w & 0x3f000000 == 0x39000000 or w & 0x3f200c00 == 0x38200800) and ((w>>22)&3)==0):\n                write_size=ext['size'] if extended_store else 1<<(w>>30)\n                out.extend([f'.Lcodewrite{i}:']+([f'add ${segment_lengths[i]-1},%rsi'] if batch_budget and segment_lengths[i]>1 else [])+[f'lea {memory_base}(%rdx),%r9',f'mov %r9,{meta+32}(%rdi)',\n                            f'movq ${write_size},{meta+40}(%rdi)',f'movq ${code_base+4*(i+1)},256(%rdi)', 'mov $6,%eax','jmp .Lreturn'])\n    for i in range(len(words)):\n        for label,status in [('address',2),('budget',3)]:\n            out.append(f'.L{label}{i}:')\n            if exit_pc:out.append(f'movq ${code_base+4*i},256(%rdi)')\n            if external:out.append(f'add ${segment_lengths[i] if batch_budget else 1},%rsi')\n            if paged and label=='address':\n                out.extend([f'lea {memory_base}(%rdx),%r9',f'mov %r9,{meta+32}(%rdi)',f'movq $0,{meta+40}(%rdi)'])\n            out.extend([f'mov ${status},%eax','jmp .Lreturn'])\n    if batch_budget:out.extend(['.Lfallback:','mov $1,%r11d','jmp .Lsettle'])\n    out.append('.Lreturn:')\n    if batch_budget:out.extend(['xor %r11d,%r11d','.Lsettle:'])\n    for n,(host,_) in pinned.items():out.append(f'mov %{host},{8*n}(%rdi)')\n    for n,host in vector_registers.items():out.append(f'{\"v\" if avx else \"\"}movdqu %xmm{host},{288+16*n}(%rdi)')\n    for n,host in vector_pairs.items():out.append(f'vmovdqu %ymm{host},{288+32*n}(%rdi)')\n    if avx:out.append('vzeroupper')\n    if lazy:\n        out.extend(['test %ecx,%ecx','jz .Lsettled','xor %r9d,%r9d'])\n        for source,destination in [(7,31),(6,30),(0,29),(11,28)]:\n            if source==11 and lahf:out.extend(['mov %rcx,%r10','shr $8,%r10'])\n            else:out.extend(['mov %r8,%r10',f'shr ${source},%r10'])\n            if source==0:out.append('xor %rcx,%r10')\n            out.extend(['and $1,%r10d',f'shl ${destination},%r10','or %r10,%r9'])\n        out.extend(['mov %r9,264(%rdi)','.Lsettled:'])\n    for host,_ in reversed(preserved):out.append(f'pop %{host}')\n    if batch_budget:out.extend(['test %r11d,%r11d','jnz execute_precise'])\n    if external:\n        out.append(f'mov %rsi,{meta}(%rdi)')\n    if native_links:\n        out.extend(['cmp $0,%eax','je .Lchain','cmp $5,%eax','jne .Lchain_return','.Lchain:',\n                    'mov 256(%rdi),%r9',f'sub {meta+8}(%rdi),%r9',\n                    'test $3,%r9d','jnz .Lchain_return','shr $2,%r9',f'cmp {meta+16}(%rdi),%r9','jae .Lchain_return',\n                    f'mov {meta+24}(%rdi),%r10','mov (%r10,%r9,8),%r10','test %r10,%r10','jz .Lchain_return','jmp *%r10','.Lchain_return:'])\n    out.extend(['ret','.size execute,.-execute','.section .note.GNU-stack,\"\",@progbits'])\n    if dispatch == 'table':\n        out.extend(['.section .rodata', '.p2align 2', '.Ltargets:'])\n        out.extend(f'.long .Li{i}-.Ltargets' for i in range(len(words)+1))\n    assembly = '\\n'.join(out)+'\\n'\n    if batch_budget:\n        precise = emit(words,simd_mode=simd_mode,pack_fusion=pack_fusion,barrier_elision=barrier_elision,native_flags=native_flags,select_ops=select_ops,extra_gpr=extra_gpr,fuse_reg_flags=fuse_reg_flags,forward_loads=forward_loads,rw_window=rw_window,code_base=code_base,memory_base=memory_base,memory_size=memory_size,paged=paged,track_code_writes=track_code_writes,external=external,native_links=native_links,link=link,dispatch=dispatch,cache=cache,lazy=lazy,exit_pc=exit_pc,direct_alu=direct_alu,fast_addr=fast_addr,lahf=lahf,batch_budget=False,fuse_flags=False)\n        assembly += '.hidden execute_precise\\n' + precise.replace('execute','execute_precise').replace('.L','.LP')\n    return assembly\n",
+    "simd_packing.py": "\"\"\"Bounded SIMD allocation and adjacent independent instruction pairing.\n\nThis is an adaptation of asymmetric register packing, not saSLP's combining\n graph, memory reordering, alias versioning or calibrated spill cost model.\n\"\"\"\nfrom collections import Counter\nimport a64_extensions\n\nMODES=('state','sse2','avx2','packed','auto')\n\ndef plan(words,mode='state',fusion=True):\n    if mode not in MODES:raise ValueError('unknown SIMD allocation mode')\n    uses=Counter()\n    for w in words:\n        ext=a64_extensions.decode(w)\n        if not ext:continue\n        if ext['kind']=='simd':uses.update([w&31,(w>>5)&31,(w>>16)&31])\n        elif ext['kind']=='memory' and ext['op']=='vector':uses.update([w&31])\n    if mode=='state':return dict(mode=mode,registers={},pairs={},fusions={})\n    if mode=='auto':\n        short=plan(words,'sse2',False);long=plan(words,'packed',fusion)\n        # Static body instruction counts expose the packing/unpacking tradeoff.\n        # Entry/exit cost, dynamic path weights and host latency remain unmodeled.\n        chosen=long if cost(words,long)<cost(words,short) else short\n        return dict(chosen,requested='auto',estimated_short=cost(words,short),estimated_long=cost(words,long))\n    if mode!='packed':\n        selected=sorted(uses,key=lambda n:(-uses[n],n))[:14]\n        return dict(mode=mode,registers={n:host for n,host in zip(selected,range(2,16))},pairs={},fusions={})\n    frequency=Counter()\n    for n,count in uses.items():frequency[n//2]+=count\n    pairs={n:host for n,host in zip(sorted(frequency,key=lambda n:(-frequency[n],n))[:14],range(2,16))}\n    fusions={}\n    if fusion:\n        for i in range(len(words)-1):\n            a,b=words[i:i+2];ea,eb=a64_extensions.decode(a),a64_extensions.decode(b)\n            if not ea or ea!=eb or ea['kind']!='simd' or not ea['q']:continue\n            operands=[((w&31),(w>>5)&31,(w>>16)&31) for w in (a,b)]\n            if any(x%2 or y!=x+1 or x//2 not in pairs for x,y in zip(*operands)):continue\n            if operands[0][0] in operands[1][1:]:continue\n            fusions[i]=dict(rd=pairs[operands[0][0]//2],rn=pairs[operands[0][1]//2],rm=pairs[operands[0][2]//2])\n    return dict(mode=mode,registers={},pairs=pairs,fusions=fusions)\n\ndef cost(words,p):\n    result=0;i=0\n    while i<len(words):\n        w=words[i];ext=a64_extensions.decode(w)\n        if i in p['fusions']:result+=1;i+=2;continue\n        if ext and ext['kind']=='simd':\n            # Loads/copies + ALU + store/insert, plus 64-bit upper clearing.\n            rd,rn,rm=w&31,(w>>5)&31,(w>>16)&31\n            if p['mode'] in ('sse2','avx2') and rd in p['registers'] and ext['q']:\n                if p['mode']=='avx2':result+=1+(rn not in p['registers'])\n                elif rd==rn or (rd==rm and ext['op']!='sub'):result+=1\n                elif rd==rm:result+=3\n                else:result+=2\n            else:result+=4+(not ext['q'])\n        elif ext and ext['kind']=='memory' and ext['op']=='vector':result+=2\n        i+=1\n    return result\n"
+  },
+  "source_snapshot_sha256": {
+    "state_codegen.py": "163782504e99fcc1048f499d45936805f216b39b7ee7364279e4253563b114d7",
+    "simd_packing.py": "e9cc883529fabaa008e580f53766d580bfe2d59919928e144f6fafc46ddf2736"
+  },
+  "note": "Development diagnostic only; full qualification and controlled repeat requirements were not met. These measurements are excluded from accepted throughput claims."
+}

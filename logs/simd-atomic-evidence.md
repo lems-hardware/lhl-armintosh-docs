@@ -19,6 +19,8 @@ I extended both the allocation-free Rust reference and the native emitter beyond
 
 The qualification compares complete architectural records, including every vector register and RAM byte. A separate two-thread smoke test exercises native instructions over shared RAM with private architectural records. It does not qualify concurrent use of the image runtime, its permission changes, native slots or retired code. Guest processes, full-system execution, exclusive monitors, device memory and macOS remain outside this result.
 
+A later [packing experiment](simd-packing-evidence.md) adds opt-in SIMD retention and fixed-pair AVX2. The original qualification and scope below remain separate evidence.
+
 ## Admitted functionality
 
 | Family | Admitted forms | Native lowering |

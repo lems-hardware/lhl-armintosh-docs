@@ -14,14 +14,16 @@ import a64_extensions
 STOP=0x410000
 class AdmissionError(ValueError):pass
 class Runtime:
-    def __init__(self,image,cache_dir,clang,linker,*,native_links=True,block_words=32,trace_regions=True,batch_budget=True,wx_proof=True,compiler_options=None,rw_specialization=True):
+    def __init__(self,image,cache_dir,clang,linker,*,native_links=True,block_words=32,trace_regions=True,batch_budget=True,wx_proof=True,compiler_options=None,rw_specialization=True,host_features=()):
         if not 1<=block_words<=64:raise ValueError('block size must be 1..64')
         if image.entry==STOP:raise ValueError('entry uses the reserved monitor return address')
         self.rw_specialization=rw_specialization
         self.compiler_options=dict(native_flags=True,select_ops=True,extra_gpr=True,fuse_reg_flags=True,forward_loads=True)
         if compiler_options:
-            if set(compiler_options)-set(self.compiler_options):raise ValueError('unknown compiler option')
+            if set(compiler_options)-(set(self.compiler_options)|{'simd_mode','pack_fusion'}):raise ValueError('unknown compiler option')
             self.compiler_options.update(compiler_options)
+        self.required_features=('avx2',) if self.compiler_options.get('simd_mode') in ('avx2','packed','auto') else ()
+        if not set(self.required_features)<=set(host_features):raise ValueError('SIMD mode requires caller-verified AVX2 and OS YMM support')
         self.image=image;self.cache_dir=Path(cache_dir);self.cache_dir.mkdir(parents=True,exist_ok=True)
         self.clang,self.linker=clang,linker;self.native_links=native_links;self.block_words=block_words;self.trace_regions=trace_regions;self.batch_budget=batch_budget;self.wx_proof=wx_proof
         self.meta=800+image.size;self.permissions=self.meta+48
@@ -126,6 +128,7 @@ class Runtime:
         except ValueError as error:raise AdmissionError(str(error)) from error
         emission=time.perf_counter_ns()-begin
         identity=dict(assembly_sha256=hashlib.sha256(source.encode()).hexdigest(),tools=self.tools,flags=['-shared','-fPIC'])
+        if self.required_features:identity['required_features']=list(self.required_features)
         key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest();root=self.cache_dir/key;root.mkdir(exist_ok=True)
         library=root/'block.so';manifest=root/'manifest.json';hit=manifest.exists();start=time.perf_counter_ns()
         if hit:

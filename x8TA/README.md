@@ -17,6 +17,7 @@
 - [ELF programs and compiler adaptations](#elf-programs-and-compiler-adaptations)
 - [Guarded RW spans](#guarded-rw-spans)
 - [Integer NEON and atomics](#integer-neon-and-atomics)
+- [SIMD retention and AVX2 packing](#simd-retention-and-avx2-packing)
 
 ## Current result and limits
 
@@ -157,4 +158,16 @@ cargo build --locked
 python3 tools/simd_atomic_checks.py --build-dir build/simd-atomic-final --output results/simd-atomic-final.json
 ```
 
-The native emitter uses SSE2 for integer vector operations and locked x86 instructions for selected LSE operations. LDAR/STLR require natural alignment; STLR retains an RCsc fence. Partial DMB elision is scoped to ordinary write-back RAM and has a conservative comparison mode. Full-state QEMU/Rust checks, paged faults and two-thread native-entry smoke checks are documented in [execution evidence](../logs/simd-atomic-evidence.md) and [ADR 0008](docs/adr/0008-integer-simd-and-ordinary-ram-atomics.md). The host runtime remains single-threaded; AVX2 packing and LDXR/STXR are not implemented. The shared-RAM smoke driver needs Linux memfd and pthreads. This suite has been run locally, not on GitHub CI.
+The native emitter uses SSE2 for integer vector operations and locked x86 instructions for selected LSE operations. LDAR/STLR require natural alignment; STLR retains an RCsc fence. Partial DMB elision is scoped to ordinary write-back RAM and has a conservative comparison mode. Full-state QEMU/Rust checks, paged faults and two-thread native-entry smoke checks are documented in [execution evidence](../logs/simd-atomic-evidence.md) and [ADR 0008](docs/adr/0008-integer-simd-and-ordinary-ram-atomics.md). The host runtime remains single-threaded. An opt-in [AVX2 packing experiment](../logs/simd-packing-evidence.md) extends the SIMD emitter; LDXR/STXR remain unimplemented. The shared-RAM smoke driver needs Linux memfd and pthreads. This suite has been run locally, not on GitHub CI.
+
+## SIMD retention and AVX2 packing
+
+`state_codegen.emit` accepts `simd_mode='state'`, `'sse2'`, `'avx2'`, `'packed'` or `'auto'`. The default remains state-based SSE2. `pack_fusion=False` isolates packed capacity without 256-bit pair arithmetic. The ELF runtime accepts these through `compiler_options`; AVX modes require `host_features=('avx2',)` from a caller that has verified CPU and OS YMM support. The benchmark performs that verification with a compiled CPU probe. The compiler core does not inspect the operating system.
+
+The prototype retains fixed adjacent guest-vector pairs and combines compatible adjacent register-only operations. It preserves exact entry/budget/fault state and does not reorder memory. The static selector is an instruction-count heuristic, not the paper's full spill-aware allocator. [Benchmark evidence](../logs/simd-packing-evidence.md) retains six modes, unfavorable cases, warmed QEMU, counters and repeated samples. [ADR 0009](docs/adr/0009-fixed-pair-integer-simd-packing.md) records design limits.
+
+```sh
+python3 tools/packing_suite.py --iterations 50000000 --repeats 7 --output results/packing.json
+```
+
+The full packing suite has been qualified locally, not on GitHub CI. The unit tests include allocation/admission and feature-gating checks. Smaller timing counts are useful for harness checks but do not reproduce the recorded throughput trial.
