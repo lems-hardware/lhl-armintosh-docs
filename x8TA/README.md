@@ -14,10 +14,11 @@
 - [State-aware native execution](#state-aware-native-execution)
 - [Optimization experiments](#optimization-experiments)
 - [Control-flow execution and persistent cache](#control-flow-execution-and-persistent-cache)
+- [ELF programs and compiler adaptations](#elf-programs-and-compiler-adaptations)
 
 ## Current result and limits
 
-Stage 1 research workspace for an ARM64-to-x86-64 execution engine. The first deliverables are pinned source audits and a Linux-hosted baseline harness. A bounded architectural reference and QEMU instruction oracle are implemented. The AOT assembly backend lowers the admitted instruction subset through the architectural record. Four dispatch/link configurations pass 4,336 full-record comparisons each in the expanded control-flow suite, plus exact entry/budget/fault checks. Full-system execution and macOS integration remain unimplemented.
+The Linux-hosted architectural reference and AOT emitter execute recorded Clang-built ARM64 checksum and insertion-sort ELF functions. A fixed-address loader, larger flat RAM image, on-demand regions, native cache slots, exact budgets and code invalidation are implemented. Paper-guided compiler options have independent instruction/ELF checks and measured ablations. This remains a freestanding-function ABI and an admitted integer slice; Linux process compatibility, full-system execution and macOS remain unimplemented.
 
 ## Baseline workloads
 
@@ -116,3 +117,20 @@ The suite admits BL, BR, BLR and RET alongside the existing integer/control/RAM 
 Persistent AOT entries key assembly, tool binaries, adapter source and flags, and verify both binary hashes on hits. The cache-cost harness independently rebuilds qualified artifacts and measures emission, construction and verified reuse. The comparison tool refuses changed identities and optionally gates same-build timing regressions with `--max-regression-percent`; the short checksum image is excluded from throughput gating. Larger memory, FP, SIMD and atomic workloads in `extended_baseline.py` run on native x86/QEMU only.
 
 See [execution evidence](../logs/execution-evidence.md) and the [control-flow/cache decision](docs/adr/0005-bounded-control-flow-and-cache.md) for repeated timings, measurement corrections, rejected dispatch variants and qualification limits. CI remains a template and has not been run on GitHub.
+
+## ELF programs and compiler adaptations
+
+```sh
+cargo build --locked
+python3 tools/elf_suite.py --iterations 20000000 --repeats 7 --output results/elf-suite-qualified.json
+python3 tools/elf_suite.py --iterations 20000000 --repeats 7 --output results/elf-suite-repeat.json
+python3 tools/compare_elf.py results/elf-suite-qualified.json results/elf-suite-repeat.json
+python3 tools/profile_elf.py --qualification results/elf-suite-qualified.json
+python3 tools/elf_startup.py --qualification results/elf-suite-qualified.json
+```
+
+`elf_image.py` loads bounded little-endian AArch64 ET_EXEC files with page permissions, zero-filled data and a guarded stack. `elf_runtime.py` compiles instruction regions on demand, verifies persistent cache entries and chains resident entries through native slots. The fixture ABI passes count/seed in X0/X1 and reserves the monitor return address; it does not provide Linux process startup or syscalls.
+
+The expanded integer/address slice covers shifted arithmetic, logical operations/immediates, ADR/ADRP, CSEL and indexed integer RAM accesses. Compiler options expose native-shaped incoming flags, specialized instruction selection, a sixth retained host GPR, register-compare fusion and guarded redundant-load forwarding. Their source-to-paper mapping and ablations are in [ELF evidence](../logs/elf-execution-evidence.md) and [ADR 0006](docs/adr/0006-elf-regions-and-guarded-specialization.md). The public bounded emitter keeps these experimental compiler options opt-in; the ELF runtime selects its recorded combined configuration.
+
+Both full runs pass 26,624 added-instruction records, 832 ELF CPU/RAM records, 364 budget prefixes and 147 memory/invalidation checks. Warm native-entry and Python adapter timing are separate. The eight-instruction host-loop microbenchmark uses a capped count; fresh-process startup is measured independently. Shared CI timing has no regression threshold, and the updated workflow remains an unexecuted template.

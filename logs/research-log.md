@@ -17,6 +17,7 @@ This log is independent of the Intel Hackintosh attempt journal. Entries record 
 - [December 13, 2026 - state-aware AOT execution](#december-13-2026---state-aware-aot-execution)
 - [December 13, 2026 - native optimization and research experiments](#december-13-2026---native-optimization-and-research-experiments)
 - [December 14, 2026 - control flow, cache costs and broader workloads](#december-14-2026---control-flow-cache-costs-and-broader-workloads)
+- [December 14, 2026 - ELF execution and paper-guided compiler experiments](#december-14-2026---elf-execution-and-paper-guided-compiler-experiments)
 - [Decisions and rejected assumptions](#decisions-and-rejected-assumptions)
 
 ## Initial exploration - before December 13, 2026
@@ -78,6 +79,12 @@ Repeated matched timings beat QEMU on both bounded kernels. Hardware counters co
 I added direct calls, register branches, indirect calls and returns to the reference and AOT emitter, retaining existing intra-image native label linking and comparing it with shared dispatch. All four linear/table and linked/dispatch configurations passed 4,336 QEMU/reference records, 59,800 entry/budget records and 1,100 memory/SP/indirect-target records per run. Both complete runs passed, including 64 randomized control-flow programs.
 
 The linked-table configuration beat warmed QEMU on four broader workloads by about 1.15–2.68x. Shared dispatch generally lost to direct links, and table lookup was not a universal improvement. I corrected cold-QEMU timing and an inner-loop native baseline before the recorded rounds. Fresh AOT artifact construction remained far more expensive than hash-verified reuse. The freestanding checksum image agreed with QEMU and an independent model. Extended native/QEMU baselines do not establish x8TA FP/SIMD/atomic support. Measurements, limits and unsuccessful approaches are in [execution evidence](execution-evidence.md).
+
+## December 14, 2026 - ELF execution and paper-guided compiler experiments
+
+I extended the loader/reference/emitter path to Clang-built checksum and insertion-sort ELF functions, larger RAM, demand regions, native cache slots and code invalidation. The additional integer/address slice passed 26,624 instruction-record comparisons. Thirteen configurations passed 832 ELF CPU/RAM records and 364 exact budget prefixes per run, alongside 147 memory/invalidation checks. The earlier bounded corpus still passes separately.
+
+I used specific Captive and AArch64 translation-paper mechanisms to guide specialization, register-pressure experiments, compare/branch fusion and guarded load forwarding. Hardware counters verify less sorting work, but checksum cycle outcomes are mixed. Long repeated timings put sorting modestly ahead of QEMU in the native-entry protocol and the checksums behind it. I retained the conservative prototype and all ablations, separated monitor overhead from CPU execution, and measured fresh-process cache reuse. A zero-budget misaligned-target bug was corrected and regression-tested. The [ELF evidence](elf-execution-evidence.md) records the full results and limits.
 
 ## Decisions and rejected assumptions
 

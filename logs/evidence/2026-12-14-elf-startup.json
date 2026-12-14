@@ -1,0 +1,1718 @@
+{
+  "schema": 1,
+  "timestamp_utc": "2026-12-14T14:35:40Z",
+  "qualification_sha256": "35428ede80b19fd00013a4a6062b7035ba758d6df4da2c9e50d85ff08f2d59e2",
+  "host": {
+    "kernel": "7.3.6-arch1-1",
+    "architecture": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) Ultra X7 358H",
+    "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdt_a rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni lass fred lam wbnoinvd dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid bus_lock_detect movdiri movdir64b fsrm md_clear serialize arch_lbr ibt flush_l1d arch_capabilities",
+    "governors": [
+      "powersave"
+    ],
+    "affinity": [
+      0
+    ],
+    "logical_cpus": 16
+  },
+  "scope": "Fresh Python processes; wall includes imports, adapter, hashing/loading, execution and JSON output; child load/reset/run excludes interpreter startup and output; paired cold and verified persistent hits; QEMU snapshot I/O differs, so no comparative startup speedup",
+  "cases": {
+    "checksum-256b": {
+      "region32-linked": {
+        "cold": {
+          "load_reset_run_ns": 89769530,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 440100344,
+            "host_resolutions": 1,
+            "elapsed_ns": 86441222
+          },
+          "output_sha256": "4ac23b69541846b44113f9f08f10fa5022f0ccbbce2a82864018d01e2b229eea",
+          "regions": 1,
+          "cache_hits": 0,
+          "translation_events": [
+            {
+              "pc": 4325376,
+              "words": [
+                "aa1f03e9",
+                "90000708",
+                "91000108",
+                "ca01012a",
+                "f829790a",
+                "91000529",
+                "f100813f",
+                "54ffff81",
+                "b40001a0",
+                "aa1f03e9",
+                "ca01342a",
+                "f1000400",
+                "ca4a1d4a",
+                "9240114b",
+                "ca0a4541",
+                "f86b790c",
+                "8b090189",
+                "ca01012a",
+                "f82b790a",
+                "54fffee1",
+                "ca090021",
+                "aa0103e0",
+                "d65f03c0"
+              ],
+              "cache_hit": false,
+              "code_write_checks": false,
+              "emission_ns": 796651,
+              "lookup_or_compile_ns": 33445563,
+              "load_and_symbols_ns": 152240,
+              "code_bytes": 6111,
+              "library_bytes": 11096,
+              "key": "0cb169fdb7e0d340ca64cf225085ae04bfc05e036d62a7db80dd1d1f30f6af0f"
+            }
+          ],
+          "process_wall_ns": 137615106
+        },
+        "persistent": {
+          "load_reset_run_ns": 55056416,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 440100344,
+            "host_resolutions": 1,
+            "elapsed_ns": 51720495
+          },
+          "output_sha256": "4ac23b69541846b44113f9f08f10fa5022f0ccbbce2a82864018d01e2b229eea",
+          "regions": 1,
+          "cache_hits": 1,
+          "translation_events": [
+            {
+              "pc": 4325376,
+              "words": [
+                "aa1f03e9",
+                "90000708",
+                "91000108",
+                "ca01012a",
+                "f829790a",
+                "91000529",
+                "f100813f",
+                "54ffff81",
+                "b40001a0",
+                "aa1f03e9",
+                "ca01342a",
+                "f1000400",
+                "ca4a1d4a",
+                "9240114b",
+                "ca0a4541",
+                "f86b790c",
+                "8b090189",
+                "ca01012a",
+                "f82b790a",
+                "54fffee1",
+                "ca090021",
+                "aa0103e0",
+                "d65f03c0"
+              ],
+              "cache_hit": true,
+              "code_write_checks": false,
+              "emission_ns": 542776,
+              "lookup_or_compile_ns": 58950,
+              "load_and_symbols_ns": 101286,
+              "code_bytes": 6111,
+              "library_bytes": 11096,
+              "key": "0cb169fdb7e0d340ca64cf225085ae04bfc05e036d62a7db80dd1d1f30f6af0f"
+            }
+          ],
+          "process_wall_ns": 98765432
+        }
+      },
+      "block32-linked": {
+        "cold": {
+          "load_reset_run_ns": 187290142,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 440100344,
+            "host_resolutions": 4,
+            "elapsed_ns": 184555170
+          },
+          "output_sha256": "4ac23b69541846b44113f9f08f10fa5022f0ccbbce2a82864018d01e2b229eea",
+          "regions": 4,
+          "cache_hits": 0,
+          "translation_events": [
+            {
+              "pc": 4325376,
+              "words": [
+                "aa1f03e9",
+                "90000708",
+                "91000108",
+                "ca01012a",
+                "f829790a",
+                "91000529",
+                "f100813f",
+                "54ffff81"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 169992,
+              "lookup_or_compile_ns": 30132407,
+              "load_and_symbols_ns": 142094,
+              "code_bytes": 1235,
+              "library_bytes": 6008,
+              "key": "4075550952f78179cad4d6c4eaf416a35722d224254edcd00aebf8c4b73b4125"
+            },
+            {
+              "pc": 4325408,
+              "words": [
+                "b40001a0"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 63327,
+              "lookup_or_compile_ns": 29489317,
+              "load_and_symbols_ns": 146008,
+              "code_bytes": 344,
+              "library_bytes": 5088,
+              "key": "bbfe4d3fb0fdcbf0d661a80676a37be4bc57e5083af2767b97c75adf9c7a46d7"
+            },
+            {
+              "pc": 4325412,
+              "words": [
+                "aa1f03e9",
+                "ca01342a",
+                "f1000400",
+                "ca4a1d4a",
+                "9240114b",
+                "ca0a4541",
+                "f86b790c",
+                "8b090189",
+                "ca01012a",
+                "f82b790a",
+                "54fffee1"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 276355,
+              "lookup_or_compile_ns": 30589473,
+              "load_and_symbols_ns": 144728,
+              "code_bytes": 1642,
+              "library_bytes": 6432,
+              "key": "df61e268a80e548b577c52fc58f48fd1fa5021b18f2d2dee9348439626ec9718"
+            },
+            {
+              "pc": 4325456,
+              "words": [
+                "ca090021",
+                "aa0103e0",
+                "d65f03c0"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 119593,
+              "lookup_or_compile_ns": 30151011,
+              "load_and_symbols_ns": 127463,
+              "code_bytes": 559,
+              "library_bytes": 5320,
+              "key": "86d367eb7a2c09aafee4c2fa06ff12232055761bb64de673524dd0d27ecf0989"
+            }
+          ],
+          "process_wall_ns": 230188289
+        },
+        "persistent": {
+          "load_reset_run_ns": 66215213,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 440100344,
+            "host_resolutions": 4,
+            "elapsed_ns": 63516526
+          },
+          "output_sha256": "4ac23b69541846b44113f9f08f10fa5022f0ccbbce2a82864018d01e2b229eea",
+          "regions": 4,
+          "cache_hits": 4,
+          "translation_events": [
+            {
+              "pc": 4325376,
+              "words": [
+                "aa1f03e9",
+                "90000708",
+                "91000108",
+                "ca01012a",
+                "f829790a",
+                "91000529",
+                "f100813f",
+                "54ffff81"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 149688,
+              "lookup_or_compile_ns": 41192,
+              "load_and_symbols_ns": 100894,
+              "code_bytes": 1235,
+              "library_bytes": 6008,
+              "key": "4075550952f78179cad4d6c4eaf416a35722d224254edcd00aebf8c4b73b4125"
+            },
+            {
+              "pc": 4325408,
+              "words": [
+                "b40001a0"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 45957,
+              "lookup_or_compile_ns": 29925,
+              "load_and_symbols_ns": 79005,
+              "code_bytes": 344,
+              "library_bytes": 5088,
+              "key": "bbfe4d3fb0fdcbf0d661a80676a37be4bc57e5083af2767b97c75adf9c7a46d7"
+            },
+            {
+              "pc": 4325412,
+              "words": [
+                "aa1f03e9",
+                "ca01342a",
+                "f1000400",
+                "ca4a1d4a",
+                "9240114b",
+                "ca0a4541",
+                "f86b790c",
+                "8b090189",
+                "ca01012a",
+                "f82b790a",
+                "54fffee1"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 210032,
+              "lookup_or_compile_ns": 27565,
+              "load_and_symbols_ns": 66309,
+              "code_bytes": 1642,
+              "library_bytes": 6432,
+              "key": "df61e268a80e548b577c52fc58f48fd1fa5021b18f2d2dee9348439626ec9718"
+            },
+            {
+              "pc": 4325456,
+              "words": [
+                "ca090021",
+                "aa0103e0",
+                "d65f03c0"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 78306,
+              "lookup_or_compile_ns": 59044,
+              "load_and_symbols_ns": 137981,
+              "code_bytes": 559,
+              "library_bytes": 5320,
+              "key": "86d367eb7a2c09aafee4c2fa06ff12232055761bb64de673524dd0d27ecf0989"
+            }
+          ],
+          "process_wall_ns": 108845629
+        }
+      }
+    },
+    "checksum-64k": {
+      "region32-linked": {
+        "cold": {
+          "load_reset_run_ns": 85075628,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 440190104,
+            "host_resolutions": 1,
+            "elapsed_ns": 82156519
+          },
+          "output_sha256": "90b7cdff7f8ce5ff6f960c94f7b0b6f69f4f6c0c65b75e3c115acbc235bf668a",
+          "regions": 1,
+          "cache_hits": 0,
+          "translation_events": [
+            {
+              "pc": 4325376,
+              "words": [
+                "aa1f03e9",
+                "90000708",
+                "91000108",
+                "ca01012a",
+                "f829790a",
+                "91000529",
+                "f140093f",
+                "54ffff81",
+                "b40001a0",
+                "aa1f03e9",
+                "ca01342a",
+                "f1000400",
+                "ca4a1d4a",
+                "9240314b",
+                "ca0a4541",
+                "f86b790c",
+                "8b090189",
+                "ca01012a",
+                "f82b790a",
+                "54fffee1",
+                "ca090021",
+                "aa0103e0",
+                "d65f03c0"
+              ],
+              "cache_hit": false,
+              "code_write_checks": false,
+              "emission_ns": 547867,
+              "lookup_or_compile_ns": 31709744,
+              "load_and_symbols_ns": 153818,
+              "code_bytes": 6115,
+              "library_bytes": 11096,
+              "key": "81338fdded7dc8a85f84bbbf4415ef7da65bce34c964933556514dfd213e47c7"
+            }
+          ],
+          "process_wall_ns": 125725243
+        },
+        "persistent": {
+          "load_reset_run_ns": 51578290,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 440190104,
+            "host_resolutions": 1,
+            "elapsed_ns": 48741149
+          },
+          "output_sha256": "90b7cdff7f8ce5ff6f960c94f7b0b6f69f4f6c0c65b75e3c115acbc235bf668a",
+          "regions": 1,
+          "cache_hits": 1,
+          "translation_events": [
+            {
+              "pc": 4325376,
+              "words": [
+                "aa1f03e9",
+                "90000708",
+                "91000108",
+                "ca01012a",
+                "f829790a",
+                "91000529",
+                "f140093f",
+                "54ffff81",
+                "b40001a0",
+                "aa1f03e9",
+                "ca01342a",
+                "f1000400",
+                "ca4a1d4a",
+                "9240314b",
+                "ca0a4541",
+                "f86b790c",
+                "8b090189",
+                "ca01012a",
+                "f82b790a",
+                "54fffee1",
+                "ca090021",
+                "aa0103e0",
+                "d65f03c0"
+              ],
+              "cache_hit": true,
+              "code_write_checks": false,
+              "emission_ns": 530078,
+              "lookup_or_compile_ns": 39556,
+              "load_and_symbols_ns": 101116,
+              "code_bytes": 6115,
+              "library_bytes": 11096,
+              "key": "81338fdded7dc8a85f84bbbf4415ef7da65bce34c964933556514dfd213e47c7"
+            }
+          ],
+          "process_wall_ns": 92333695
+        }
+      },
+      "block32-linked": {
+        "cold": {
+          "load_reset_run_ns": 189541555,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 440190104,
+            "host_resolutions": 4,
+            "elapsed_ns": 186651128
+          },
+          "output_sha256": "90b7cdff7f8ce5ff6f960c94f7b0b6f69f4f6c0c65b75e3c115acbc235bf668a",
+          "regions": 4,
+          "cache_hits": 0,
+          "translation_events": [
+            {
+              "pc": 4325376,
+              "words": [
+                "aa1f03e9",
+                "90000708",
+                "91000108",
+                "ca01012a",
+                "f829790a",
+                "91000529",
+                "f140093f",
+                "54ffff81"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 148222,
+              "lookup_or_compile_ns": 30300439,
+              "load_and_symbols_ns": 151673,
+              "code_bytes": 1237,
+              "library_bytes": 6016,
+              "key": "a8fcbcb8227d08488433618448304e75b7980b539bccf3bd84a59ad9ec678df6"
+            },
+            {
+              "pc": 4325408,
+              "words": [
+                "b40001a0"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 66630,
+              "lookup_or_compile_ns": 30209386,
+              "load_and_symbols_ns": 156747,
+              "code_bytes": 344,
+              "library_bytes": 5088,
+              "key": "2cc466fea239d21a68b2e55aa0c3cf0c135b1eadf00dd5769943c45724522261"
+            },
+            {
+              "pc": 4325412,
+              "words": [
+                "aa1f03e9",
+                "ca01342a",
+                "f1000400",
+                "ca4a1d4a",
+                "9240314b",
+                "ca0a4541",
+                "f86b790c",
+                "8b090189",
+                "ca01012a",
+                "f82b790a",
+                "54fffee1"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 297050,
+              "lookup_or_compile_ns": 30349585,
+              "load_and_symbols_ns": 121770,
+              "code_bytes": 1642,
+              "library_bytes": 6432,
+              "key": "8045680720f76e8f34ed8e4b1011e46721535501267fba03086ed13b4207a345"
+            },
+            {
+              "pc": 4325456,
+              "words": [
+                "ca090021",
+                "aa0103e0",
+                "d65f03c0"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 120648,
+              "lookup_or_compile_ns": 30274079,
+              "load_and_symbols_ns": 125934,
+              "code_bytes": 559,
+              "library_bytes": 5320,
+              "key": "5d47256a2dcd3abcc52d4cce4e3af0eb19a0e39fb5ce8956880a96e25ebac75f"
+            }
+          ],
+          "process_wall_ns": 230479008
+        },
+        "persistent": {
+          "load_reset_run_ns": 68102488,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 440190104,
+            "host_resolutions": 4,
+            "elapsed_ns": 65019570
+          },
+          "output_sha256": "90b7cdff7f8ce5ff6f960c94f7b0b6f69f4f6c0c65b75e3c115acbc235bf668a",
+          "regions": 4,
+          "cache_hits": 4,
+          "translation_events": [
+            {
+              "pc": 4325376,
+              "words": [
+                "aa1f03e9",
+                "90000708",
+                "91000108",
+                "ca01012a",
+                "f829790a",
+                "91000529",
+                "f140093f",
+                "54ffff81"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 155167,
+              "lookup_or_compile_ns": 40292,
+              "load_and_symbols_ns": 98801,
+              "code_bytes": 1237,
+              "library_bytes": 6016,
+              "key": "a8fcbcb8227d08488433618448304e75b7980b539bccf3bd84a59ad9ec678df6"
+            },
+            {
+              "pc": 4325408,
+              "words": [
+                "b40001a0"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 47362,
+              "lookup_or_compile_ns": 32744,
+              "load_and_symbols_ns": 80443,
+              "code_bytes": 344,
+              "library_bytes": 5088,
+              "key": "2cc466fea239d21a68b2e55aa0c3cf0c135b1eadf00dd5769943c45724522261"
+            },
+            {
+              "pc": 4325412,
+              "words": [
+                "aa1f03e9",
+                "ca01342a",
+                "f1000400",
+                "ca4a1d4a",
+                "9240314b",
+                "ca0a4541",
+                "f86b790c",
+                "8b090189",
+                "ca01012a",
+                "f82b790a",
+                "54fffee1"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 207871,
+              "lookup_or_compile_ns": 27040,
+              "load_and_symbols_ns": 66122,
+              "code_bytes": 1642,
+              "library_bytes": 6432,
+              "key": "8045680720f76e8f34ed8e4b1011e46721535501267fba03086ed13b4207a345"
+            },
+            {
+              "pc": 4325456,
+              "words": [
+                "ca090021",
+                "aa0103e0",
+                "d65f03c0"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 68237,
+              "lookup_or_compile_ns": 37446,
+              "load_and_symbols_ns": 94402,
+              "code_bytes": 559,
+              "library_bytes": 5320,
+              "key": "5d47256a2dcd3abcc52d4cce4e3af0eb19a0e39fb5ce8956880a96e25ebac75f"
+            }
+          ],
+          "process_wall_ns": 110566393
+        }
+      }
+    },
+    "checksum-2m": {
+      "region32-linked": {
+        "cold": {
+          "load_reset_run_ns": 99286527,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 442983576,
+            "host_resolutions": 1,
+            "elapsed_ns": 93110041
+          },
+          "output_sha256": "ffa18160192ed86a584cadf098428b3e3c6eb599e96b3f060c748910a35d99c1",
+          "regions": 1,
+          "cache_hits": 0,
+          "translation_events": [
+            {
+              "pc": 4325376,
+              "words": [
+                "aa1f03e9",
+                "90000708",
+                "91000108",
+                "ca01012a",
+                "f829790a",
+                "91000529",
+                "f141013f",
+                "54ffff81",
+                "b40001a0",
+                "aa1f03e9",
+                "ca01342a",
+                "f1000400",
+                "ca4a1d4a",
+                "ca0a4541",
+                "9240442a",
+                "f86a790b",
+                "8b090169",
+                "ca01012b",
+                "f82a790b",
+                "54fffee1",
+                "ca090021",
+                "aa0103e0",
+                "d65f03c0"
+              ],
+              "cache_hit": false,
+              "code_write_checks": false,
+              "emission_ns": 804208,
+              "lookup_or_compile_ns": 33748583,
+              "load_and_symbols_ns": 164094,
+              "code_bytes": 6109,
+              "library_bytes": 11096,
+              "key": "9f237aec31962ba19c2d0c166424d1028d5707d454a30406cc40e17746d606bf"
+            }
+          ],
+          "process_wall_ns": 143158183
+        },
+        "persistent": {
+          "load_reset_run_ns": 65473037,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 442983576,
+            "host_resolutions": 1,
+            "elapsed_ns": 58713690
+          },
+          "output_sha256": "ffa18160192ed86a584cadf098428b3e3c6eb599e96b3f060c748910a35d99c1",
+          "regions": 1,
+          "cache_hits": 1,
+          "translation_events": [
+            {
+              "pc": 4325376,
+              "words": [
+                "aa1f03e9",
+                "90000708",
+                "91000108",
+                "ca01012a",
+                "f829790a",
+                "91000529",
+                "f141013f",
+                "54ffff81",
+                "b40001a0",
+                "aa1f03e9",
+                "ca01342a",
+                "f1000400",
+                "ca4a1d4a",
+                "ca0a4541",
+                "9240442a",
+                "f86a790b",
+                "8b090169",
+                "ca01012b",
+                "f82a790b",
+                "54fffee1",
+                "ca090021",
+                "aa0103e0",
+                "d65f03c0"
+              ],
+              "cache_hit": true,
+              "code_write_checks": false,
+              "emission_ns": 640059,
+              "lookup_or_compile_ns": 50802,
+              "load_and_symbols_ns": 125227,
+              "code_bytes": 6109,
+              "library_bytes": 11096,
+              "key": "9f237aec31962ba19c2d0c166424d1028d5707d454a30406cc40e17746d606bf"
+            }
+          ],
+          "process_wall_ns": 112224070
+        }
+      },
+      "block32-linked": {
+        "cold": {
+          "load_reset_run_ns": 215593554,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 442983576,
+            "host_resolutions": 4,
+            "elapsed_ns": 209043605
+          },
+          "output_sha256": "ffa18160192ed86a584cadf098428b3e3c6eb599e96b3f060c748910a35d99c1",
+          "regions": 4,
+          "cache_hits": 0,
+          "translation_events": [
+            {
+              "pc": 4325376,
+              "words": [
+                "aa1f03e9",
+                "90000708",
+                "91000108",
+                "ca01012a",
+                "f829790a",
+                "91000529",
+                "f141013f",
+                "54ffff81"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 220554,
+              "lookup_or_compile_ns": 34768514,
+              "load_and_symbols_ns": 152904,
+              "code_bytes": 1237,
+              "library_bytes": 6016,
+              "key": "47efb28c4f8e5313267122f66a5a7f59358b7441aa8b9e14683c2a8654523c7b"
+            },
+            {
+              "pc": 4325408,
+              "words": [
+                "b40001a0"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 68511,
+              "lookup_or_compile_ns": 33858341,
+              "load_and_symbols_ns": 137130,
+              "code_bytes": 344,
+              "library_bytes": 5088,
+              "key": "ec840b9cc4df95d2eb87b7af88a444c18560f0bc845181f430a3a328df73d520"
+            },
+            {
+              "pc": 4325412,
+              "words": [
+                "aa1f03e9",
+                "ca01342a",
+                "f1000400",
+                "ca4a1d4a",
+                "ca0a4541",
+                "9240442a",
+                "f86a790b",
+                "8b090169",
+                "ca01012b",
+                "f82a790b",
+                "54fffee1"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 280086,
+              "lookup_or_compile_ns": 33500189,
+              "load_and_symbols_ns": 134580,
+              "code_bytes": 1640,
+              "library_bytes": 6432,
+              "key": "49d80eec89275a7961ac0cfcb6486edd7e1bf6bbb3171b4319e5cd0128add107"
+            },
+            {
+              "pc": 4325456,
+              "words": [
+                "ca090021",
+                "aa0103e0",
+                "d65f03c0"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 154753,
+              "lookup_or_compile_ns": 32216623,
+              "load_and_symbols_ns": 127607,
+              "code_bytes": 559,
+              "library_bytes": 5320,
+              "key": "5907ae84eeda5e20f1f046123f3405782c82a4eadeba60a67757da02a421920f"
+            }
+          ],
+          "process_wall_ns": 262952769
+        },
+        "persistent": {
+          "load_reset_run_ns": 77009657,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 442983576,
+            "host_resolutions": 4,
+            "elapsed_ns": 72174800
+          },
+          "output_sha256": "ffa18160192ed86a584cadf098428b3e3c6eb599e96b3f060c748910a35d99c1",
+          "regions": 4,
+          "cache_hits": 4,
+          "translation_events": [
+            {
+              "pc": 4325376,
+              "words": [
+                "aa1f03e9",
+                "90000708",
+                "91000108",
+                "ca01012a",
+                "f829790a",
+                "91000529",
+                "f141013f",
+                "54ffff81"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 191556,
+              "lookup_or_compile_ns": 57148,
+              "load_and_symbols_ns": 123136,
+              "code_bytes": 1237,
+              "library_bytes": 6016,
+              "key": "47efb28c4f8e5313267122f66a5a7f59358b7441aa8b9e14683c2a8654523c7b"
+            },
+            {
+              "pc": 4325408,
+              "words": [
+                "b40001a0"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 47610,
+              "lookup_or_compile_ns": 35038,
+              "load_and_symbols_ns": 78139,
+              "code_bytes": 344,
+              "library_bytes": 5088,
+              "key": "ec840b9cc4df95d2eb87b7af88a444c18560f0bc845181f430a3a328df73d520"
+            },
+            {
+              "pc": 4325412,
+              "words": [
+                "aa1f03e9",
+                "ca01342a",
+                "f1000400",
+                "ca4a1d4a",
+                "ca0a4541",
+                "9240442a",
+                "f86a790b",
+                "8b090169",
+                "ca01012b",
+                "f82a790b",
+                "54fffee1"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 225156,
+              "lookup_or_compile_ns": 28264,
+              "load_and_symbols_ns": 65606,
+              "code_bytes": 1640,
+              "library_bytes": 6432,
+              "key": "49d80eec89275a7961ac0cfcb6486edd7e1bf6bbb3171b4319e5cd0128add107"
+            },
+            {
+              "pc": 4325456,
+              "words": [
+                "ca090021",
+                "aa0103e0",
+                "d65f03c0"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 133961,
+              "lookup_or_compile_ns": 87736,
+              "load_and_symbols_ns": 168334,
+              "code_bytes": 559,
+              "library_bytes": 5320,
+              "key": "5907ae84eeda5e20f1f046123f3405782c82a4eadeba60a67757da02a421920f"
+            }
+          ],
+          "process_wall_ns": 122258990
+        }
+      }
+    },
+    "sort-256": {
+      "region32-linked": {
+        "cold": {
+          "load_reset_run_ns": 162951240,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 99850491,
+            "host_resolutions": 5,
+            "elapsed_ns": 160081737
+          },
+          "output_sha256": "fcd6f1e01d7ed7aa9173ad9de7d03d9e3cee06299eee1685d023ef3a236b1c0e",
+          "regions": 5,
+          "cache_hits": 0,
+          "translation_events": [
+            {
+              "pc": 4325468,
+              "words": [
+                "52802008",
+                "f104001f",
+                "9a883008",
+                "b4000160",
+                "90000709",
+                "91000129",
+                "aa0803ea",
+                "ca01342b",
+                "f100054a",
+                "ca4b1d6b",
+                "ca0b4561",
+                "f9000121",
+                "91002129",
+                "54ffff41",
+                "f100081f",
+                "90000709",
+                "91000129",
+                "540002e3",
+                "aa1f03ea",
+                "5280002b",
+                "14000007"
+              ],
+              "cache_hit": false,
+              "code_write_checks": false,
+              "emission_ns": 394486,
+              "lookup_or_compile_ns": 31976785,
+              "load_and_symbols_ns": 151373,
+              "code_bytes": 5424,
+              "library_bytes": 10392,
+              "key": "59a6211f42bcef21f975b1ee37e5bcc2df6249d9aec71368f49adee2f5e75519"
+            },
+            {
+              "pc": 4325576,
+              "words": [
+                "f86b792c",
+                "aa0a03ed",
+                "8b0d0d2e",
+                "f94001cf",
+                "eb0c01ff",
+                "54fffea9",
+                "f86d792f",
+                "d10005ad",
+                "b10005bf",
+                "f90005cf",
+                "54ffff01",
+                "aa1f03ed",
+                "17ffffef"
+              ],
+              "cache_hit": false,
+              "code_write_checks": false,
+              "emission_ns": 303476,
+              "lookup_or_compile_ns": 31249033,
+              "load_and_symbols_ns": 131690,
+              "code_bytes": 4230,
+              "library_bytes": 9128,
+              "key": "b0b1d3aed31ffdf669cd6fde37ad26142d77410d3a02d6e7a956f904f461897b"
+            },
+            {
+              "pc": 4325556,
+              "words": [
+                "9100056b",
+                "9100054a",
+                "f82d792c",
+                "eb08017f",
+                "540001c0",
+                "f86b792c",
+                "aa0a03ed",
+                "8b0d0d2e",
+                "f94001cf",
+                "eb0c01ff",
+                "54fffea9",
+                "f86d792f",
+                "d10005ad",
+                "b10005bf",
+                "f90005cf",
+                "54ffff01",
+                "aa1f03ed",
+                "17ffffef"
+              ],
+              "cache_hit": false,
+              "code_write_checks": false,
+              "emission_ns": 350950,
+              "lookup_or_compile_ns": 31894301,
+              "load_and_symbols_ns": 126023,
+              "code_bytes": 5461,
+              "library_bytes": 10400,
+              "key": "54ab476177b7ee16d4fa75d1314b1108dcd45a15d0043e8aed9e4c68eab8cc71"
+            },
+            {
+              "pc": 4325552,
+              "words": [
+                "910005ad",
+                "9100056b",
+                "9100054a",
+                "f82d792c",
+                "eb08017f",
+                "540001c0",
+                "f86b792c",
+                "aa0a03ed",
+                "8b0d0d2e",
+                "f94001cf",
+                "eb0c01ff",
+                "54fffea9",
+                "f86d792f",
+                "d10005ad",
+                "b10005bf",
+                "f90005cf",
+                "54ffff01",
+                "aa1f03ed",
+                "17ffffef"
+              ],
+              "cache_hit": false,
+              "code_write_checks": false,
+              "emission_ns": 372444,
+              "lookup_or_compile_ns": 31508201,
+              "load_and_symbols_ns": 126990,
+              "code_bytes": 5636,
+              "library_bytes": 10592,
+              "key": "82dbaf74ad9703c0203ecfb9946522de6aef6f86aa666baf86798fd6c35d705a"
+            },
+            {
+              "pc": 4325628,
+              "words": [
+                "b4000120",
+                "aa1f03ea",
+                "aa1f03e0",
+                "f86a792b",
+                "8b0b014b",
+                "9100054a",
+                "eb0a011f",
+                "ca000160",
+                "54ffff61",
+                "d65f03c0"
+              ],
+              "cache_hit": false,
+              "code_write_checks": false,
+              "emission_ns": 226193,
+              "lookup_or_compile_ns": 30613958,
+              "load_and_symbols_ns": 123499,
+              "code_bytes": 3012,
+              "library_bytes": 7880,
+              "key": "460a1107690cac62b2d94aa295a0c8b5501e6287c5146f056084a0fbe009793f"
+            }
+          ],
+          "process_wall_ns": 203726933
+        },
+        "persistent": {
+          "load_reset_run_ns": 5201501,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 99850491,
+            "host_resolutions": 5,
+            "elapsed_ns": 2455560
+          },
+          "output_sha256": "fcd6f1e01d7ed7aa9173ad9de7d03d9e3cee06299eee1685d023ef3a236b1c0e",
+          "regions": 5,
+          "cache_hits": 5,
+          "translation_events": [
+            {
+              "pc": 4325468,
+              "words": [
+                "52802008",
+                "f104001f",
+                "9a883008",
+                "b4000160",
+                "90000709",
+                "91000129",
+                "aa0803ea",
+                "ca01342b",
+                "f100054a",
+                "ca4b1d6b",
+                "ca0b4561",
+                "f9000121",
+                "91002129",
+                "54ffff41",
+                "f100081f",
+                "90000709",
+                "91000129",
+                "540002e3",
+                "aa1f03ea",
+                "5280002b",
+                "14000007"
+              ],
+              "cache_hit": true,
+              "code_write_checks": false,
+              "emission_ns": 474037,
+              "lookup_or_compile_ns": 53002,
+              "load_and_symbols_ns": 116181,
+              "code_bytes": 5424,
+              "library_bytes": 10392,
+              "key": "59a6211f42bcef21f975b1ee37e5bcc2df6249d9aec71368f49adee2f5e75519"
+            },
+            {
+              "pc": 4325576,
+              "words": [
+                "f86b792c",
+                "aa0a03ed",
+                "8b0d0d2e",
+                "f94001cf",
+                "eb0c01ff",
+                "54fffea9",
+                "f86d792f",
+                "d10005ad",
+                "b10005bf",
+                "f90005cf",
+                "54ffff01",
+                "aa1f03ed",
+                "17ffffef"
+              ],
+              "cache_hit": true,
+              "code_write_checks": false,
+              "emission_ns": 258972,
+              "lookup_or_compile_ns": 31111,
+              "load_and_symbols_ns": 72737,
+              "code_bytes": 4230,
+              "library_bytes": 9128,
+              "key": "b0b1d3aed31ffdf669cd6fde37ad26142d77410d3a02d6e7a956f904f461897b"
+            },
+            {
+              "pc": 4325556,
+              "words": [
+                "9100056b",
+                "9100054a",
+                "f82d792c",
+                "eb08017f",
+                "540001c0",
+                "f86b792c",
+                "aa0a03ed",
+                "8b0d0d2e",
+                "f94001cf",
+                "eb0c01ff",
+                "54fffea9",
+                "f86d792f",
+                "d10005ad",
+                "b10005bf",
+                "f90005cf",
+                "54ffff01",
+                "aa1f03ed",
+                "17ffffef"
+              ],
+              "cache_hit": true,
+              "code_write_checks": false,
+              "emission_ns": 335938,
+              "lookup_or_compile_ns": 33079,
+              "load_and_symbols_ns": 73100,
+              "code_bytes": 5461,
+              "library_bytes": 10400,
+              "key": "54ab476177b7ee16d4fa75d1314b1108dcd45a15d0043e8aed9e4c68eab8cc71"
+            },
+            {
+              "pc": 4325552,
+              "words": [
+                "910005ad",
+                "9100056b",
+                "9100054a",
+                "f82d792c",
+                "eb08017f",
+                "540001c0",
+                "f86b792c",
+                "aa0a03ed",
+                "8b0d0d2e",
+                "f94001cf",
+                "eb0c01ff",
+                "54fffea9",
+                "f86d792f",
+                "d10005ad",
+                "b10005bf",
+                "f90005cf",
+                "54ffff01",
+                "aa1f03ed",
+                "17ffffef"
+              ],
+              "cache_hit": true,
+              "code_write_checks": false,
+              "emission_ns": 302932,
+              "lookup_or_compile_ns": 31599,
+              "load_and_symbols_ns": 67311,
+              "code_bytes": 5636,
+              "library_bytes": 10592,
+              "key": "82dbaf74ad9703c0203ecfb9946522de6aef6f86aa666baf86798fd6c35d705a"
+            },
+            {
+              "pc": 4325628,
+              "words": [
+                "b4000120",
+                "aa1f03ea",
+                "aa1f03e0",
+                "f86a792b",
+                "8b0b014b",
+                "9100054a",
+                "eb0a011f",
+                "ca000160",
+                "54ffff61",
+                "d65f03c0"
+              ],
+              "cache_hit": true,
+              "code_write_checks": false,
+              "emission_ns": 187892,
+              "lookup_or_compile_ns": 27309,
+              "load_and_symbols_ns": 68248,
+              "code_bytes": 3012,
+              "library_bytes": 7880,
+              "key": "460a1107690cac62b2d94aa295a0c8b5501e6287c5146f056084a0fbe009793f"
+            }
+          ],
+          "process_wall_ns": 45726932
+        }
+      },
+      "block32-linked": {
+        "cold": {
+          "load_reset_run_ns": 431000429,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 99850491,
+            "host_resolutions": 13,
+            "elapsed_ns": 427963383
+          },
+          "output_sha256": "fcd6f1e01d7ed7aa9173ad9de7d03d9e3cee06299eee1685d023ef3a236b1c0e",
+          "regions": 13,
+          "cache_hits": 0,
+          "translation_events": [
+            {
+              "pc": 4325468,
+              "words": [
+                "52802008",
+                "f104001f",
+                "9a883008",
+                "b4000160"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 128419,
+              "lookup_or_compile_ns": 30452823,
+              "load_and_symbols_ns": 154386,
+              "code_bytes": 696,
+              "library_bytes": 5456,
+              "key": "6628a6655eb1b38ee21cc3971662427f8ee43c5cba21a7924284c42e8abe7a20"
+            },
+            {
+              "pc": 4325484,
+              "words": [
+                "90000709",
+                "91000129",
+                "aa0803ea",
+                "ca01342b",
+                "f100054a",
+                "ca4b1d6b",
+                "ca0b4561",
+                "f9000121",
+                "91002129",
+                "54ffff41"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 162877,
+              "lookup_or_compile_ns": 29513826,
+              "load_and_symbols_ns": 132282,
+              "code_bytes": 1434,
+              "library_bytes": 6224,
+              "key": "925c7e19280792e2aa96ffdb49dd94dbc27f1dd624fefbe3210a76abd8ca47dc"
+            },
+            {
+              "pc": 4325524,
+              "words": [
+                "f100081f",
+                "90000709",
+                "91000129",
+                "540002e3"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 91096,
+              "lookup_or_compile_ns": 30053187,
+              "load_and_symbols_ns": 122886,
+              "code_bytes": 677,
+              "library_bytes": 5440,
+              "key": "cc3085493df47867877b9990e27d490ea6caf9402bbced2d07de2f77fd5363a9"
+            },
+            {
+              "pc": 4325540,
+              "words": [
+                "aa1f03ea",
+                "5280002b",
+                "14000007"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 75642,
+              "lookup_or_compile_ns": 32417503,
+              "load_and_symbols_ns": 148863,
+              "code_bytes": 549,
+              "library_bytes": 5312,
+              "key": "392629c0b17ff0e28c943a91e00d2aaa54e7c29fedf5f187f8d0e9af5a03847c"
+            },
+            {
+              "pc": 4325576,
+              "words": [
+                "f86b792c",
+                "aa0a03ed",
+                "8b0d0d2e",
+                "f94001cf",
+                "eb0c01ff",
+                "54fffea9"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 141025,
+              "lookup_or_compile_ns": 31442898,
+              "load_and_symbols_ns": 143628,
+              "code_bytes": 1082,
+              "library_bytes": 5856,
+              "key": "fc14d9e168da815d75af08dbb46b7f78f6c2df86a4e53fef442c1cb5541720f4"
+            },
+            {
+              "pc": 4325600,
+              "words": [
+                "f86d792f",
+                "d10005ad",
+                "b10005bf",
+                "f90005cf",
+                "54ffff01"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 132161,
+              "lookup_or_compile_ns": 31868729,
+              "load_and_symbols_ns": 132510,
+              "code_bytes": 1026,
+              "library_bytes": 5784,
+              "key": "3160f530e5270126b5042aac6aa7bf25e7d5c676e6f4def0d55ef57973cbd3c3"
+            },
+            {
+              "pc": 4325620,
+              "words": [
+                "aa1f03ed",
+                "17ffffef"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 79637,
+              "lookup_or_compile_ns": 32720763,
+              "load_and_symbols_ns": 132080,
+              "code_bytes": 437,
+              "library_bytes": 5200,
+              "key": "b2e932eae1633ba473a9d2caf3889e4b348c7559f7f201490a25fe26c017962a"
+            },
+            {
+              "pc": 4325556,
+              "words": [
+                "9100056b",
+                "9100054a",
+                "f82d792c",
+                "eb08017f",
+                "540001c0"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 109315,
+              "lookup_or_compile_ns": 33546459,
+              "load_and_symbols_ns": 145531,
+              "code_bytes": 962,
+              "library_bytes": 5720,
+              "key": "df4657627bd204ae263f6270abb2cab87435ba7261763b8d44ca4b04ac2321aa"
+            },
+            {
+              "pc": 4325584,
+              "words": [
+                "8b0d0d2e",
+                "f94001cf",
+                "eb0c01ff",
+                "54fffea9"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 113912,
+              "lookup_or_compile_ns": 35095340,
+              "load_and_symbols_ns": 129338,
+              "code_bytes": 809,
+              "library_bytes": 5568,
+              "key": "f280b77dfd5ec8e81daa3dd66347fa0e329e9eccdde81ae537df2ff706336691"
+            },
+            {
+              "pc": 4325552,
+              "words": [
+                "910005ad",
+                "9100056b",
+                "9100054a",
+                "f82d792c",
+                "eb08017f",
+                "540001c0"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 104609,
+              "lookup_or_compile_ns": 35052860,
+              "load_and_symbols_ns": 142167,
+              "code_bytes": 1051,
+              "library_bytes": 5824,
+              "key": "f76833983f5139beb2aa09178deae1912a35cd04e4a178b3b47b03991a7d78e1"
+            },
+            {
+              "pc": 4325628,
+              "words": [
+                "b4000120"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 70911,
+              "lookup_or_compile_ns": 34066219,
+              "load_and_symbols_ns": 130882,
+              "code_bytes": 344,
+              "library_bytes": 5088,
+              "key": "e62bd8fbd5b09c1984130459f1636bc52d3627a867e19f04f374acfa60c380f8"
+            },
+            {
+              "pc": 4325632,
+              "words": [
+                "aa1f03ea",
+                "aa1f03e0",
+                "f86a792b",
+                "8b0b014b",
+                "9100054a",
+                "eb0a011f",
+                "ca000160",
+                "54ffff61"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 120592,
+              "lookup_or_compile_ns": 33740593,
+              "load_and_symbols_ns": 145498,
+              "code_bytes": 1171,
+              "library_bytes": 5944,
+              "key": "b4434194111b3e164082baa2d535e8aa5010d8d0e34daee1a391d6871d154ec0"
+            },
+            {
+              "pc": 4325664,
+              "words": [
+                "d65f03c0"
+              ],
+              "cache_hit": false,
+              "code_write_checks": true,
+              "emission_ns": 65147,
+              "lookup_or_compile_ns": 33365872,
+              "load_and_symbols_ns": 141244,
+              "code_bytes": 340,
+              "library_bytes": 5080,
+              "key": "686ddc93cacb9c7dcfc91de94a35878e1105b9b117a6e45026ce23a6ea4db320"
+            }
+          ],
+          "process_wall_ns": 472098665
+        },
+        "persistent": {
+          "load_reset_run_ns": 5581469,
+          "result": {
+            "status": 0,
+            "pc": 4259840,
+            "budget_remaining": 99850491,
+            "host_resolutions": 13,
+            "elapsed_ns": 2712414
+          },
+          "output_sha256": "fcd6f1e01d7ed7aa9173ad9de7d03d9e3cee06299eee1685d023ef3a236b1c0e",
+          "regions": 13,
+          "cache_hits": 13,
+          "translation_events": [
+            {
+              "pc": 4325468,
+              "words": [
+                "52802008",
+                "f104001f",
+                "9a883008",
+                "b4000160"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 120864,
+              "lookup_or_compile_ns": 43211,
+              "load_and_symbols_ns": 105364,
+              "code_bytes": 696,
+              "library_bytes": 5456,
+              "key": "6628a6655eb1b38ee21cc3971662427f8ee43c5cba21a7924284c42e8abe7a20"
+            },
+            {
+              "pc": 4325484,
+              "words": [
+                "90000709",
+                "91000129",
+                "aa0803ea",
+                "ca01342b",
+                "f100054a",
+                "ca4b1d6b",
+                "ca0b4561",
+                "f9000121",
+                "91002129",
+                "54ffff41"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 116838,
+              "lookup_or_compile_ns": 28964,
+              "load_and_symbols_ns": 67515,
+              "code_bytes": 1434,
+              "library_bytes": 6224,
+              "key": "925c7e19280792e2aa96ffdb49dd94dbc27f1dd624fefbe3210a76abd8ca47dc"
+            },
+            {
+              "pc": 4325524,
+              "words": [
+                "f100081f",
+                "90000709",
+                "91000129",
+                "540002e3"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 58009,
+              "lookup_or_compile_ns": 27235,
+              "load_and_symbols_ns": 68930,
+              "code_bytes": 677,
+              "library_bytes": 5440,
+              "key": "cc3085493df47867877b9990e27d490ea6caf9402bbced2d07de2f77fd5363a9"
+            },
+            {
+              "pc": 4325540,
+              "words": [
+                "aa1f03ea",
+                "5280002b",
+                "14000007"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 58101,
+              "lookup_or_compile_ns": 25962,
+              "load_and_symbols_ns": 61048,
+              "code_bytes": 549,
+              "library_bytes": 5312,
+              "key": "392629c0b17ff0e28c943a91e00d2aaa54e7c29fedf5f187f8d0e9af5a03847c"
+            },
+            {
+              "pc": 4325576,
+              "words": [
+                "f86b792c",
+                "aa0a03ed",
+                "8b0d0d2e",
+                "f94001cf",
+                "eb0c01ff",
+                "54fffea9"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 80012,
+              "lookup_or_compile_ns": 24820,
+              "load_and_symbols_ns": 59680,
+              "code_bytes": 1082,
+              "library_bytes": 5856,
+              "key": "fc14d9e168da815d75af08dbb46b7f78f6c2df86a4e53fef442c1cb5541720f4"
+            },
+            {
+              "pc": 4325600,
+              "words": [
+                "f86d792f",
+                "d10005ad",
+                "b10005bf",
+                "f90005cf",
+                "54ffff01"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 69391,
+              "lookup_or_compile_ns": 24289,
+              "load_and_symbols_ns": 54222,
+              "code_bytes": 1026,
+              "library_bytes": 5784,
+              "key": "3160f530e5270126b5042aac6aa7bf25e7d5c676e6f4def0d55ef57973cbd3c3"
+            },
+            {
+              "pc": 4325620,
+              "words": [
+                "aa1f03ed",
+                "17ffffef"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 38188,
+              "lookup_or_compile_ns": 23379,
+              "load_and_symbols_ns": 55348,
+              "code_bytes": 437,
+              "library_bytes": 5200,
+              "key": "b2e932eae1633ba473a9d2caf3889e4b348c7559f7f201490a25fe26c017962a"
+            },
+            {
+              "pc": 4325556,
+              "words": [
+                "9100056b",
+                "9100054a",
+                "f82d792c",
+                "eb08017f",
+                "540001c0"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 63336,
+              "lookup_or_compile_ns": 24140,
+              "load_and_symbols_ns": 58493,
+              "code_bytes": 962,
+              "library_bytes": 5720,
+              "key": "df4657627bd204ae263f6270abb2cab87435ba7261763b8d44ca4b04ac2321aa"
+            },
+            {
+              "pc": 4325584,
+              "words": [
+                "8b0d0d2e",
+                "f94001cf",
+                "eb0c01ff",
+                "54fffea9"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 63602,
+              "lookup_or_compile_ns": 26102,
+              "load_and_symbols_ns": 56775,
+              "code_bytes": 809,
+              "library_bytes": 5568,
+              "key": "f280b77dfd5ec8e81daa3dd66347fa0e329e9eccdde81ae537df2ff706336691"
+            },
+            {
+              "pc": 4325552,
+              "words": [
+                "910005ad",
+                "9100056b",
+                "9100054a",
+                "f82d792c",
+                "eb08017f",
+                "540001c0"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 69580,
+              "lookup_or_compile_ns": 23594,
+              "load_and_symbols_ns": 53330,
+              "code_bytes": 1051,
+              "library_bytes": 5824,
+              "key": "f76833983f5139beb2aa09178deae1912a35cd04e4a178b3b47b03991a7d78e1"
+            },
+            {
+              "pc": 4325628,
+              "words": [
+                "b4000120"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 30318,
+              "lookup_or_compile_ns": 22561,
+              "load_and_symbols_ns": 57892,
+              "code_bytes": 344,
+              "library_bytes": 5088,
+              "key": "e62bd8fbd5b09c1984130459f1636bc52d3627a867e19f04f374acfa60c380f8"
+            },
+            {
+              "pc": 4325632,
+              "words": [
+                "aa1f03ea",
+                "aa1f03e0",
+                "f86a792b",
+                "8b0b014b",
+                "9100054a",
+                "eb0a011f",
+                "ca000160",
+                "54ffff61"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 86253,
+              "lookup_or_compile_ns": 24982,
+              "load_and_symbols_ns": 63963,
+              "code_bytes": 1171,
+              "library_bytes": 5944,
+              "key": "b4434194111b3e164082baa2d535e8aa5010d8d0e34daee1a391d6871d154ec0"
+            },
+            {
+              "pc": 4325664,
+              "words": [
+                "d65f03c0"
+              ],
+              "cache_hit": true,
+              "code_write_checks": true,
+              "emission_ns": 32517,
+              "lookup_or_compile_ns": 25897,
+              "load_and_symbols_ns": 57339,
+              "code_bytes": 340,
+              "library_bytes": 5080,
+              "key": "686ddc93cacb9c7dcfc91de94a35878e1105b9b117a6e45026ce23a6ea4db320"
+            }
+          ],
+          "process_wall_ns": 49534864
+        }
+      }
+    }
+  },
+  "sources": {
+    "tools/elf_startup.py": "7cf959b36d9aa95933e2781409d27f4575b78ed33c7a992ebc43f272577e6327"
+  }
+}

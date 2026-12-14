@@ -2,7 +2,7 @@
 
 **Scope:** System-level DBT, memory virtualization, floating-point translation and differential testing for x8TA.
 
-**Coverage:** Research reviewed through December 13, 2026; applicability and full-text findings.
+**Coverage:** Research reviewed through December 14, 2026; applicability, full-text findings and linked implementation experiments.
 
 ## Contents
 
@@ -10,6 +10,7 @@
 - [Paper collection](#paper-collection)
 - [Experiments suggested by the collection](#experiments-suggested-by-the-collection)
 - [Full-text findings](#full-text-findings)
+- [Recorded compiler adaptations](#recorded-compiler-adaptations)
 
 ## Review scope
 
@@ -57,8 +58,12 @@ The implementation supplements LLVM-generated arithmetic with software handling 
 
 The test generator derives representative encodings from constraints in ARM's ASL specification, including A64 as well as A32/Thumb. The execution harness compares architectural state, memory effects and signals under controlled initial conditions. Reported discrepancies include emulator bugs and behavior for which the architecture permits different outcomes. My differential-testing design therefore needs to classify these cases rather than count every difference as an implementation defect. This is the most immediately applicable methodology for Stage 1; full-system memory techniques become relevant at the system-execution gate.
 
-The four source PDFs were reviewed locally and are not redistributed in this repository. Their SHA-256 identities are recorded in [paper-sources.json](paper-sources.json). No x8TA code or baseline measurements changed during this review.
+The four source PDFs were reviewed locally and are not redistributed in this repository. Their SHA-256 identities are recorded in [paper-sources.json](paper-sources.json). Those December 13 full-text notes were a documentation review; the compiler experiments are recorded separately.
 
 ### Captive - TOCS 2020, sections 2.3.2–2.3.3
 
 The [Edinburgh author manuscript](https://www.pure.ed.ac.uk/ws/portalfiles/portal/138858871/A_Retargetable_System_Level_SPINK_DOA27022020_AFV.pdf) describes DAG specialization and a live-range allocator related to simplified graph coloring, with dead-instruction elimination. This differs from the 2016 linear-scan description. My current usage-ranked retention scheme is simpler; its [measured optimizations](../logs/optimization-evidence.md) are independent experiments, not a reproduction of Captive's compiler or SPEC results.
+
+## Recorded compiler adaptations
+
+My [ELF execution experiments](../logs/elf-execution-evidence.md) and [decision record](../x8TA/docs/adr/0006-elf-regions-and-guarded-specialization.md) map selected paper mechanisms to code and ablations. The records distinguish adaptation from reproduction, include independent correctness checks and retain cases where fewer instructions did not improve elapsed time. The experiments do not reproduce the papers' full-system environments or benchmark speedups.

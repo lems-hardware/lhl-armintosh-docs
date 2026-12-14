@@ -8,8 +8,8 @@ import instruction_oracle as oracle
 from collections import Counter
 
 
-def retained_registers(words):
-    """Choose up to five GPRs from instruction usage, independent of register IDs."""
+def retained_registers(words, extra=False):
+    """Choose retained GPRs from instruction usage, independent of register IDs."""
     uses = Counter()
     for w in words:
         rd, rn, rm = w & 31, (w >> 5) & 31, (w >> 16) & 31
@@ -26,9 +26,16 @@ def retained_registers(words):
             registers = [rd]
         if w & 0xfffffc1f in (0xd61f0000, 0xd63f0000, 0xd65f0000): registers.append(rn)
         if w & 0xfc000000 == 0x94000000 or w & 0xfffffc1f == 0xd63f0000: registers.append(30)
+        if w & 0x1f200000 == 0x0b000000: registers += [rn,rm,rd]
+        elif (w & 0x1f000000 == 0x0a000000 or w & 0x1f800000 == 0x12000000) and w & 0x7f200000 != 0x4a000000:
+            registers += [rn,rd]+([rm] if w & 0x1f000000 == 0x0a000000 else [])
+        elif w & 0x1f000000 == 0x10000000: registers.append(rd)
+        elif w & 0x7fe00c00 == 0x1a800000: registers += [rn,rm,rd]
+        elif w & 0x3f200c00 == 0x38200800: registers += [rn,rm,rd]
         uses.update(n for n in registers if n != 31)
     hosts = [("rbx", "ebx"), ("r12", "r12d"), ("r13", "r13d"),
              ("r14", "r14d"), ("r15", "r15d")]
+    if extra:hosts.append(('rbp','ebp'))
     chosen = sorted(uses, key=lambda n: (-uses[n], n))[:len(hosts)]
     return dict(zip(chosen, hosts))
 
@@ -44,17 +51,33 @@ def invariant_memory_base(words):
               or w & 0x7f200000 == 0x4a000000):
             written.add(rd)
         if w & 0xfc000000 == 0x94000000 or w & 0xfffffc1f == 0xd63f0000: written.add(30)
+        if (w & 0x1f200000 == 0x0b000000 or w & 0x1f000000 in (0x0a000000,0x12000000,0x10000000)
+            or w & 0x7fe00c00 == 0x1a800000):written.add(rd)
+        if w & 0x3f200c00 == 0x38200800 and ((w>>22)&3)<=1:
+            if rn!=31:bases[rn]+=1
+            if w&(1<<22):written.add(rd)
     choices = [n for n in bases if n not in written]
     return min(choices, key=lambda n: (-bases[n], n)) if choices else None
 
 
-def emit(words, *, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_budget=True, fast_addr=True, fuse_flags=True, lahf=False):
+def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_reg_flags=False, forward_loads=False, code_base=oracle.CODE, memory_base=oracle.DATA, memory_size=256, paged=False, track_code_writes=True, external=False, native_links=False, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_budget=True, fast_addr=True, fuse_flags=True, lahf=False):
     if not 1 <= len(words) <= 64 or any(not 0 <= w <= 0xffffffff for w in words):
         raise ValueError('program must contain 1..64 words')
     if dispatch not in ('linear', 'table'):
         raise ValueError('dispatch must be linear or table')
-    pinned = retained_registers(words) if cache else {}
+    if not 0 < memory_size <= 64*1024*1024 or not 0 <= memory_base < (1<<31) or not 0 <= code_base < (1<<31):
+        raise ValueError('unsupported memory/code layout')
+    if paged and (memory_base%4096 or memory_size%4096):
+        raise ValueError('paged execution requires aligned RAM')
+    meta=800+memory_size
+    permissions=meta+48
     address_base = invariant_memory_base(words) if fast_addr else None
+    pinned = retained_registers(words,extra=extra_gpr and address_base is None) if cache else {}
+    flag_image=native_flags and lazy and not lahf
+    load_counts=Counter(w&31 for w in words if (w&0x3f000000==0x39000000 or w&0x3f200c00==0x38200800)
+                        and ((w>>22)&3)==1 and w>>30==3 and (w&31)<30)
+    eligible=[n for n,count in load_counts.items() if count>=2]
+    forward_target=max(eligible,key=lambda n:(load_counts[n],-n)) if forward_loads and address_base is None and eligible else None
     preserved = list(pinned.values()) + ([('rbp','ebp')] if address_base is not None else [])
     def control(w):
         return (w & 0x7c000000 == 0x14000000 or w & 0xff000010 == 0x54000000
@@ -63,7 +86,7 @@ def emit(words, *, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=
     fused = set()
     if batch_budget and lazy and fuse_flags:
         fused = {i for i in range(1,len(words)) if words[i] & 0xff000010 == 0x54000000
-                 and words[i-1] & 0x1f800000 == 0x11000000 and words[i-1] & (1<<29)}
+                 and (words[i-1] & 0x1f800000 == 0x11000000 or (fuse_reg_flags and words[i-1] & 0x1f200000 == 0x0b000000)) and words[i-1] & (1<<29)}
     segment_lengths = []
     for i in range(len(words)):
         end = next((j for j in range(i,len(words)) if control(words[j])),len(words)-1)
@@ -74,27 +97,35 @@ def emit(words, *, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=
     if address_base is not None:
         out.append('push %rbp')
         source = '%'+pinned[address_base][0] if address_base in pinned else f'{8*address_base}(%rdi)'
-        out.extend([f'mov {source},%rbp',f'sub ${oracle.DATA},%rbp', 'lea 800(%rdi,%rbp),%r11'])
+        out.extend([f'mov {source},%rbp',f'sub ${memory_base},%rbp', 'lea 800(%rdi,%rbp),%r11'])
     if lazy: out.append('xor %ecx,%ecx')  # 0=materialized, 2=ADD, 3=SUB
+    if flag_image:
+        # Native-shaped initial NZCV image; ECX remains clean so an exit without
+        # a flag writer preserves the original record rather than canonicalizing.
+        out.extend(['mov 264(%rdi),%r8','shr $24,%r8','and $192,%r8d',
+                    'mov 264(%rdi),%r9','shr $29,%r9','and $1,%r9d','or %r9,%r8',
+                    'mov 264(%rdi),%r9','shr $17,%r9','and $2048,%r9d','or %r9,%r8'])
+    if forward_target is not None:out.append('mov $-1,%r11')
     out.append('mov 256(%rdi),%rax')
     out.append('.Ldispatch:')
     if dispatch == 'table':
-        out.extend(['mov %rax,%rdx', f'sub ${oracle.CODE},%rdx',
+        out.extend(['mov %rax,%rdx', f'sub ${code_base},%rdx',
                     f'cmp ${4*len(words)},%rdx', 'ja .Linvalid',
                     'test $3,%edx', 'jnz .Linvalid', 'shr $2,%rdx',
                     'lea .Ltargets(%rip),%rax', 'movslq (%rax,%rdx,4),%rdx',
                     'add %rdx,%rax', 'jmp *%rax'])
     else:
         for i in range(len(words)+1):
-            out += [f'cmp ${oracle.CODE+4*i},%rax', f'je .Li{i}']
+            out += [f'cmp ${code_base+4*i},%rax', f'je .Li{i}']
         out.append('jmp .Linvalid')
-    out += ['.Linvalid:', 'mov %rax,256(%rdi)', 'mov $4,%eax', 'jmp .Lreturn']
+    out += ['.Linvalid:', 'mov %rax,256(%rdi)', f'mov ${5 if external else 4},%eax', 'jmp .Lreturn']
     edges = set()
+    def edge_label(n):return f'.Ledge_m{-n}' if n<0 else f'.Ledge{n}'
     if batch_budget:
         for i,length in enumerate(segment_lengths):
             out.extend([f'.Li{i}:', f'cmp ${length},%rsi',f'jb .Lshort{i}',
                         f'sub ${length},%rsi',f'jmp .Lgeneric{i}' if i in fused else f'jmp .Lf{i}',f'.Lshort{i}:',
-                        f'movq ${oracle.CODE+4*i},256(%rdi)','jmp .Lfallback'])
+                        f'movq ${code_base+4*i},256(%rdi)','jmp .Lfallback'])
 
     def load(n, host='rax', sp=False):
         if n == 31 and not sp:
@@ -113,10 +144,13 @@ def emit(words, *, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=
     def target(i, value, bits):
         if value & (1 << (bits-1)): value -= 1 << bits
         n = i+value
-        if not 0 <= n <= len(words): raise ValueError('branch outside admitted code')
+        if not 0 <= n <= len(words):
+            if not external: raise ValueError('branch outside admitted code')
+            edges.add(n)
+            return edge_label(n)
         if link: return f'.Li{n}'
         edges.add(n)
-        return f'.Ledge{n}'
+        return edge_label(n)
 
     def flags(sub):
         if lazy:
@@ -140,7 +174,7 @@ def emit(words, *, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=
         fallback=f'.Lflags_fallback{serial}'
         done=f'.Lflags_done{serial}'
         if lazy and cond < 14:
-            out.extend(['test %ecx,%ecx', f'jz {fallback}'])
+            if not flag_image:out.extend(['test %ecx,%ecx', f'jz {fallback}'])
             pair=cond>>1
             if pair in (0,2,3):
                 if pair==3 and lahf:out.append('test $256,%ecx')
@@ -160,6 +194,8 @@ def emit(words, *, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=
                     if pair==6:out.extend(['mov %r8,%rax','shl $1,%rax','and $128,%eax','or %eax,%edx'])
                 out.append('test %edx,%edx');jump='jz'
             if cond&1:jump={'jnz':'jz','je':'jne','jz':'jnz'}[jump]
+            if flag_image:
+                out.append(f'{jump} {dest}');return
             out.extend([f'{jump} {dest}', f'jmp {done}', f'{fallback}:'])
         if cond >= 14:
             out.append(f'jmp {dest}'); return
@@ -183,7 +219,11 @@ def emit(words, *, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=
     for i,w in enumerate(words):
         sf=bool(w>>31); rd=w&31; rn=(w>>5)&31
         out.append(f'.Lf{i}:' if batch_budget else f'.Li{i}:')
-        if not exit_pc:out.append(f'movq ${oracle.CODE+4*i},256(%rdi)')
+        memory_op=(w&0x3f000000==0x39000000 or w&0x3f200c00==0x38200800) and ((w>>22)&3)<=1
+        cached_load=forward_target is not None and memory_op and bool(w&(1<<22)) and w>>30==3 and rd==forward_target
+        if forward_target is not None and ((memory_op and not w&(1<<22)) or (not control(w) and rd==forward_target and not cached_load)):
+            out.append('mov $-1,%r11')
+        if not exit_pc:out.append(f'movq ${code_base+4*i},256(%rdi)')
         if not batch_budget:out.extend(['sub $1,%rsi', f'jb .Lbudget{i}'])
         width='q' if sf else 'l'; a='%rax' if sf else '%eax'; d='%rdx' if sf else '%edx'
         mask=(1<<64)-1 if sf else (1<<32)-1
@@ -197,15 +237,33 @@ def emit(words, *, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=
             else: out.append(f'movabs ${(~imm if opc==0 else imm)&mask},%rax')
             if not sf: out.append('mov %eax,%eax')
             store(rd)
-        elif w & 0x1f800000 == 0x11000000:
+        elif w & 0x1f800000 == 0x11000000 or w & 0x1f200000 == 0x0b000000:
             sub=bool(w&(1<<30)); setflags=bool(w&(1<<29))
+            immediate=w & 0x1f800000 == 0x11000000
+            rm=(w>>16)&31
+            if select_ops and not sub and not setflags:
+                if immediate and rn in pinned and rd in pinned:
+                    imm=((w>>10)&4095) << (12 if w&(1<<22) else 0)
+                    out.append(f'lea {imm}(%{pinned[rn][0]}),%{pinned[rd][0 if sf else 1]}');continue
+                if not immediate and ((w>>22)&3)==0 and ((w>>10)&63)<=3 and rn in pinned and rm in pinned:
+                    destination='%'+pinned[rd][0 if sf else 1] if rd in pinned else a
+                    out.append(f'lea (%{pinned[rn][0]},%{pinned[rm][0]},{1<<((w>>10)&63)}),{destination}')
+                    if rd not in pinned:store(rd)
+                    continue
+            if select_ops and not immediate and not sub and ((w>>10)&63)==0 and rd==rm:rn,rm=rm,rn
             in_place=direct_alu and rd==rn and rd in pinned
-            if not in_place:load(rn,sp=True)
-            imm=((w>>10)&4095) << (12 if w&(1<<22) else 0)
+            if not in_place:load(rn,sp=immediate)
+            if immediate: operand='$'+str(((w>>10)&4095) << (12 if w&(1<<22) else 0))
+            else:
+                shift=(w>>10)&63;kind=(w>>22)&3
+                if kind==3 or (not sf and shift>=32):raise ValueError('reserved add shift')
+                load(rm,'rdx')
+                if shift:out.append(f'{["shl","shr","sar"][kind]}{width} ${shift},{d}')
+                operand=d
             result=('%'+pinned[rd][0 if sf else 1]) if in_place else a
-            out.append(f'{"sub" if sub else "add"}{width} ${imm},{result}')
+            out.append(f'{"sub" if sub else "add"}{width} {operand},{result}')
             # A MOV store preserves hardware flags; commit before LAHF can use AH.
-            if not in_place:store(rd,sp=not setflags)
+            if not in_place:store(rd,sp=immediate and not setflags)
             if setflags: flags(sub)
         elif w & 0x7f200000 == 0x4a000000:
             shift=(w>>10)&63
@@ -221,35 +279,94 @@ def emit(words, *, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=
             result=('%'+pinned[rd][0 if sf else 1]) if in_place else a
             out.append(f'xor{width} {d},{result}')
             if not in_place:store(rd)
-        elif w & 0x3f000000 == 0x39000000 and ((w>>22)&3)<=1:
+        elif w & 0x1f000000 in (0x0a000000,0x12000000):
+            immediate=w & 0x1f000000 == 0x12000000
+            opc=(w>>29)&3;setflags=opc==3
+            operation=['and','or','xor','and'][opc]
+            if select_ops and not immediate and opc==1 and rn==31 and not w&(1<<21) and ((w>>10)&63)==0:
+                rm=(w>>16)&31
+                if rd==31:continue
+                if rd in pinned and rm in pinned:
+                    if rd!=rm or not sf:out.append(f'mov %{pinned[rm][0 if sf else 1]},%{pinned[rd][0 if sf else 1]}')
+                else:
+                    load(rm)
+                    if not sf:out.append('mov %eax,%eax')
+                    store(rd)
+                continue
+            load(rn)
+            if immediate:
+                from a64_decode import logical_immediate
+                value=logical_immediate(w)
+                out.append(f'movabs ${value},%rdx')
+            else:
+                shift=(w>>10)&63
+                if (not sf and shift>=32) or w&(1<<21):raise ValueError('unsupported logical shift')
+                load((w>>16)&31,'rdx')
+                if shift:out.append(f'{["shl","shr","sar","ror"][(w>>22)&3]}{width} ${shift},{d}')
+            out.append(f'{operation}{width} {d},{a}')
+            store(rd,sp=immediate and not setflags)
+            if setflags:flags(False)
+        elif w & 0x1f000000 == 0x10000000:
+            value=((w>>5)&0x7ffff)<<2|((w>>29)&3)
+            if value&(1<<20):value-=1<<21
+            pc=code_base+4*i
+            value=((pc&~4095)+(value<<12)) if w>>31 else pc+value
+            out.append(f'movabs ${value & ((1<<64)-1)},%rax');store(rd)
+        elif w & 0x7fe00c00 == 0x1a800000:
+            branch_condition((w>>12)&15,f'.Lcsel{i}')
+            load((w>>16)&31);out.extend([f'jmp .Lcsel_done{i}',f'.Lcsel{i}:'])
+            load(rn);out.append(f'.Lcsel_done{i}:')
+            if not sf:out.append('mov %eax,%eax')
+            store(rd)
+        elif (w & 0x3f000000 == 0x39000000 or w & 0x3f200c00 == 0x38200800) and ((w>>22)&3)<=1:
             size=1<<(w>>30); offset=((w>>10)&4095)*size
             index = 'rdx'
-            if rn == address_base:
+            indexed=w & 0x3f200c00 == 0x38200800
+            if indexed:
+                option=(w>>13)&7
+                if option not in (2,3,6,7):raise ValueError('unsupported address extension')
+                load(rn,'rdx',sp=True);load((w>>16)&31,'r10')
+                if option==2:out.append('mov %r10d,%r10d')
+                elif option==6:out.append('movslq %r10d,%r10')
+                if w&(1<<12):out.append(f'shl ${w>>30},%r10')
+                out.extend(['add %r10,%rdx',f'sub ${memory_base},%rdx'])
+                offset=0
+            elif rn == address_base:
                 if offset:out.append(f'lea {offset}(%rbp),%rdx')
                 else:index='rbp'
             else:
                 load(rn,'rdx',sp=True)
                 if offset:out.append(f'add ${offset},%rdx')
-                out.append(f'sub ${oracle.DATA},%rdx')
-            out.extend([f'cmp ${256-size},%{index}',f'ja .Laddress{i}'])
-            operand = f'{offset}(%r11)' if rn == address_base else f'800(%rdi,%{index})'
+                out.append(f'sub ${memory_base},%rdx')
+            out.extend([f'cmp ${memory_size-size},%{index}',f'ja .Laddress{i}'])
+            if cached_load:out.extend([f'cmp %r11,%{index}',f'je .Lforwarded{i}'])
+            if paged:
+                # Validate both ends before an unaligned/cross-page store.
+                for displacement in (0,size-1):
+                    out.append(f'lea {displacement}(%{index}),%r9')
+                    out.extend(['shr $12,%r9',f'testb ${1 if w&(1<<22) else 2},{permissions}(%rdi,%r9)',f'jz .Laddress{i}'])
+            operand = f'{offset}(%r11)' if rn == address_base and not indexed else f'800(%rdi,%{index})'
             if w&(1<<22):
                 out.append({1:'movzbq',2:'movzwq',4:'movl',8:'movq'}[size]+f' {operand},'+('%eax' if size==4 else '%rax'))
                 store(rd)
             else:
                 load(rd)
                 out.append(f'mov{ {1:"b",2:"w",4:"l",8:"q"}[size]} '+{1:'%al',2:'%ax',4:'%eax',8:'%rax'}[size]+f',{operand}')
+            if cached_load:out.extend([f'mov %{index},%r11',f'.Lforwarded{i}:'])
+            if paged and track_code_writes and not w&(1<<22):
+                out.extend([f'mov %{index},%r9','shr $12,%r9',f'testb $4,{permissions}(%rdi,%r9)',f'jnz .Lcodewrite{i}',
+                            f'lea {size-1}(%{index}),%r9','shr $12,%r9',f'testb $4,{permissions}(%rdi,%r9)',f'jnz .Lcodewrite{i}'])
         elif w & 0x7c000000 == 0x14000000:
             if w & (1<<31):
-                if 30 in pinned: out.append(f'mov ${oracle.CODE+4*(i+1)},%{pinned[30][0]}')
-                else: out.append(f'movq ${oracle.CODE+4*(i+1)},240(%rdi)')
+                if 30 in pinned: out.append(f'mov ${code_base+4*(i+1)},%{pinned[30][0]}')
+                else: out.append(f'movq ${code_base+4*(i+1)},240(%rdi)')
             out.append('jmp '+target(i,w&0x3ffffff,26))
         elif w & 0xfffffc1f in (0xd61f0000, 0xd63f0000, 0xd65f0000):
             # Read the target before BLR writes LR, including BLR X30.
             load(rn)
             if w & 0xfffffc1f == 0xd63f0000:
-                if 30 in pinned: out.append(f'mov ${oracle.CODE+4*(i+1)},%{pinned[30][0]}')
-                else: out.append(f'movq ${oracle.CODE+4*(i+1)},240(%rdi)')
+                if 30 in pinned: out.append(f'mov ${code_base+4*(i+1)},%{pinned[30][0]}')
+                else: out.append(f'movq ${code_base+4*(i+1)},240(%rdi)')
             out.append('jmp .Ldispatch')
         elif w & 0xff000010 == 0x54000000:
             if i in fused:
@@ -272,13 +389,21 @@ def emit(words, *, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=
             if batch_budget:out.append(f'jmp .Li{i+1}')
         else:
             raise ValueError(f'unsupported instruction {w:08x}')
-    out.extend([f'.Li{len(words)}:', f'movq ${oracle.CODE+4*len(words)},256(%rdi)', 'xor %eax,%eax','jmp .Lreturn'])
+    out.extend([f'.Li{len(words)}:', f'movq ${code_base+4*len(words)},256(%rdi)', 'xor %eax,%eax','jmp .Lreturn'])
     for n in sorted(edges):
-        out.extend([f'.Ledge{n}:', f'mov ${oracle.CODE+4*n},%rax', 'jmp .Ldispatch'])
+        out.extend([edge_label(n)+':', f'mov ${code_base+4*n},%rax', 'jmp .Linvalid' if not 0 <= n <= len(words) else 'jmp .Ldispatch'])
+    if paged and track_code_writes:
+        for i,w in enumerate(words):
+            if (w & 0x3f000000 == 0x39000000 or w & 0x3f200c00 == 0x38200800) and ((w>>22)&3)==0:
+                out.extend([f'.Lcodewrite{i}:']+([f'add ${segment_lengths[i]-1},%rsi'] if batch_budget and segment_lengths[i]>1 else [])+[f'lea {memory_base}(%rdx),%r9',f'mov %r9,{meta+32}(%rdi)',
+                            f'movq ${1<<(w>>30)},{meta+40}(%rdi)',f'movq ${code_base+4*(i+1)},256(%rdi)', 'mov $6,%eax','jmp .Lreturn'])
     for i in range(len(words)):
         for label,status in [('address',2),('budget',3)]:
             out.append(f'.L{label}{i}:')
-            if exit_pc:out.append(f'movq ${oracle.CODE+4*i},256(%rdi)')
+            if exit_pc:out.append(f'movq ${code_base+4*i},256(%rdi)')
+            if external:out.append(f'add ${segment_lengths[i] if batch_budget else 1},%rsi')
+            if paged and label=='address':
+                out.extend([f'lea {memory_base}(%rdx),%r9',f'mov %r9,{meta+32}(%rdi)',f'movq $0,{meta+40}(%rdi)'])
             out.extend([f'mov ${status},%eax','jmp .Lreturn'])
     if batch_budget:out.extend(['.Lfallback:','mov $1,%r11d','jmp .Lsettle'])
     out.append('.Lreturn:')
@@ -294,12 +419,19 @@ def emit(words, *, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=
         out.extend(['mov %r9,264(%rdi)','.Lsettled:'])
     for host,_ in reversed(preserved):out.append(f'pop %{host}')
     if batch_budget:out.extend(['test %r11d,%r11d','jnz execute_precise'])
+    if external:
+        out.append(f'mov %rsi,{meta}(%rdi)')
+    if native_links:
+        out.extend(['cmp $0,%eax','je .Lchain','cmp $5,%eax','jne .Lchain_return','.Lchain:',
+                    'mov 256(%rdi),%r9',f'sub {meta+8}(%rdi),%r9',
+                    'test $3,%r9d','jnz .Lchain_return','shr $2,%r9',f'cmp {meta+16}(%rdi),%r9','jae .Lchain_return',
+                    f'mov {meta+24}(%rdi),%r10','mov (%r10,%r9,8),%r10','test %r10,%r10','jz .Lchain_return','jmp *%r10','.Lchain_return:'])
     out.extend(['ret','.size execute,.-execute','.section .note.GNU-stack,"",@progbits'])
     if dispatch == 'table':
         out.extend(['.section .rodata', '.p2align 2', '.Ltargets:'])
         out.extend(f'.long .Li{i}-.Ltargets' for i in range(len(words)+1))
     assembly = '\n'.join(out)+'\n'
     if batch_budget:
-        precise = emit(words,link=link,dispatch=dispatch,cache=cache,lazy=lazy,exit_pc=exit_pc,direct_alu=direct_alu,fast_addr=fast_addr,lahf=lahf,batch_budget=False,fuse_flags=False)
+        precise = emit(words,native_flags=native_flags,select_ops=select_ops,extra_gpr=extra_gpr,fuse_reg_flags=fuse_reg_flags,forward_loads=forward_loads,code_base=code_base,memory_base=memory_base,memory_size=memory_size,paged=paged,track_code_writes=track_code_writes,external=external,native_links=native_links,link=link,dispatch=dispatch,cache=cache,lazy=lazy,exit_pc=exit_pc,direct_alu=direct_alu,fast_addr=fast_addr,lahf=lahf,batch_budget=False,fuse_flags=False)
         assembly += '.hidden execute_precise\n' + precise.replace('execute','execute_precise').replace('.L','.LP')
     return assembly

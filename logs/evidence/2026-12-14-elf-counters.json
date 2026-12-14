@@ -1,0 +1,2711 @@
+{
+  "schema": 1,
+  "scope": "Current thread, user-only native translation and native cache-slot chaining; host kernel/hypervisor, Python, compilation and reset excluded",
+  "qualification_sha256": "35428ede80b19fd00013a4a6062b7035ba758d6df4da2c9e50d85ff08f2d59e2",
+  "repeats": 5,
+  "cases": {
+    "checksum-256b": {
+      "region32-base": [
+        {
+          "cycles": {
+            "count": 201708709,
+            "enabled_ns": 47088762,
+            "running_ns": 47088762
+          },
+          "instructions": {
+            "count": 1420001230,
+            "enabled_ns": 47088762,
+            "running_ns": 47088762
+          },
+          "branches": {
+            "count": 200000274,
+            "enabled_ns": 47088762,
+            "running_ns": 47088762
+          },
+          "branch_misses": {
+            "count": 27,
+            "enabled_ns": 47088762,
+            "running_ns": 47088762
+          }
+        },
+        {
+          "cycles": {
+            "count": 200487621,
+            "enabled_ns": 49408503,
+            "running_ns": 49408503
+          },
+          "instructions": {
+            "count": 1420001233,
+            "enabled_ns": 49408503,
+            "running_ns": 49408503
+          },
+          "branches": {
+            "count": 200000277,
+            "enabled_ns": 49408503,
+            "running_ns": 49408503
+          },
+          "branch_misses": {
+            "count": 22,
+            "enabled_ns": 49408503,
+            "running_ns": 49408503
+          }
+        },
+        {
+          "cycles": {
+            "count": 200781001,
+            "enabled_ns": 47810679,
+            "running_ns": 47810679
+          },
+          "instructions": {
+            "count": 1420001231,
+            "enabled_ns": 47810679,
+            "running_ns": 47810679
+          },
+          "branches": {
+            "count": 200000275,
+            "enabled_ns": 47810679,
+            "running_ns": 47810679
+          },
+          "branch_misses": {
+            "count": 19,
+            "enabled_ns": 47810679,
+            "running_ns": 47810679
+          }
+        },
+        {
+          "cycles": {
+            "count": 200483312,
+            "enabled_ns": 48299192,
+            "running_ns": 48299192
+          },
+          "instructions": {
+            "count": 1420001228,
+            "enabled_ns": 48299192,
+            "running_ns": 48299192
+          },
+          "branches": {
+            "count": 200000272,
+            "enabled_ns": 48299192,
+            "running_ns": 48299192
+          },
+          "branch_misses": {
+            "count": 15,
+            "enabled_ns": 48299192,
+            "running_ns": 48299192
+          }
+        },
+        {
+          "cycles": {
+            "count": 200534784,
+            "enabled_ns": 49533816,
+            "running_ns": 49533816
+          },
+          "instructions": {
+            "count": 1420001231,
+            "enabled_ns": 49533816,
+            "running_ns": 49533816
+          },
+          "branches": {
+            "count": 200000275,
+            "enabled_ns": 49533816,
+            "running_ns": 49533816
+          },
+          "branch_misses": {
+            "count": 18,
+            "enabled_ns": 49533816,
+            "running_ns": 49533816
+          }
+        }
+      ],
+      "region32-linked": [
+        {
+          "cycles": {
+            "count": 208414441,
+            "enabled_ns": 49760587,
+            "running_ns": 49760587
+          },
+          "instructions": {
+            "count": 1340001243,
+            "enabled_ns": 49760587,
+            "running_ns": 49760587
+          },
+          "branches": {
+            "count": 180000279,
+            "enabled_ns": 49760587,
+            "running_ns": 49760587
+          },
+          "branch_misses": {
+            "count": 25,
+            "enabled_ns": 49760587,
+            "running_ns": 49760587
+          }
+        },
+        {
+          "cycles": {
+            "count": 208437271,
+            "enabled_ns": 48991819,
+            "running_ns": 48991819
+          },
+          "instructions": {
+            "count": 1340001237,
+            "enabled_ns": 48991819,
+            "running_ns": 48991819
+          },
+          "branches": {
+            "count": 180000273,
+            "enabled_ns": 48991819,
+            "running_ns": 48991819
+          },
+          "branch_misses": {
+            "count": 10,
+            "enabled_ns": 48991819,
+            "running_ns": 48991819
+          }
+        },
+        {
+          "cycles": {
+            "count": 208386703,
+            "enabled_ns": 47334102,
+            "running_ns": 47334102
+          },
+          "instructions": {
+            "count": 1340001235,
+            "enabled_ns": 47334102,
+            "running_ns": 47334102
+          },
+          "branches": {
+            "count": 180000271,
+            "enabled_ns": 47334102,
+            "running_ns": 47334102
+          },
+          "branch_misses": {
+            "count": 10,
+            "enabled_ns": 47334102,
+            "running_ns": 47334102
+          }
+        },
+        {
+          "cycles": {
+            "count": 209317488,
+            "enabled_ns": 47337616,
+            "running_ns": 47337616
+          },
+          "instructions": {
+            "count": 1340001239,
+            "enabled_ns": 47337616,
+            "running_ns": 47337616
+          },
+          "branches": {
+            "count": 180000275,
+            "enabled_ns": 47337616,
+            "running_ns": 47337616
+          },
+          "branch_misses": {
+            "count": 10,
+            "enabled_ns": 47337616,
+            "running_ns": 47337616
+          }
+        },
+        {
+          "cycles": {
+            "count": 208358333,
+            "enabled_ns": 47891596,
+            "running_ns": 47891596
+          },
+          "instructions": {
+            "count": 1340001239,
+            "enabled_ns": 47891596,
+            "running_ns": 47891596
+          },
+          "branches": {
+            "count": 180000275,
+            "enabled_ns": 47891596,
+            "running_ns": 47891596
+          },
+          "branch_misses": {
+            "count": 7,
+            "enabled_ns": 47891596,
+            "running_ns": 47891596
+          }
+        }
+      ],
+      "region32-no-native-flags": [
+        {
+          "cycles": {
+            "count": 219833535,
+            "enabled_ns": 50838592,
+            "running_ns": 50838592
+          },
+          "instructions": {
+            "count": 1380001231,
+            "enabled_ns": 50838592,
+            "running_ns": 50838592
+          },
+          "branches": {
+            "count": 200000278,
+            "enabled_ns": 50838592,
+            "running_ns": 50838592
+          },
+          "branch_misses": {
+            "count": 24,
+            "enabled_ns": 50838592,
+            "running_ns": 50838592
+          }
+        },
+        {
+          "cycles": {
+            "count": 219774807,
+            "enabled_ns": 51557724,
+            "running_ns": 51557724
+          },
+          "instructions": {
+            "count": 1380001229,
+            "enabled_ns": 51557724,
+            "running_ns": 51557724
+          },
+          "branches": {
+            "count": 200000276,
+            "enabled_ns": 51557724,
+            "running_ns": 51557724
+          },
+          "branch_misses": {
+            "count": 16,
+            "enabled_ns": 51557724,
+            "running_ns": 51557724
+          }
+        },
+        {
+          "cycles": {
+            "count": 219851190,
+            "enabled_ns": 51263865,
+            "running_ns": 51263865
+          },
+          "instructions": {
+            "count": 1380001234,
+            "enabled_ns": 51263865,
+            "running_ns": 51263865
+          },
+          "branches": {
+            "count": 200000281,
+            "enabled_ns": 51263865,
+            "running_ns": 51263865
+          },
+          "branch_misses": {
+            "count": 10,
+            "enabled_ns": 51263865,
+            "running_ns": 51263865
+          }
+        },
+        {
+          "cycles": {
+            "count": 219731235,
+            "enabled_ns": 50063544,
+            "running_ns": 50063544
+          },
+          "instructions": {
+            "count": 1380001230,
+            "enabled_ns": 50063544,
+            "running_ns": 50063544
+          },
+          "branches": {
+            "count": 200000277,
+            "enabled_ns": 50063544,
+            "running_ns": 50063544
+          },
+          "branch_misses": {
+            "count": 19,
+            "enabled_ns": 50063544,
+            "running_ns": 50063544
+          }
+        },
+        {
+          "cycles": {
+            "count": 219753250,
+            "enabled_ns": 49727467,
+            "running_ns": 49727467
+          },
+          "instructions": {
+            "count": 1380001230,
+            "enabled_ns": 49727467,
+            "running_ns": 49727467
+          },
+          "branches": {
+            "count": 200000277,
+            "enabled_ns": 49727467,
+            "running_ns": 49727467
+          },
+          "branch_misses": {
+            "count": 9,
+            "enabled_ns": 49727467,
+            "running_ns": 49727467
+          }
+        }
+      ],
+      "region32-no-forwarding": [
+        {
+          "cycles": {
+            "count": 208414555,
+            "enabled_ns": 48183175,
+            "running_ns": 48183175
+          },
+          "instructions": {
+            "count": 1340001241,
+            "enabled_ns": 48183175,
+            "running_ns": 48183175
+          },
+          "branches": {
+            "count": 180000277,
+            "enabled_ns": 48183175,
+            "running_ns": 48183175
+          },
+          "branch_misses": {
+            "count": 17,
+            "enabled_ns": 48183175,
+            "running_ns": 48183175
+          }
+        },
+        {
+          "cycles": {
+            "count": 208464128,
+            "enabled_ns": 47831416,
+            "running_ns": 47831416
+          },
+          "instructions": {
+            "count": 1340001237,
+            "enabled_ns": 47831416,
+            "running_ns": 47831416
+          },
+          "branches": {
+            "count": 180000273,
+            "enabled_ns": 47831416,
+            "running_ns": 47831416
+          },
+          "branch_misses": {
+            "count": 26,
+            "enabled_ns": 47831416,
+            "running_ns": 47831416
+          }
+        },
+        {
+          "cycles": {
+            "count": 208382403,
+            "enabled_ns": 47854820,
+            "running_ns": 47854820
+          },
+          "instructions": {
+            "count": 1340001237,
+            "enabled_ns": 47854820,
+            "running_ns": 47854820
+          },
+          "branches": {
+            "count": 180000273,
+            "enabled_ns": 47854820,
+            "running_ns": 47854820
+          },
+          "branch_misses": {
+            "count": 16,
+            "enabled_ns": 47854820,
+            "running_ns": 47854820
+          }
+        },
+        {
+          "cycles": {
+            "count": 208508707,
+            "enabled_ns": 48723321,
+            "running_ns": 48723321
+          },
+          "instructions": {
+            "count": 1340001238,
+            "enabled_ns": 48723321,
+            "running_ns": 48723321
+          },
+          "branches": {
+            "count": 180000274,
+            "enabled_ns": 48723321,
+            "running_ns": 48723321
+          },
+          "branch_misses": {
+            "count": 22,
+            "enabled_ns": 48723321,
+            "running_ns": 48723321
+          }
+        },
+        {
+          "cycles": {
+            "count": 208393763,
+            "enabled_ns": 50463271,
+            "running_ns": 50463271
+          },
+          "instructions": {
+            "count": 1340001239,
+            "enabled_ns": 50463271,
+            "running_ns": 50463271
+          },
+          "branches": {
+            "count": 180000275,
+            "enabled_ns": 50463271,
+            "running_ns": 50463271
+          },
+          "branch_misses": {
+            "count": 22,
+            "enabled_ns": 50463271,
+            "running_ns": 50463271
+          }
+        }
+      ],
+      "region32-five-gprs": [
+        {
+          "cycles": {
+            "count": 206256032,
+            "enabled_ns": 50773534,
+            "running_ns": 50773534
+          },
+          "instructions": {
+            "count": 1340001237,
+            "enabled_ns": 50773534,
+            "running_ns": 50773534
+          },
+          "branches": {
+            "count": 180000277,
+            "enabled_ns": 50773534,
+            "running_ns": 50773534
+          },
+          "branch_misses": {
+            "count": 41,
+            "enabled_ns": 50773534,
+            "running_ns": 50773534
+          }
+        },
+        {
+          "cycles": {
+            "count": 206425578,
+            "enabled_ns": 48764841,
+            "running_ns": 48764841
+          },
+          "instructions": {
+            "count": 1340001234,
+            "enabled_ns": 48764841,
+            "running_ns": 48764841
+          },
+          "branches": {
+            "count": 180000274,
+            "enabled_ns": 48764841,
+            "running_ns": 48764841
+          },
+          "branch_misses": {
+            "count": 99,
+            "enabled_ns": 48764841,
+            "running_ns": 48764841
+          }
+        },
+        {
+          "cycles": {
+            "count": 206283831,
+            "enabled_ns": 49457179,
+            "running_ns": 49457179
+          },
+          "instructions": {
+            "count": 1340001235,
+            "enabled_ns": 49457179,
+            "running_ns": 49457179
+          },
+          "branches": {
+            "count": 180000275,
+            "enabled_ns": 49457179,
+            "running_ns": 49457179
+          },
+          "branch_misses": {
+            "count": 22,
+            "enabled_ns": 49457179,
+            "running_ns": 49457179
+          }
+        },
+        {
+          "cycles": {
+            "count": 206181687,
+            "enabled_ns": 47308145,
+            "running_ns": 47308145
+          },
+          "instructions": {
+            "count": 1340001233,
+            "enabled_ns": 47308145,
+            "running_ns": 47308145
+          },
+          "branches": {
+            "count": 180000273,
+            "enabled_ns": 47308145,
+            "running_ns": 47308145
+          },
+          "branch_misses": {
+            "count": 18,
+            "enabled_ns": 47308145,
+            "running_ns": 47308145
+          }
+        },
+        {
+          "cycles": {
+            "count": 206277208,
+            "enabled_ns": 47004828,
+            "running_ns": 47004828
+          },
+          "instructions": {
+            "count": 1340001237,
+            "enabled_ns": 47004828,
+            "running_ns": 47004828
+          },
+          "branches": {
+            "count": 180000277,
+            "enabled_ns": 47004828,
+            "running_ns": 47004828
+          },
+          "branch_misses": {
+            "count": 22,
+            "enabled_ns": 47004828,
+            "running_ns": 47004828
+          }
+        }
+      ],
+      "block32-linked": [
+        {
+          "cycles": {
+            "count": 270949890,
+            "enabled_ns": 62038270,
+            "running_ns": 62038270
+          },
+          "instructions": {
+            "count": 1900001948,
+            "enabled_ns": 62038270,
+            "running_ns": 62038270
+          },
+          "branches": {
+            "count": 400000510,
+            "enabled_ns": 62038270,
+            "running_ns": 62038270
+          },
+          "branch_misses": {
+            "count": 57,
+            "enabled_ns": 62038270,
+            "running_ns": 62038270
+          }
+        },
+        {
+          "cycles": {
+            "count": 270929191,
+            "enabled_ns": 61885242,
+            "running_ns": 61885242
+          },
+          "instructions": {
+            "count": 1900001954,
+            "enabled_ns": 61885242,
+            "running_ns": 61885242
+          },
+          "branches": {
+            "count": 400000516,
+            "enabled_ns": 61885242,
+            "running_ns": 61885242
+          },
+          "branch_misses": {
+            "count": 44,
+            "enabled_ns": 61885242,
+            "running_ns": 61885242
+          }
+        },
+        {
+          "cycles": {
+            "count": 268986605,
+            "enabled_ns": 61864043,
+            "running_ns": 61864043
+          },
+          "instructions": {
+            "count": 1900001952,
+            "enabled_ns": 61864043,
+            "running_ns": 61864043
+          },
+          "branches": {
+            "count": 400000514,
+            "enabled_ns": 61864043,
+            "running_ns": 61864043
+          },
+          "branch_misses": {
+            "count": 52,
+            "enabled_ns": 61864043,
+            "running_ns": 61864043
+          }
+        },
+        {
+          "cycles": {
+            "count": 268902331,
+            "enabled_ns": 61927026,
+            "running_ns": 61927026
+          },
+          "instructions": {
+            "count": 1900001952,
+            "enabled_ns": 61927026,
+            "running_ns": 61927026
+          },
+          "branches": {
+            "count": 400000514,
+            "enabled_ns": 61927026,
+            "running_ns": 61927026
+          },
+          "branch_misses": {
+            "count": 41,
+            "enabled_ns": 61927026,
+            "running_ns": 61927026
+          }
+        },
+        {
+          "cycles": {
+            "count": 272334278,
+            "enabled_ns": 61947449,
+            "running_ns": 61947449
+          },
+          "instructions": {
+            "count": 1900001951,
+            "enabled_ns": 61947449,
+            "running_ns": 61947449
+          },
+          "branches": {
+            "count": 400000513,
+            "enabled_ns": 61947449,
+            "running_ns": 61947449
+          },
+          "branch_misses": {
+            "count": 33,
+            "enabled_ns": 61947449,
+            "running_ns": 61947449
+          }
+        }
+      ]
+    },
+    "checksum-64k": {
+      "region32-base": [
+        {
+          "cycles": {
+            "count": 206597208,
+            "enabled_ns": 48591457,
+            "running_ns": 48591457
+          },
+          "instructions": {
+            "count": 1420262351,
+            "enabled_ns": 48591457,
+            "running_ns": 48591457
+          },
+          "branches": {
+            "count": 200049235,
+            "enabled_ns": 48591457,
+            "running_ns": 48591457
+          },
+          "branch_misses": {
+            "count": 17,
+            "enabled_ns": 48591457,
+            "running_ns": 48591457
+          }
+        },
+        {
+          "cycles": {
+            "count": 207094527,
+            "enabled_ns": 48398819,
+            "running_ns": 48398819
+          },
+          "instructions": {
+            "count": 1420262358,
+            "enabled_ns": 48398819,
+            "running_ns": 48398819
+          },
+          "branches": {
+            "count": 200049242,
+            "enabled_ns": 48398819,
+            "running_ns": 48398819
+          },
+          "branch_misses": {
+            "count": 20,
+            "enabled_ns": 48398819,
+            "running_ns": 48398819
+          }
+        },
+        {
+          "cycles": {
+            "count": 206517955,
+            "enabled_ns": 50454719,
+            "running_ns": 50454719
+          },
+          "instructions": {
+            "count": 1420262353,
+            "enabled_ns": 50454719,
+            "running_ns": 50454719
+          },
+          "branches": {
+            "count": 200049237,
+            "enabled_ns": 50454719,
+            "running_ns": 50454719
+          },
+          "branch_misses": {
+            "count": 14,
+            "enabled_ns": 50454719,
+            "running_ns": 50454719
+          }
+        },
+        {
+          "cycles": {
+            "count": 206681157,
+            "enabled_ns": 49692595,
+            "running_ns": 49692595
+          },
+          "instructions": {
+            "count": 1420262351,
+            "enabled_ns": 49692595,
+            "running_ns": 49692595
+          },
+          "branches": {
+            "count": 200049235,
+            "enabled_ns": 49692595,
+            "running_ns": 49692595
+          },
+          "branch_misses": {
+            "count": 19,
+            "enabled_ns": 49692595,
+            "running_ns": 49692595
+          }
+        },
+        {
+          "cycles": {
+            "count": 206921742,
+            "enabled_ns": 52391934,
+            "running_ns": 52391934
+          },
+          "instructions": {
+            "count": 1420262358,
+            "enabled_ns": 52391934,
+            "running_ns": 52391934
+          },
+          "branches": {
+            "count": 200049242,
+            "enabled_ns": 52391934,
+            "running_ns": 52391934
+          },
+          "branch_misses": {
+            "count": 10,
+            "enabled_ns": 52391934,
+            "running_ns": 52391934
+          }
+        }
+      ],
+      "region32-linked": [
+        {
+          "cycles": {
+            "count": 213037009,
+            "enabled_ns": 50269119,
+            "running_ns": 50269119
+          },
+          "instructions": {
+            "count": 1340262359,
+            "enabled_ns": 50269119,
+            "running_ns": 50269119
+          },
+          "branches": {
+            "count": 180049235,
+            "enabled_ns": 50269119,
+            "running_ns": 50269119
+          },
+          "branch_misses": {
+            "count": 26,
+            "enabled_ns": 50269119,
+            "running_ns": 50269119
+          }
+        },
+        {
+          "cycles": {
+            "count": 213078678,
+            "enabled_ns": 50199792,
+            "running_ns": 50199792
+          },
+          "instructions": {
+            "count": 1340262359,
+            "enabled_ns": 50199792,
+            "running_ns": 50199792
+          },
+          "branches": {
+            "count": 180049235,
+            "enabled_ns": 50199792,
+            "running_ns": 50199792
+          },
+          "branch_misses": {
+            "count": 13,
+            "enabled_ns": 50199792,
+            "running_ns": 50199792
+          }
+        },
+        {
+          "cycles": {
+            "count": 213039861,
+            "enabled_ns": 49712043,
+            "running_ns": 49712043
+          },
+          "instructions": {
+            "count": 1340262360,
+            "enabled_ns": 49712043,
+            "running_ns": 49712043
+          },
+          "branches": {
+            "count": 180049236,
+            "enabled_ns": 49712043,
+            "running_ns": 49712043
+          },
+          "branch_misses": {
+            "count": 15,
+            "enabled_ns": 49712043,
+            "running_ns": 49712043
+          }
+        },
+        {
+          "cycles": {
+            "count": 213095521,
+            "enabled_ns": 49275509,
+            "running_ns": 49275509
+          },
+          "instructions": {
+            "count": 1340262359,
+            "enabled_ns": 49275509,
+            "running_ns": 49275509
+          },
+          "branches": {
+            "count": 180049235,
+            "enabled_ns": 49275509,
+            "running_ns": 49275509
+          },
+          "branch_misses": {
+            "count": 13,
+            "enabled_ns": 49275509,
+            "running_ns": 49275509
+          }
+        },
+        {
+          "cycles": {
+            "count": 213091469,
+            "enabled_ns": 48335121,
+            "running_ns": 48335121
+          },
+          "instructions": {
+            "count": 1340262360,
+            "enabled_ns": 48335121,
+            "running_ns": 48335121
+          },
+          "branches": {
+            "count": 180049236,
+            "enabled_ns": 48335121,
+            "running_ns": 48335121
+          },
+          "branch_misses": {
+            "count": 9,
+            "enabled_ns": 48335121,
+            "running_ns": 48335121
+          }
+        }
+      ],
+      "region32-no-native-flags": [
+        {
+          "cycles": {
+            "count": 222723459,
+            "enabled_ns": 51587286,
+            "running_ns": 51587286
+          },
+          "instructions": {
+            "count": 1380262352,
+            "enabled_ns": 51587286,
+            "running_ns": 51587286
+          },
+          "branches": {
+            "count": 200049239,
+            "enabled_ns": 51587286,
+            "running_ns": 51587286
+          },
+          "branch_misses": {
+            "count": 34,
+            "enabled_ns": 51587286,
+            "running_ns": 51587286
+          }
+        },
+        {
+          "cycles": {
+            "count": 222550979,
+            "enabled_ns": 51562186,
+            "running_ns": 51562186
+          },
+          "instructions": {
+            "count": 1380262353,
+            "enabled_ns": 51562186,
+            "running_ns": 51562186
+          },
+          "branches": {
+            "count": 200049240,
+            "enabled_ns": 51562186,
+            "running_ns": 51562186
+          },
+          "branch_misses": {
+            "count": 30,
+            "enabled_ns": 51562186,
+            "running_ns": 51562186
+          }
+        },
+        {
+          "cycles": {
+            "count": 222594892,
+            "enabled_ns": 51648615,
+            "running_ns": 51648615
+          },
+          "instructions": {
+            "count": 1380262354,
+            "enabled_ns": 51648615,
+            "running_ns": 51648615
+          },
+          "branches": {
+            "count": 200049241,
+            "enabled_ns": 51648615,
+            "running_ns": 51648615
+          },
+          "branch_misses": {
+            "count": 22,
+            "enabled_ns": 51648615,
+            "running_ns": 51648615
+          }
+        },
+        {
+          "cycles": {
+            "count": 222640759,
+            "enabled_ns": 52029921,
+            "running_ns": 52029921
+          },
+          "instructions": {
+            "count": 1380262355,
+            "enabled_ns": 52029921,
+            "running_ns": 52029921
+          },
+          "branches": {
+            "count": 200049242,
+            "enabled_ns": 52029921,
+            "running_ns": 52029921
+          },
+          "branch_misses": {
+            "count": 23,
+            "enabled_ns": 52029921,
+            "running_ns": 52029921
+          }
+        },
+        {
+          "cycles": {
+            "count": 222556633,
+            "enabled_ns": 51852116,
+            "running_ns": 51852116
+          },
+          "instructions": {
+            "count": 1380262352,
+            "enabled_ns": 51852116,
+            "running_ns": 51852116
+          },
+          "branches": {
+            "count": 200049239,
+            "enabled_ns": 51852116,
+            "running_ns": 51852116
+          },
+          "branch_misses": {
+            "count": 15,
+            "enabled_ns": 51852116,
+            "running_ns": 51852116
+          }
+        }
+      ],
+      "region32-no-forwarding": [
+        {
+          "cycles": {
+            "count": 213108310,
+            "enabled_ns": 50918914,
+            "running_ns": 50918914
+          },
+          "instructions": {
+            "count": 1340262364,
+            "enabled_ns": 50918914,
+            "running_ns": 50918914
+          },
+          "branches": {
+            "count": 180049240,
+            "enabled_ns": 50918914,
+            "running_ns": 50918914
+          },
+          "branch_misses": {
+            "count": 43,
+            "enabled_ns": 50918914,
+            "running_ns": 50918914
+          }
+        },
+        {
+          "cycles": {
+            "count": 213090295,
+            "enabled_ns": 50535211,
+            "running_ns": 50535211
+          },
+          "instructions": {
+            "count": 1340262361,
+            "enabled_ns": 50535211,
+            "running_ns": 50535211
+          },
+          "branches": {
+            "count": 180049237,
+            "enabled_ns": 50535211,
+            "running_ns": 50535211
+          },
+          "branch_misses": {
+            "count": 29,
+            "enabled_ns": 50535211,
+            "running_ns": 50535211
+          }
+        },
+        {
+          "cycles": {
+            "count": 213052358,
+            "enabled_ns": 50576985,
+            "running_ns": 50576985
+          },
+          "instructions": {
+            "count": 1340262359,
+            "enabled_ns": 50576985,
+            "running_ns": 50576985
+          },
+          "branches": {
+            "count": 180049235,
+            "enabled_ns": 50576985,
+            "running_ns": 50576985
+          },
+          "branch_misses": {
+            "count": 23,
+            "enabled_ns": 50576985,
+            "running_ns": 50576985
+          }
+        },
+        {
+          "cycles": {
+            "count": 213015957,
+            "enabled_ns": 50855288,
+            "running_ns": 50855288
+          },
+          "instructions": {
+            "count": 1340262360,
+            "enabled_ns": 50855288,
+            "running_ns": 50855288
+          },
+          "branches": {
+            "count": 180049236,
+            "enabled_ns": 50855288,
+            "running_ns": 50855288
+          },
+          "branch_misses": {
+            "count": 21,
+            "enabled_ns": 50855288,
+            "running_ns": 50855288
+          }
+        },
+        {
+          "cycles": {
+            "count": 213091075,
+            "enabled_ns": 52547287,
+            "running_ns": 52547287
+          },
+          "instructions": {
+            "count": 1340262368,
+            "enabled_ns": 52547287,
+            "running_ns": 52547287
+          },
+          "branches": {
+            "count": 180049244,
+            "enabled_ns": 52547287,
+            "running_ns": 52547287
+          },
+          "branch_misses": {
+            "count": 11,
+            "enabled_ns": 52547287,
+            "running_ns": 52547287
+          }
+        }
+      ],
+      "region32-five-gprs": [
+        {
+          "cycles": {
+            "count": 210997914,
+            "enabled_ns": 48454871,
+            "running_ns": 48454871
+          },
+          "instructions": {
+            "count": 1340262353,
+            "enabled_ns": 48454871,
+            "running_ns": 48454871
+          },
+          "branches": {
+            "count": 180049233,
+            "enabled_ns": 48454871,
+            "running_ns": 48454871
+          },
+          "branch_misses": {
+            "count": 17,
+            "enabled_ns": 48454871,
+            "running_ns": 48454871
+          }
+        },
+        {
+          "cycles": {
+            "count": 210877555,
+            "enabled_ns": 48655538,
+            "running_ns": 48655538
+          },
+          "instructions": {
+            "count": 1340262354,
+            "enabled_ns": 48655538,
+            "running_ns": 48655538
+          },
+          "branches": {
+            "count": 180049234,
+            "enabled_ns": 48655538,
+            "running_ns": 48655538
+          },
+          "branch_misses": {
+            "count": 22,
+            "enabled_ns": 48655538,
+            "running_ns": 48655538
+          }
+        },
+        {
+          "cycles": {
+            "count": 211001332,
+            "enabled_ns": 47921881,
+            "running_ns": 47921881
+          },
+          "instructions": {
+            "count": 1340262356,
+            "enabled_ns": 47921881,
+            "running_ns": 47921881
+          },
+          "branches": {
+            "count": 180049236,
+            "enabled_ns": 47921881,
+            "running_ns": 47921881
+          },
+          "branch_misses": {
+            "count": 9,
+            "enabled_ns": 47921881,
+            "running_ns": 47921881
+          }
+        },
+        {
+          "cycles": {
+            "count": 211108584,
+            "enabled_ns": 48172096,
+            "running_ns": 48172096
+          },
+          "instructions": {
+            "count": 1340262356,
+            "enabled_ns": 48172096,
+            "running_ns": 48172096
+          },
+          "branches": {
+            "count": 180049236,
+            "enabled_ns": 48172096,
+            "running_ns": 48172096
+          },
+          "branch_misses": {
+            "count": 8,
+            "enabled_ns": 48172096,
+            "running_ns": 48172096
+          }
+        },
+        {
+          "cycles": {
+            "count": 211206056,
+            "enabled_ns": 48241746,
+            "running_ns": 48241746
+          },
+          "instructions": {
+            "count": 1340262352,
+            "enabled_ns": 48241746,
+            "running_ns": 48241746
+          },
+          "branches": {
+            "count": 180049232,
+            "enabled_ns": 48241746,
+            "running_ns": 48241746
+          },
+          "branch_misses": {
+            "count": 7,
+            "enabled_ns": 48241746,
+            "running_ns": 48241746
+          }
+        }
+      ],
+      "block32-linked": [
+        {
+          "cycles": {
+            "count": 277560948,
+            "enabled_ns": 62531840,
+            "running_ns": 62531840
+          },
+          "instructions": {
+            "count": 1900401791,
+            "enabled_ns": 62531840,
+            "running_ns": 62531840
+          },
+          "branches": {
+            "count": 400098433,
+            "enabled_ns": 62531840,
+            "running_ns": 62531840
+          },
+          "branch_misses": {
+            "count": 54,
+            "enabled_ns": 62531840,
+            "running_ns": 62531840
+          }
+        },
+        {
+          "cycles": {
+            "count": 274902398,
+            "enabled_ns": 63776057,
+            "running_ns": 63776057
+          },
+          "instructions": {
+            "count": 1900401793,
+            "enabled_ns": 63776057,
+            "running_ns": 63776057
+          },
+          "branches": {
+            "count": 400098435,
+            "enabled_ns": 63776057,
+            "running_ns": 63776057
+          },
+          "branch_misses": {
+            "count": 39,
+            "enabled_ns": 63776057,
+            "running_ns": 63776057
+          }
+        },
+        {
+          "cycles": {
+            "count": 276521526,
+            "enabled_ns": 65785937,
+            "running_ns": 65785937
+          },
+          "instructions": {
+            "count": 1900401797,
+            "enabled_ns": 65785937,
+            "running_ns": 65785937
+          },
+          "branches": {
+            "count": 400098439,
+            "enabled_ns": 65785937,
+            "running_ns": 65785937
+          },
+          "branch_misses": {
+            "count": 73,
+            "enabled_ns": 65785937,
+            "running_ns": 65785937
+          }
+        },
+        {
+          "cycles": {
+            "count": 274725510,
+            "enabled_ns": 66861440,
+            "running_ns": 66861440
+          },
+          "instructions": {
+            "count": 1900401794,
+            "enabled_ns": 66861440,
+            "running_ns": 66861440
+          },
+          "branches": {
+            "count": 400098436,
+            "enabled_ns": 66861440,
+            "running_ns": 66861440
+          },
+          "branch_misses": {
+            "count": 58,
+            "enabled_ns": 66861440,
+            "running_ns": 66861440
+          }
+        },
+        {
+          "cycles": {
+            "count": 275310649,
+            "enabled_ns": 65743335,
+            "running_ns": 65743335
+          },
+          "instructions": {
+            "count": 1900401793,
+            "enabled_ns": 65743335,
+            "running_ns": 65743335
+          },
+          "branches": {
+            "count": 400098435,
+            "enabled_ns": 65743335,
+            "running_ns": 65743335
+          },
+          "branch_misses": {
+            "count": 33,
+            "enabled_ns": 65743335,
+            "running_ns": 65743335
+          }
+        }
+      ]
+    },
+    "checksum-2m": {
+      "region32-base": [
+        {
+          "cycles": {
+            "count": 235367634,
+            "enabled_ns": 54797110,
+            "running_ns": 54797110
+          },
+          "instructions": {
+            "count": 1428388823,
+            "enabled_ns": 54797110,
+            "running_ns": 54797110
+          },
+          "branches": {
+            "count": 201572955,
+            "enabled_ns": 54797110,
+            "running_ns": 54797110
+          },
+          "branch_misses": {
+            "count": 34,
+            "enabled_ns": 54797110,
+            "running_ns": 54797110
+          }
+        },
+        {
+          "cycles": {
+            "count": 234573057,
+            "enabled_ns": 54899246,
+            "running_ns": 54899246
+          },
+          "instructions": {
+            "count": 1428388823,
+            "enabled_ns": 54899246,
+            "running_ns": 54899246
+          },
+          "branches": {
+            "count": 201572955,
+            "enabled_ns": 54899246,
+            "running_ns": 54899246
+          },
+          "branch_misses": {
+            "count": 23,
+            "enabled_ns": 54899246,
+            "running_ns": 54899246
+          }
+        },
+        {
+          "cycles": {
+            "count": 233115177,
+            "enabled_ns": 53913964,
+            "running_ns": 53913964
+          },
+          "instructions": {
+            "count": 1428388821,
+            "enabled_ns": 53913964,
+            "running_ns": 53913964
+          },
+          "branches": {
+            "count": 201572953,
+            "enabled_ns": 53913964,
+            "running_ns": 53913964
+          },
+          "branch_misses": {
+            "count": 11,
+            "enabled_ns": 53913964,
+            "running_ns": 53913964
+          }
+        },
+        {
+          "cycles": {
+            "count": 233728377,
+            "enabled_ns": 55310895,
+            "running_ns": 55310895
+          },
+          "instructions": {
+            "count": 1428388823,
+            "enabled_ns": 55310895,
+            "running_ns": 55310895
+          },
+          "branches": {
+            "count": 201572955,
+            "enabled_ns": 55310895,
+            "running_ns": 55310895
+          },
+          "branch_misses": {
+            "count": 11,
+            "enabled_ns": 55310895,
+            "running_ns": 55310895
+          }
+        },
+        {
+          "cycles": {
+            "count": 234118266,
+            "enabled_ns": 54756549,
+            "running_ns": 54756549
+          },
+          "instructions": {
+            "count": 1428388820,
+            "enabled_ns": 54756549,
+            "running_ns": 54756549
+          },
+          "branches": {
+            "count": 201572952,
+            "enabled_ns": 54756549,
+            "running_ns": 54756549
+          },
+          "branch_misses": {
+            "count": 13,
+            "enabled_ns": 54756549,
+            "running_ns": 54756549
+          }
+        }
+      ],
+      "region32-linked": [
+        {
+          "cycles": {
+            "count": 241606374,
+            "enabled_ns": 54164921,
+            "running_ns": 54164921
+          },
+          "instructions": {
+            "count": 1328388829,
+            "enabled_ns": 54164921,
+            "running_ns": 54164921
+          },
+          "branches": {
+            "count": 181572953,
+            "enabled_ns": 54164921,
+            "running_ns": 54164921
+          },
+          "branch_misses": {
+            "count": 21,
+            "enabled_ns": 54164921,
+            "running_ns": 54164921
+          }
+        },
+        {
+          "cycles": {
+            "count": 241701761,
+            "enabled_ns": 53572444,
+            "running_ns": 53572444
+          },
+          "instructions": {
+            "count": 1328388831,
+            "enabled_ns": 53572444,
+            "running_ns": 53572444
+          },
+          "branches": {
+            "count": 181572955,
+            "enabled_ns": 53572444,
+            "running_ns": 53572444
+          },
+          "branch_misses": {
+            "count": 15,
+            "enabled_ns": 53572444,
+            "running_ns": 53572444
+          }
+        },
+        {
+          "cycles": {
+            "count": 241522614,
+            "enabled_ns": 54187716,
+            "running_ns": 54187716
+          },
+          "instructions": {
+            "count": 1328388836,
+            "enabled_ns": 54187716,
+            "running_ns": 54187716
+          },
+          "branches": {
+            "count": 181572960,
+            "enabled_ns": 54187716,
+            "running_ns": 54187716
+          },
+          "branch_misses": {
+            "count": 16,
+            "enabled_ns": 54187716,
+            "running_ns": 54187716
+          }
+        },
+        {
+          "cycles": {
+            "count": 241545264,
+            "enabled_ns": 53613265,
+            "running_ns": 53613265
+          },
+          "instructions": {
+            "count": 1328388830,
+            "enabled_ns": 53613265,
+            "running_ns": 53613265
+          },
+          "branches": {
+            "count": 181572954,
+            "enabled_ns": 53613265,
+            "running_ns": 53613265
+          },
+          "branch_misses": {
+            "count": 15,
+            "enabled_ns": 53613265,
+            "running_ns": 53613265
+          }
+        },
+        {
+          "cycles": {
+            "count": 241526623,
+            "enabled_ns": 53953470,
+            "running_ns": 53953470
+          },
+          "instructions": {
+            "count": 1328388829,
+            "enabled_ns": 53953470,
+            "running_ns": 53953470
+          },
+          "branches": {
+            "count": 181572953,
+            "enabled_ns": 53953470,
+            "running_ns": 53953470
+          },
+          "branch_misses": {
+            "count": 13,
+            "enabled_ns": 53953470,
+            "running_ns": 53953470
+          }
+        }
+      ],
+      "region32-no-native-flags": [
+        {
+          "cycles": {
+            "count": 239656959,
+            "enabled_ns": 54173370,
+            "running_ns": 54173370
+          },
+          "instructions": {
+            "count": 1368388819,
+            "enabled_ns": 54173370,
+            "running_ns": 54173370
+          },
+          "branches": {
+            "count": 201572954,
+            "enabled_ns": 54173370,
+            "running_ns": 54173370
+          },
+          "branch_misses": {
+            "count": 27,
+            "enabled_ns": 54173370,
+            "running_ns": 54173370
+          }
+        },
+        {
+          "cycles": {
+            "count": 239465951,
+            "enabled_ns": 53957819,
+            "running_ns": 53957819
+          },
+          "instructions": {
+            "count": 1368388819,
+            "enabled_ns": 53957819,
+            "running_ns": 53957819
+          },
+          "branches": {
+            "count": 201572954,
+            "enabled_ns": 53957819,
+            "running_ns": 53957819
+          },
+          "branch_misses": {
+            "count": 18,
+            "enabled_ns": 53957819,
+            "running_ns": 53957819
+          }
+        },
+        {
+          "cycles": {
+            "count": 239408404,
+            "enabled_ns": 53454128,
+            "running_ns": 53454128
+          },
+          "instructions": {
+            "count": 1368388819,
+            "enabled_ns": 53454128,
+            "running_ns": 53454128
+          },
+          "branches": {
+            "count": 201572954,
+            "enabled_ns": 53454128,
+            "running_ns": 53454128
+          },
+          "branch_misses": {
+            "count": 10,
+            "enabled_ns": 53454128,
+            "running_ns": 53454128
+          }
+        },
+        {
+          "cycles": {
+            "count": 239618449,
+            "enabled_ns": 53694369,
+            "running_ns": 53694369
+          },
+          "instructions": {
+            "count": 1368388819,
+            "enabled_ns": 53694369,
+            "running_ns": 53694369
+          },
+          "branches": {
+            "count": 201572954,
+            "enabled_ns": 53694369,
+            "running_ns": 53694369
+          },
+          "branch_misses": {
+            "count": 19,
+            "enabled_ns": 53694369,
+            "running_ns": 53694369
+          }
+        },
+        {
+          "cycles": {
+            "count": 239386300,
+            "enabled_ns": 55068736,
+            "running_ns": 55068736
+          },
+          "instructions": {
+            "count": 1368388820,
+            "enabled_ns": 55068736,
+            "running_ns": 55068736
+          },
+          "branches": {
+            "count": 201572955,
+            "enabled_ns": 55068736,
+            "running_ns": 55068736
+          },
+          "branch_misses": {
+            "count": 20,
+            "enabled_ns": 55068736,
+            "running_ns": 55068736
+          }
+        }
+      ],
+      "region32-no-forwarding": [
+        {
+          "cycles": {
+            "count": 237257660,
+            "enabled_ns": 53195357,
+            "running_ns": 53195357
+          },
+          "instructions": {
+            "count": 1328388827,
+            "enabled_ns": 53195357,
+            "running_ns": 53195357
+          },
+          "branches": {
+            "count": 181572951,
+            "enabled_ns": 53195357,
+            "running_ns": 53195357
+          },
+          "branch_misses": {
+            "count": 30,
+            "enabled_ns": 53195357,
+            "running_ns": 53195357
+          }
+        },
+        {
+          "cycles": {
+            "count": 236955707,
+            "enabled_ns": 55970236,
+            "running_ns": 55970236
+          },
+          "instructions": {
+            "count": 1328388830,
+            "enabled_ns": 55970236,
+            "running_ns": 55970236
+          },
+          "branches": {
+            "count": 181572954,
+            "enabled_ns": 55970236,
+            "running_ns": 55970236
+          },
+          "branch_misses": {
+            "count": 23,
+            "enabled_ns": 55970236,
+            "running_ns": 55970236
+          }
+        },
+        {
+          "cycles": {
+            "count": 236897254,
+            "enabled_ns": 53476783,
+            "running_ns": 53476783
+          },
+          "instructions": {
+            "count": 1328388828,
+            "enabled_ns": 53476783,
+            "running_ns": 53476783
+          },
+          "branches": {
+            "count": 181572952,
+            "enabled_ns": 53476783,
+            "running_ns": 53476783
+          },
+          "branch_misses": {
+            "count": 11,
+            "enabled_ns": 53476783,
+            "running_ns": 53476783
+          }
+        },
+        {
+          "cycles": {
+            "count": 236880245,
+            "enabled_ns": 53023712,
+            "running_ns": 53023712
+          },
+          "instructions": {
+            "count": 1328388830,
+            "enabled_ns": 53023712,
+            "running_ns": 53023712
+          },
+          "branches": {
+            "count": 181572954,
+            "enabled_ns": 53023712,
+            "running_ns": 53023712
+          },
+          "branch_misses": {
+            "count": 6,
+            "enabled_ns": 53023712,
+            "running_ns": 53023712
+          }
+        },
+        {
+          "cycles": {
+            "count": 236951465,
+            "enabled_ns": 53307354,
+            "running_ns": 53307354
+          },
+          "instructions": {
+            "count": 1328388827,
+            "enabled_ns": 53307354,
+            "running_ns": 53307354
+          },
+          "branches": {
+            "count": 181572951,
+            "enabled_ns": 53307354,
+            "running_ns": 53307354
+          },
+          "branch_misses": {
+            "count": 8,
+            "enabled_ns": 53307354,
+            "running_ns": 53307354
+          }
+        }
+      ],
+      "region32-five-gprs": [
+        {
+          "cycles": {
+            "count": 250824583,
+            "enabled_ns": 57329785,
+            "running_ns": 57329785
+          },
+          "instructions": {
+            "count": 1348388829,
+            "enabled_ns": 57329785,
+            "running_ns": 57329785
+          },
+          "branches": {
+            "count": 181572957,
+            "enabled_ns": 57329785,
+            "running_ns": 57329785
+          },
+          "branch_misses": {
+            "count": 28,
+            "enabled_ns": 57329785,
+            "running_ns": 57329785
+          }
+        },
+        {
+          "cycles": {
+            "count": 250615052,
+            "enabled_ns": 57447214,
+            "running_ns": 57447214
+          },
+          "instructions": {
+            "count": 1348388827,
+            "enabled_ns": 57447214,
+            "running_ns": 57447214
+          },
+          "branches": {
+            "count": 181572955,
+            "enabled_ns": 57447214,
+            "running_ns": 57447214
+          },
+          "branch_misses": {
+            "count": 17,
+            "enabled_ns": 57447214,
+            "running_ns": 57447214
+          }
+        },
+        {
+          "cycles": {
+            "count": 250836084,
+            "enabled_ns": 56103381,
+            "running_ns": 56103381
+          },
+          "instructions": {
+            "count": 1348388826,
+            "enabled_ns": 56103381,
+            "running_ns": 56103381
+          },
+          "branches": {
+            "count": 181572954,
+            "enabled_ns": 56103381,
+            "running_ns": 56103381
+          },
+          "branch_misses": {
+            "count": 19,
+            "enabled_ns": 56103381,
+            "running_ns": 56103381
+          }
+        },
+        {
+          "cycles": {
+            "count": 250790897,
+            "enabled_ns": 56676960,
+            "running_ns": 56676960
+          },
+          "instructions": {
+            "count": 1348388830,
+            "enabled_ns": 56676960,
+            "running_ns": 56676960
+          },
+          "branches": {
+            "count": 181572958,
+            "enabled_ns": 56676960,
+            "running_ns": 56676960
+          },
+          "branch_misses": {
+            "count": 26,
+            "enabled_ns": 56676960,
+            "running_ns": 56676960
+          }
+        },
+        {
+          "cycles": {
+            "count": 250695481,
+            "enabled_ns": 58005282,
+            "running_ns": 58005282
+          },
+          "instructions": {
+            "count": 1348388830,
+            "enabled_ns": 58005282,
+            "running_ns": 58005282
+          },
+          "branches": {
+            "count": 181572958,
+            "enabled_ns": 58005282,
+            "running_ns": 58005282
+          },
+          "branch_misses": {
+            "count": 22,
+            "enabled_ns": 58005282,
+            "running_ns": 58005282
+          }
+        }
+      ],
+      "block32-linked": [
+        {
+          "cycles": {
+            "count": 312486744,
+            "enabled_ns": 70887592,
+            "running_ns": 70887592
+          },
+          "instructions": {
+            "count": 1912845447,
+            "enabled_ns": 70887592,
+            "running_ns": 70887592
+          },
+          "branches": {
+            "count": 403145865,
+            "enabled_ns": 70887592,
+            "running_ns": 70887592
+          },
+          "branch_misses": {
+            "count": 37,
+            "enabled_ns": 70887592,
+            "running_ns": 70887592
+          }
+        },
+        {
+          "cycles": {
+            "count": 311798379,
+            "enabled_ns": 69890199,
+            "running_ns": 69890199
+          },
+          "instructions": {
+            "count": 1912845446,
+            "enabled_ns": 69890199,
+            "running_ns": 69890199
+          },
+          "branches": {
+            "count": 403145864,
+            "enabled_ns": 69890199,
+            "running_ns": 69890199
+          },
+          "branch_misses": {
+            "count": 19,
+            "enabled_ns": 69890199,
+            "running_ns": 69890199
+          }
+        },
+        {
+          "cycles": {
+            "count": 311579126,
+            "enabled_ns": 72768382,
+            "running_ns": 72768382
+          },
+          "instructions": {
+            "count": 1912845453,
+            "enabled_ns": 72768382,
+            "running_ns": 72768382
+          },
+          "branches": {
+            "count": 403145871,
+            "enabled_ns": 72768382,
+            "running_ns": 72768382
+          },
+          "branch_misses": {
+            "count": 13,
+            "enabled_ns": 72768382,
+            "running_ns": 72768382
+          }
+        },
+        {
+          "cycles": {
+            "count": 312348492,
+            "enabled_ns": 70309197,
+            "running_ns": 70309197
+          },
+          "instructions": {
+            "count": 1912845448,
+            "enabled_ns": 70309197,
+            "running_ns": 70309197
+          },
+          "branches": {
+            "count": 403145866,
+            "enabled_ns": 70309197,
+            "running_ns": 70309197
+          },
+          "branch_misses": {
+            "count": 20,
+            "enabled_ns": 70309197,
+            "running_ns": 70309197
+          }
+        },
+        {
+          "cycles": {
+            "count": 312540802,
+            "enabled_ns": 71009974,
+            "running_ns": 71009974
+          },
+          "instructions": {
+            "count": 1912845449,
+            "enabled_ns": 71009974,
+            "running_ns": 71009974
+          },
+          "branches": {
+            "count": 403145867,
+            "enabled_ns": 71009974,
+            "running_ns": 71009974
+          },
+          "branch_misses": {
+            "count": 44,
+            "enabled_ns": 71009974,
+            "running_ns": 71009974
+          }
+        }
+      ]
+    },
+    "sort-256": {
+      "region32-base": [
+        {
+          "cycles": {
+            "count": 228021,
+            "enabled_ns": 72315,
+            "running_ns": 72315
+          },
+          "instructions": {
+            "count": 1445494,
+            "enabled_ns": 72315,
+            "running_ns": 72315
+          },
+          "branches": {
+            "count": 310641,
+            "enabled_ns": 72315,
+            "running_ns": 72315
+          },
+          "branch_misses": {
+            "count": 280,
+            "enabled_ns": 72315,
+            "running_ns": 72315
+          }
+        },
+        {
+          "cycles": {
+            "count": 224080,
+            "enabled_ns": 84838,
+            "running_ns": 84838
+          },
+          "instructions": {
+            "count": 1445494,
+            "enabled_ns": 84838,
+            "running_ns": 84838
+          },
+          "branches": {
+            "count": 310641,
+            "enabled_ns": 84838,
+            "running_ns": 84838
+          },
+          "branch_misses": {
+            "count": 277,
+            "enabled_ns": 84838,
+            "running_ns": 84838
+          }
+        },
+        {
+          "cycles": {
+            "count": 220874,
+            "enabled_ns": 82420,
+            "running_ns": 82420
+          },
+          "instructions": {
+            "count": 1445494,
+            "enabled_ns": 82420,
+            "running_ns": 82420
+          },
+          "branches": {
+            "count": 310641,
+            "enabled_ns": 82420,
+            "running_ns": 82420
+          },
+          "branch_misses": {
+            "count": 278,
+            "enabled_ns": 82420,
+            "running_ns": 82420
+          }
+        },
+        {
+          "cycles": {
+            "count": 217901,
+            "enabled_ns": 74644,
+            "running_ns": 74644
+          },
+          "instructions": {
+            "count": 1445494,
+            "enabled_ns": 74644,
+            "running_ns": 74644
+          },
+          "branches": {
+            "count": 310641,
+            "enabled_ns": 74644,
+            "running_ns": 74644
+          },
+          "branch_misses": {
+            "count": 256,
+            "enabled_ns": 74644,
+            "running_ns": 74644
+          }
+        },
+        {
+          "cycles": {
+            "count": 219523,
+            "enabled_ns": 75084,
+            "running_ns": 75084
+          },
+          "instructions": {
+            "count": 1445494,
+            "enabled_ns": 75084,
+            "running_ns": 75084
+          },
+          "branches": {
+            "count": 310641,
+            "enabled_ns": 75084,
+            "running_ns": 75084
+          },
+          "branch_misses": {
+            "count": 242,
+            "enabled_ns": 75084,
+            "running_ns": 75084
+          }
+        }
+      ],
+      "region32-linked": [
+        {
+          "cycles": {
+            "count": 179480,
+            "enabled_ns": 68352,
+            "running_ns": 68352
+          },
+          "instructions": {
+            "count": 1121165,
+            "enabled_ns": 68352,
+            "running_ns": 68352
+          },
+          "branches": {
+            "count": 261909,
+            "enabled_ns": 68352,
+            "running_ns": 68352
+          },
+          "branch_misses": {
+            "count": 438,
+            "enabled_ns": 68352,
+            "running_ns": 68352
+          }
+        },
+        {
+          "cycles": {
+            "count": 172423,
+            "enabled_ns": 59800,
+            "running_ns": 59800
+          },
+          "instructions": {
+            "count": 1121165,
+            "enabled_ns": 59800,
+            "running_ns": 59800
+          },
+          "branches": {
+            "count": 261909,
+            "enabled_ns": 59800,
+            "running_ns": 59800
+          },
+          "branch_misses": {
+            "count": 410,
+            "enabled_ns": 59800,
+            "running_ns": 59800
+          }
+        },
+        {
+          "cycles": {
+            "count": 165990,
+            "enabled_ns": 57379,
+            "running_ns": 57379
+          },
+          "instructions": {
+            "count": 1121165,
+            "enabled_ns": 57379,
+            "running_ns": 57379
+          },
+          "branches": {
+            "count": 261909,
+            "enabled_ns": 57379,
+            "running_ns": 57379
+          },
+          "branch_misses": {
+            "count": 267,
+            "enabled_ns": 57379,
+            "running_ns": 57379
+          }
+        },
+        {
+          "cycles": {
+            "count": 174182,
+            "enabled_ns": 63841,
+            "running_ns": 63841
+          },
+          "instructions": {
+            "count": 1121166,
+            "enabled_ns": 63841,
+            "running_ns": 63841
+          },
+          "branches": {
+            "count": 261910,
+            "enabled_ns": 63841,
+            "running_ns": 63841
+          },
+          "branch_misses": {
+            "count": 244,
+            "enabled_ns": 63841,
+            "running_ns": 63841
+          }
+        },
+        {
+          "cycles": {
+            "count": 165849,
+            "enabled_ns": 57395,
+            "running_ns": 57395
+          },
+          "instructions": {
+            "count": 1121165,
+            "enabled_ns": 57395,
+            "running_ns": 57395
+          },
+          "branches": {
+            "count": 261909,
+            "enabled_ns": 57395,
+            "running_ns": 57395
+          },
+          "branch_misses": {
+            "count": 237,
+            "enabled_ns": 57395,
+            "running_ns": 57395
+          }
+        }
+      ],
+      "region32-no-native-flags": [
+        {
+          "cycles": {
+            "count": 185422,
+            "enabled_ns": 49240,
+            "running_ns": 49240
+          },
+          "instructions": {
+            "count": 1153946,
+            "enabled_ns": 49240,
+            "running_ns": 49240
+          },
+          "branches": {
+            "count": 278330,
+            "enabled_ns": 49240,
+            "running_ns": 49240
+          },
+          "branch_misses": {
+            "count": 286,
+            "enabled_ns": 49240,
+            "running_ns": 49240
+          }
+        },
+        {
+          "cycles": {
+            "count": 180853,
+            "enabled_ns": 66888,
+            "running_ns": 66888
+          },
+          "instructions": {
+            "count": 1153946,
+            "enabled_ns": 66888,
+            "running_ns": 66888
+          },
+          "branches": {
+            "count": 278330,
+            "enabled_ns": 66888,
+            "running_ns": 66888
+          },
+          "branch_misses": {
+            "count": 297,
+            "enabled_ns": 66888,
+            "running_ns": 66888
+          }
+        },
+        {
+          "cycles": {
+            "count": 177185,
+            "enabled_ns": 61126,
+            "running_ns": 61126
+          },
+          "instructions": {
+            "count": 1153946,
+            "enabled_ns": 61126,
+            "running_ns": 61126
+          },
+          "branches": {
+            "count": 278330,
+            "enabled_ns": 61126,
+            "running_ns": 61126
+          },
+          "branch_misses": {
+            "count": 263,
+            "enabled_ns": 61126,
+            "running_ns": 61126
+          }
+        },
+        {
+          "cycles": {
+            "count": 176695,
+            "enabled_ns": 62957,
+            "running_ns": 62957
+          },
+          "instructions": {
+            "count": 1153946,
+            "enabled_ns": 62957,
+            "running_ns": 62957
+          },
+          "branches": {
+            "count": 278330,
+            "enabled_ns": 62957,
+            "running_ns": 62957
+          },
+          "branch_misses": {
+            "count": 243,
+            "enabled_ns": 62957,
+            "running_ns": 62957
+          }
+        },
+        {
+          "cycles": {
+            "count": 176356,
+            "enabled_ns": 60980,
+            "running_ns": 60980
+          },
+          "instructions": {
+            "count": 1153946,
+            "enabled_ns": 60980,
+            "running_ns": 60980
+          },
+          "branches": {
+            "count": 278330,
+            "enabled_ns": 60980,
+            "running_ns": 60980
+          },
+          "branch_misses": {
+            "count": 240,
+            "enabled_ns": 60980,
+            "running_ns": 60980
+          }
+        }
+      ],
+      "region32-no-forwarding": [
+        {
+          "cycles": {
+            "count": 200441,
+            "enabled_ns": 76290,
+            "running_ns": 76290
+          },
+          "instructions": {
+            "count": 1183752,
+            "enabled_ns": 76290,
+            "running_ns": 76290
+          },
+          "branches": {
+            "count": 261656,
+            "enabled_ns": 76290,
+            "running_ns": 76290
+          },
+          "branch_misses": {
+            "count": 421,
+            "enabled_ns": 76290,
+            "running_ns": 76290
+          }
+        },
+        {
+          "cycles": {
+            "count": 192075,
+            "enabled_ns": 66462,
+            "running_ns": 66462
+          },
+          "instructions": {
+            "count": 1183752,
+            "enabled_ns": 66462,
+            "running_ns": 66462
+          },
+          "branches": {
+            "count": 261656,
+            "enabled_ns": 66462,
+            "running_ns": 66462
+          },
+          "branch_misses": {
+            "count": 399,
+            "enabled_ns": 66462,
+            "running_ns": 66462
+          }
+        },
+        {
+          "cycles": {
+            "count": 186929,
+            "enabled_ns": 64383,
+            "running_ns": 64383
+          },
+          "instructions": {
+            "count": 1183752,
+            "enabled_ns": 64383,
+            "running_ns": 64383
+          },
+          "branches": {
+            "count": 261656,
+            "enabled_ns": 64383,
+            "running_ns": 64383
+          },
+          "branch_misses": {
+            "count": 251,
+            "enabled_ns": 64383,
+            "running_ns": 64383
+          }
+        },
+        {
+          "cycles": {
+            "count": 188434,
+            "enabled_ns": 64756,
+            "running_ns": 64756
+          },
+          "instructions": {
+            "count": 1183752,
+            "enabled_ns": 64756,
+            "running_ns": 64756
+          },
+          "branches": {
+            "count": 261656,
+            "enabled_ns": 64756,
+            "running_ns": 64756
+          },
+          "branch_misses": {
+            "count": 262,
+            "enabled_ns": 64756,
+            "running_ns": 64756
+          }
+        },
+        {
+          "cycles": {
+            "count": 186787,
+            "enabled_ns": 64200,
+            "running_ns": 64200
+          },
+          "instructions": {
+            "count": 1183752,
+            "enabled_ns": 64200,
+            "running_ns": 64200
+          },
+          "branches": {
+            "count": 261656,
+            "enabled_ns": 64200,
+            "running_ns": 64200
+          },
+          "branch_misses": {
+            "count": 245,
+            "enabled_ns": 64200,
+            "running_ns": 64200
+          }
+        }
+      ],
+      "region32-five-gprs": [
+        {
+          "cycles": {
+            "count": 180005,
+            "enabled_ns": 65921,
+            "running_ns": 65921
+          },
+          "instructions": {
+            "count": 1121659,
+            "enabled_ns": 65921,
+            "running_ns": 65921
+          },
+          "branches": {
+            "count": 261909,
+            "enabled_ns": 65921,
+            "running_ns": 65921
+          },
+          "branch_misses": {
+            "count": 439,
+            "enabled_ns": 65921,
+            "running_ns": 65921
+          }
+        },
+        {
+          "cycles": {
+            "count": 174590,
+            "enabled_ns": 60346,
+            "running_ns": 60346
+          },
+          "instructions": {
+            "count": 1121659,
+            "enabled_ns": 60346,
+            "running_ns": 60346
+          },
+          "branches": {
+            "count": 261909,
+            "enabled_ns": 60346,
+            "running_ns": 60346
+          },
+          "branch_misses": {
+            "count": 362,
+            "enabled_ns": 60346,
+            "running_ns": 60346
+          }
+        },
+        {
+          "cycles": {
+            "count": 168108,
+            "enabled_ns": 57945,
+            "running_ns": 57945
+          },
+          "instructions": {
+            "count": 1121659,
+            "enabled_ns": 57945,
+            "running_ns": 57945
+          },
+          "branches": {
+            "count": 261909,
+            "enabled_ns": 57945,
+            "running_ns": 57945
+          },
+          "branch_misses": {
+            "count": 258,
+            "enabled_ns": 57945,
+            "running_ns": 57945
+          }
+        },
+        {
+          "cycles": {
+            "count": 175205,
+            "enabled_ns": 60339,
+            "running_ns": 60339
+          },
+          "instructions": {
+            "count": 1121659,
+            "enabled_ns": 60339,
+            "running_ns": 60339
+          },
+          "branches": {
+            "count": 261909,
+            "enabled_ns": 60339,
+            "running_ns": 60339
+          },
+          "branch_misses": {
+            "count": 249,
+            "enabled_ns": 60339,
+            "running_ns": 60339
+          }
+        },
+        {
+          "cycles": {
+            "count": 168774,
+            "enabled_ns": 58172,
+            "running_ns": 58172
+          },
+          "instructions": {
+            "count": 1121659,
+            "enabled_ns": 58172,
+            "running_ns": 58172
+          },
+          "branches": {
+            "count": 261909,
+            "enabled_ns": 58172,
+            "running_ns": 58172
+          },
+          "branch_misses": {
+            "count": 246,
+            "enabled_ns": 58172,
+            "running_ns": 58172
+          }
+        }
+      ],
+      "block32-linked": [
+        {
+          "cycles": {
+            "count": 546757,
+            "enabled_ns": 204866,
+            "running_ns": 204866
+          },
+          "instructions": {
+            "count": 4184461,
+            "enabled_ns": 204866,
+            "running_ns": 204866
+          },
+          "branches": {
+            "count": 766596,
+            "enabled_ns": 204866,
+            "running_ns": 204866
+          },
+          "branch_misses": {
+            "count": 328,
+            "enabled_ns": 204866,
+            "running_ns": 204866
+          }
+        },
+        {
+          "cycles": {
+            "count": 544505,
+            "enabled_ns": 205033,
+            "running_ns": 205033
+          },
+          "instructions": {
+            "count": 4184460,
+            "enabled_ns": 205033,
+            "running_ns": 205033
+          },
+          "branches": {
+            "count": 766595,
+            "enabled_ns": 205033,
+            "running_ns": 205033
+          },
+          "branch_misses": {
+            "count": 325,
+            "enabled_ns": 205033,
+            "running_ns": 205033
+          }
+        },
+        {
+          "cycles": {
+            "count": 526757,
+            "enabled_ns": 201176,
+            "running_ns": 201176
+          },
+          "instructions": {
+            "count": 4184460,
+            "enabled_ns": 201176,
+            "running_ns": 201176
+          },
+          "branches": {
+            "count": 766595,
+            "enabled_ns": 201176,
+            "running_ns": 201176
+          },
+          "branch_misses": {
+            "count": 264,
+            "enabled_ns": 201176,
+            "running_ns": 201176
+          }
+        },
+        {
+          "cycles": {
+            "count": 536468,
+            "enabled_ns": 181165,
+            "running_ns": 181165
+          },
+          "instructions": {
+            "count": 4184460,
+            "enabled_ns": 181165,
+            "running_ns": 181165
+          },
+          "branches": {
+            "count": 766595,
+            "enabled_ns": 181165,
+            "running_ns": 181165
+          },
+          "branch_misses": {
+            "count": 256,
+            "enabled_ns": 181165,
+            "running_ns": 181165
+          }
+        },
+        {
+          "cycles": {
+            "count": 525314,
+            "enabled_ns": 181292,
+            "running_ns": 181292
+          },
+          "instructions": {
+            "count": 4184461,
+            "enabled_ns": 181292,
+            "running_ns": 181292
+          },
+          "branches": {
+            "count": 766596,
+            "enabled_ns": 181292,
+            "running_ns": 181292
+          },
+          "branch_misses": {
+            "count": 323,
+            "enabled_ns": 181292,
+            "running_ns": 181292
+          }
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-14T14:35:40Z",
+  "helper_sha256": "dcce18dfdc543dc1e7c0d79c418bb336e535b9f1913548faa680a59edcfaaa75",
+  "sources": {
+    "tools/profile_elf.py": "ddcf248aff9f0f49d46a5f0a50e66916f2cb5e871115093cbfe0fe17545379f0",
+    "tools/profile_codegen.py": "46d4868335d4d0fb624c567ba8089815f1f1929e7e5b7d5d912b8b763fe21268",
+    "bench/codegen/perf_probe.c": "6a5356ade8fdb7f5e1caabce99dae561463d6750753e18c4527d243f43841a4b"
+  }
+}

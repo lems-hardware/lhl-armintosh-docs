@@ -21,6 +21,8 @@
 
 The project investigates ARM64-to-x86-64 translation as a path to running ARM macOS on PC hardware without Intel macOS dependencies. x8TA is the execution/translation subsystem; the surrounding project also needs a boot path, devices and graphics.
 
+The [ELF execution experiments](logs/elf-execution-evidence.md) extend x8TA to fixed-address compiled checksum/sorting functions with larger RAM, on-demand regions, native chaining, exact budgets and code invalidation. Thirteen configurations pass independent CPU/RAM comparisons; compiler adaptations are traced to specific research sections. Repeated native-entry sorting is modestly ahead of QEMU, while the checksum workloads remain behind. The freestanding-function ABI does not implement Linux process startup or guest syscalls.
+
 The Linux baseline compares equivalent C workloads compiled for x86 and ARM against a Python model and records native/QEMU user-mode performance. The optimized AOT backend passes 3,248 full-record comparisons against QEMU and the reference, plus exact entry/budget and fault-state checks. Repeated steady-state execution beats QEMU on both bounded kernels; the [optimization experiments](logs/optimization-evidence.md) include intermediate failures, hardware counters and code growth.
 
 The [expanded execution suite](logs/execution-evidence.md) adds BL, BR, BLR and RET, direct-link ablations and checked table dispatch. Each configuration passes 4,336 full-record comparisons, 59,800 entry/budget checks and 1,100 memory/SP/indirect-target checks in two complete runs. Linked-table execution beats warmed QEMU by about 1.15–2.68x across four bounded workloads. Native-C workload ratios vary and do not establish general 75%-native throughput. A freestanding checksum image runs correctly; arbitrary ELF loading and guest syscalls remain absent. Separate larger-memory, FP, SIMD and atomic workloads establish native/QEMU baselines only.
@@ -69,7 +71,7 @@ The workload implementation has fixed-width integer inputs and no Linux headers 
 
 My execution design separates instruction semantics, architectural state, code identity and invalidation obligations from host services. Host adapters handle code mappings/protection, fault delivery, scheduling, clocks and I/O. Explicit FPCR/FPSR, memory access classes and precise recovery must precede a permanent CPU-state ABI.
 
-The [initial decision record](x8TA/docs/adr/0001-host-independent-core.md) documents this direction. Full-system Linux, multicore, standalone execution and XNU are later qualification gates. OpenCore may serve as a launcher, but does not supply the resident CPU/memory execution engine.
+The [initial decision record](x8TA/docs/adr/0001-host-independent-core.md) documents this direction. Full-system Linux, multicore, bare-metal standalone execution and XNU are later qualification gates. OpenCore may serve as a launcher, but does not supply the resident CPU/memory execution engine.
 
 ## Hardware research reuse
 

@@ -103,12 +103,33 @@ pub fn step<M: Memory>(s: &mut State, m: &mut M, w: u32) -> Result<(), Fault> {
             _ => (reg(s, rd, false) & !(0xffffu64 << shift)) | immediate,
         } & mask(sf);
         put(s, rd, value, false);
-    } else if w & 0x1f800000 == 0x11000000 {
+    } else if w & 0x1f800000 == 0x11000000 || w & 0x1f200000 == 0x0b000000 {
         // ADD/SUB immediate
         let sub = w & (1 << 30) != 0;
         let flags = w & (1 << 29) != 0;
-        let a = reg(s, rn, true) & mask(sf);
-        let b = (((w >> 10) & 4095) as u64) << (if w & (1 << 22) != 0 { 12 } else { 0 });
+        let immediate = w & 0x1f800000 == 0x11000000;
+        let a = reg(s, rn, immediate) & mask(sf);
+        let b = if immediate {
+            (((w >> 10) & 4095) as u64) << (if w & (1 << 22) != 0 { 12 } else { 0 })
+        } else {
+            let shift = (w >> 10) & 63;
+            let kind = (w >> 22) & 3;
+            if kind == 3 || (!sf && shift >= 32) {
+                return Err(Fault::Unsupported(w));
+            }
+            let value = reg(s, ((w >> 16) & 31) as usize, false) & mask(sf);
+            match kind {
+                0 => value << shift,
+                1 => value >> shift,
+                _ => {
+                    if sf {
+                        ((value as i64) >> shift) as u64
+                    } else {
+                        ((value as i32) >> shift) as u32 as u64
+                    }
+                }
+            }
+        } & mask(sf);
         let result = if sub {
             a.wrapping_sub(b)
         } else {
@@ -131,38 +152,117 @@ pub fn step<M: Memory>(s: &mut State, m: &mut M, w: u32) -> Result<(), Fault> {
                 | (if carry { 1 << 29 } else { 0 })
                 | (if overflow { 1 << 28 } else { 0 });
         }
-        put(s, rd, result, !flags);
-    } else if w & 0x7f200000 == 0x4a000000 {
-        // EOR shifted register, N=0
-        let rm = ((w >> 16) & 31) as usize;
-        let shift = (w >> 10) & 63;
-        if !sf && shift >= 32 {
-            return Err(Fault::Unsupported(w));
-        }
-        let b = reg(s, rm, false) & mask(sf);
-        let shifted = match (w >> 22) & 3 {
-            0 => b << shift,
-            1 => b >> shift,
-            2 => {
-                if sf {
-                    ((b as i64) >> shift) as u64
-                } else {
-                    ((b as i32) >> shift) as u32 as u64
+        put(s, rd, result, immediate && !flags);
+    } else if w & 0x1f000000 == 0x0a000000 || w & 0x1f000000 == 0x12000000 {
+        let immediate = w & 0x1f000000 == 0x12000000;
+        let opc = (w >> 29) & 3;
+        let a = reg(s, rn, false) & mask(sf);
+        let b = if immediate {
+            let n = (w >> 22) & 1;
+            let imms = (w >> 10) & 63;
+            let immr = (w >> 16) & 63;
+            let encoded = (n << 6) | (!imms & 63);
+            if encoded < 2 || (!sf && n != 0) {
+                return Err(Fault::Unsupported(w));
+            }
+            let length = 31 - encoded.leading_zeros();
+            let element = 1u32 << length;
+            let levels = element - 1;
+            let ones = imms & levels;
+            let rotate = immr & levels;
+            if element > (if sf { 64 } else { 32 }) || ones == levels {
+                return Err(Fault::Unsupported(w));
+            }
+            let bits = (1u64 << (ones + 1)) - 1;
+            let element_mask = if element == 64 {
+                u64::MAX
+            } else {
+                (1u64 << element) - 1
+            };
+            let bits = if rotate == 0 {
+                bits
+            } else {
+                ((bits >> rotate) | (bits << (element - rotate))) & element_mask
+            };
+            let mut result = 0;
+            let mut at = 0;
+            while at < (if sf { 64 } else { 32 }) {
+                result |= bits << at;
+                at += element;
+            }
+            result
+        } else {
+            let shift = (w >> 10) & 63;
+            if w & (1 << 21) != 0 || (!sf && shift >= 32) {
+                return Err(Fault::Unsupported(w));
+            }
+            let value = reg(s, ((w >> 16) & 31) as usize, false) & mask(sf);
+            match (w >> 22) & 3 {
+                0 => value << shift,
+                1 => value >> shift,
+                2 => {
+                    if sf {
+                        ((value as i64) >> shift) as u64
+                    } else {
+                        ((value as i32) >> shift) as u32 as u64
+                    }
+                }
+                _ => {
+                    if sf {
+                        value.rotate_right(shift)
+                    } else {
+                        (value as u32).rotate_right(shift) as u64
+                    }
                 }
             }
-            _ => {
-                if sf {
-                    b.rotate_right(shift)
-                } else {
-                    (b as u32).rotate_right(shift) as u64
-                }
-            }
+        } & mask(sf);
+        let value = match opc {
+            0 | 3 => a & b,
+            1 => a | b,
+            _ => a ^ b,
         };
-        put(s, rd, (reg(s, rn, false) ^ shifted) & mask(sf), false);
-    } else if w & 0x3f000000 == 0x39000000 && ((w >> 22) & 3) <= 1 {
+        if opc == 3 {
+            s.nzcv = (if value & (if sf { 1 << 63 } else { 1 << 31 }) != 0 {
+                1 << 31
+            } else {
+                0
+            }) | (if value == 0 { 1 << 30 } else { 0 });
+        }
+        put(s, rd, value, immediate && opc != 3);
+    } else if w & 0x1f000000 == 0x10000000 {
+        let encoded = (((w >> 5) & 0x7ffff) << 2) | ((w >> 29) & 3);
+        let delta = ((encoded << 11) as i32 >> 11) as i64 as u64;
+        let value = if w >> 31 != 0 {
+            (s.pc & !4095).wrapping_add(delta.wrapping_mul(4096))
+        } else {
+            s.pc.wrapping_add(delta)
+        };
+        put(s, rd, value, false);
+    } else if w & 0x7fe00c00 == 0x1a800000 {
+        let selected = if condition((w >> 12) & 15, s.nzcv) {
+            rn
+        } else {
+            ((w >> 16) & 31) as usize
+        };
+        put(s, rd, reg(s, selected, false) & mask(sf), false);
+    } else if (w & 0x3f000000 == 0x39000000 || w & 0x3f200c00 == 0x38200800) && ((w >> 22) & 3) <= 1
+    {
         // STR/LDR unsigned immediate
         let bytes = 1u8 << (w >> 30);
-        let address = reg(s, rn, true).wrapping_add((((w >> 10) & 4095) as u64) * bytes as u64);
+        let offset = if w & 0x3f200c00 == 0x38200800 {
+            let option = (w >> 13) & 7;
+            let value = reg(s, ((w >> 16) & 31) as usize, false);
+            let extended = match option {
+                2 => value as u32 as u64,
+                3 | 7 => value,
+                6 => value as i32 as i64 as u64,
+                _ => return Err(Fault::Unsupported(w)),
+            };
+            extended.wrapping_shl(if w & (1 << 12) != 0 { w >> 30 } else { 0 })
+        } else {
+            (((w >> 10) & 4095) as u64) * bytes as u64
+        };
+        let address = reg(s, rn, true).wrapping_add(offset);
         if w & (1 << 22) != 0 {
             let value = m.read(address, bytes)?;
             put(

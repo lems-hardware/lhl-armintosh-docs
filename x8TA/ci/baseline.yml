@@ -17,6 +17,7 @@ jobs:
       - run: python3 tools/baseline.py --iterations 100000 --repeats 3
       - run: python3 tools/execution_suite.py --iterations 10000 --random-programs 16 --repeats 3
       - run: python3 tools/extended_baseline.py --iterations 10000 --repeats 3
+      - run: python3 tools/elf_suite.py --iterations 1000 --repeats 3
       - uses: actions/upload-artifact@v4
         with:
           name: baseline-evidence
