@@ -1,13 +1,30 @@
-## lhl-armintosh-docs
+# lhl-armintosh-docs
 
 Research into running **ARM64 software, eventually ARM64 macOS, on x86-64 hardware**, using the Framework Laptop 13 Pro as the target platform.
 
 **x8TA is the translation subsystem within this repository.** Its initial work covers source audits, execution architecture and a Linux-hosted correctness/performance harness. The wider Armintosh project will also need a boot environment, platform devices and hardware backends. I thought I'd just fork a project and go from there, but apparently I'm researching from actual academic papers...
 
-Specs:
+**Platform:** Framework Laptop 13 Pro, Intel Core Ultra X7 358H, Linux x86-64 development host.
+
+**Coverage:** Stage 1 source audits, execution experiments and research through December 13, 2026.
+
+## Contents
+
+- [Platform](#platform)
+- [Current result and limits](#current-result-and-limits)
+- [Research milestones](#research-milestones)
+- [Initial performance evidence](#initial-performance-evidence)
+- [Documentation and evidence](#documentation-and-evidence)
+- [Research priorities](#research-priorities)
+- [Project scope](#project-scope)
+- [License](#license)
+- [Related repositories](#related-repositories)
+- [Credits](#credits)
+
+## Platform
 
 | Component | Hardware / tested environment |
-|---|---|
+| --- | --- |
 | Laptop | Framework Laptop 13 Pro |
 | Processor | Intel Core Ultra X7 358H, Panther Lake |
 | Integrated graphics | Intel Arc B390 (Xe3), `8086:B082` |
@@ -19,12 +36,12 @@ Specs:
 
 The translation direction is **ARM64 to x86-64**. The goal is to retain ARM macOS components instead of depending on discontinued Intel macOS components. No macOS release has been booted by x8TA.
 
-## Current Progress
+## Current result and limits
 
 **Research status: Stage 1, December 13, 2026. The optimized AOT backend passes 3,248 full-state comparisons against QEMU and the reference, plus 98,592 entry/budget and 1,040 fault/SP comparisons against the reference per variant. Repeated steady-state measurements are about 2× faster than QEMU on two bounded kernels. Full-system execution and macOS integration remain unimplemented.**
 
 | Component | Status | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Anathema source audit | Source review and isolated tests recorded | 22 decoder/emitter tests pass; a known ignored emitter defect and PACGA mismatch were reproduced. |
 | Stambha source audit | Source review and compiler tests recorded | 1,602 passed, 21 ignored; separate SM3/SM4 QEMU checks passed. Engine, shadow MMU and boot host remain unexecuted. |
 | Linux baseline harness | Working in recorded run | Builds static x86-64 and ARM64 ELF workloads from the same C source. |
@@ -42,7 +59,7 @@ The translation direction is **ARM64 to x86-64**. The goal is to retain ARM macO
 
 These results are specific to the recorded host and workloads. Source inspection, successful compilation, runtime checks and hardware qualification are recorded separately.
 
-## Research Milestones
+## Research milestones
 
 - **Architecture exploration:** Compared full-system translation, application compatibility layers and a bootable execution monitor. The intended direction preserves ARM software and translates its execution on x86.
 - **Early UEFI demonstration:** A separate three-instruction AOT prototype returned 42 in local x86 tests. Firmware launch was untested. That prototype is not the x8TA engine or evidence of macOS compatibility.
@@ -53,10 +70,10 @@ These results are specific to the recorded host and workloads. Source inspection
 
 The [research log](logs/research-log.md) records the sequence and unresolved questions. Its entries are separate from the Intel Hackintosh project's attempt numbers.
 
-## Initial Performance Evidence
+## Initial performance evidence
 
 | Workload | Native x86-64 median | ARM64 under QEMU median | QEMU/native elapsed ratio |
-|---|---:|---:|---:|
+| --- | ---: | ---: | ---: |
 | Integer arithmetic | 46.735 ms | 87.304 ms | 1.868x |
 | Data-dependent control | 96.541 ms | 65.177 ms | 0.675x |
 | 64 KiB memory working set | 36.267 ms | 81.089 ms | 2.236x |
@@ -65,7 +82,7 @@ These are **baseline workload measurements, not x8TA performance**. The ARM cont
 
 The [baseline evidence](logs/baseline-evidence.md) records timing scope, hashes, raw samples and limitations. QEMU is running in user mode; full-system MMU overhead is absent.
 
-## Documentation and Evidence
+## Documentation and evidence
 
 - [Technical findings](TECHNICAL-FINDINGS.md) - architecture, reuse decisions, research implications and open questions.
 - [Source audits](SOURCE-AUDITS.md) - pinned implementation evidence and qualification limits.
@@ -78,7 +95,7 @@ The [baseline evidence](logs/baseline-evidence.md) records timing scope, hashes,
 - [Research papers](research/papers.md) - bibliography and applicability notes.
 - [x8TA subsystem](x8TA/README.md) - harness source, commands, architecture decision and development boundaries.
 
-## Research Priorities
+## Research priorities
 
 1. **Correctness:** Expand the bounded instruction-state oracle to exception comparison and physical Apple Silicon. Record accepted cases and oracle failures explicitly.
 2. **Execution design:** Choose a reusable decoder boundary, intermediate representation and host-service interface before selecting a permanent execution ABI.
@@ -86,7 +103,7 @@ The [baseline evidence](logs/baseline-evidence.md) records timing scope, hashes,
 4. **Memory:** Qualify direct mappings, 16 KiB guest pages, permissions, invalidation and precise faults. Assess shadow paging and VMX/EPT without assuming either is a free speedup.
 5. **Later integration:** Gate full-system Linux and multicore before bare-metal and macOS work. Investigate B390 graphics and networking after execution correctness and performance are established.
 
-## Project Scope
+## Project scope
 
 This repository holds Armintosh research documentation, evidence and the initial x8TA development harness. It is not a working ARM macOS distribution or installation guide.
 
@@ -100,7 +117,7 @@ Original material in this repository is covered by the [Creative Commons Attribu
 
 Third-party papers, source code and other materials retain their respective licenses. Anathema and Stambha code has been inspected but is not redistributed here. Any future code reuse must preserve the applicable notices and license terms.
 
-## Related Repositories
+## Related repositories
 
 - [lhl-hackintosh-docs](https://github.com/lems-hardware/lhl-hackintosh-docs) - Panther Lake Intel macOS bring-up and hardware evidence.
 - [lhl-be211-wireless](https://github.com/lems-hardware/lhl-be211-wireless) - experimental BE211 wireless research.

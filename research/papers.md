@@ -1,9 +1,24 @@
 # Research papers and applicability
 
-Reviewed through December 13, 2026. My initial review used accessible author manuscripts and institutional abstracts. I subsequently accessed the full PDFs of BTMMU, Captive (2016), the AArch64 floating-point paper and EXAMINER. The notes distinguish implementation details from applicability to x8TA; none of the papers' experimental results has been reproduced here.
+**Scope:** System-level DBT, memory virtualization, floating-point translation and differential testing for x8TA.
+
+**Coverage:** Research reviewed through December 13, 2026; applicability and full-text findings.
+
+## Contents
+
+- [Review scope](#review-scope)
+- [Paper collection](#paper-collection)
+- [Experiments suggested by the collection](#experiments-suggested-by-the-collection)
+- [Full-text findings](#full-text-findings)
+
+## Review scope
+
+My initial review used accessible author manuscripts and institutional abstracts. I subsequently accessed the full PDFs of BTMMU, Captive (2016), the AArch64 floating-point paper and EXAMINER. The notes distinguish implementation details from applicability to x8TA; none of the papers' experimental results has been reproduced here.
+
+## Paper collection
 
 | Paper | Link | Relevance / boundary |
-|---|---|---|
+| --- | --- | --- |
 | Hardware acceleration of QEMU MMU for AArch64 on x86-64 full-system emulation, Poletaev et al., 2025 | [Original PDF](https://www.mathnet.ru/links/9231afd55920219bfc1d31381cf39acf/tisp1089.pdf), [record](https://www.mathnet.ru/eng/tisp1089) | Full text reviewed from the local PDF. Direct mappings, fault-driven fills and retained contexts; reduced address-space assumptions and workload-dependent regressions. |
 | A Retargetable System-Level DBT Hypervisor, Spink et al., 2020 | [DOI 10.1145/3386161](https://doi.org/10.1145/3386161), [author manuscript](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/276634237/Spink_2020_ACM_Trans._Comput._Syst_Retargetable_System_Level_AAM.pdf) | Captive, generated translation and host page-table control; execution engine uses a host VM. |
 | BTMMU: An Efficient and Versatile Cross-ISA Memory Virtualization, Huang et al., 2021 | [DOI 10.1145/3453933.3454015](https://dl.acm.org/doi/epdf/10.1145/3453933.3454015) | Evaluated on real Loongson 3A4000 hardware with Dual-TLB support, MID-tagged address spaces and dedicated MMU exception entrances. Its hardware-specific mechanism is unavailable directly on Panther Lake. |
@@ -46,9 +61,4 @@ The four source PDFs were reviewed locally and are not redistributed in this rep
 
 ### Captive - TOCS 2020, sections 2.3.2–2.3.3
 
-The [Edinburgh author manuscript](https://www.pure.ed.ac.uk/ws/portalfiles/portal/138858871/A_Retargetable_System_Level_SPINK_DOA27022020_AFV.pdf)
-describes DAG specialization and a live-range allocator related to simplified
-graph coloring, with dead-instruction elimination. This differs from the 2016
-linear-scan description. My current usage-ranked retention scheme is simpler;
-its [measured optimizations](../logs/optimization-evidence.md) are independent
-experiments, not a reproduction of Captive's compiler or SPEC results.
+The [Edinburgh author manuscript](https://www.pure.ed.ac.uk/ws/portalfiles/portal/138858871/A_Retargetable_System_Level_SPINK_DOA27022020_AFV.pdf) describes DAG specialization and a live-range allocator related to simplified graph coloring, with dead-instruction elimination. This differs from the 2016 linear-scan description. My current usage-ranked retention scheme is simpler; its [measured optimizations](../logs/optimization-evidence.md) are independent experiments, not a reproduction of Captive's compiler or SPEC results.

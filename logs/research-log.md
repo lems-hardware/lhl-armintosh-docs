@@ -1,6 +1,22 @@
 # Armintosh research log
 
+**Platform:** Framework Laptop 13 Pro; Linux-hosted ARM64-to-x86-64 research.
+
+**Coverage:** Initial exploration and recorded Stage 1 experiments through December 13, 2026.
+
 This log is independent of the Intel Hackintosh attempt journal. Entries record local observations, static findings and decisions without treating upstream claims as local hardware verification.
+
+## Contents
+
+- [Initial exploration - before December 13, 2026](#initial-exploration---before-december-13-2026)
+- [December 13, 2026 - source identity and architecture audit](#december-13-2026---source-identity-and-architecture-audit)
+- [December 13, 2026 - hosted baseline](#december-13-2026---hosted-baseline)
+- [December 13, 2026 - full-text paper review](#december-13-2026---full-text-paper-review)
+- [December 13, 2026 - instruction reference and execution audit](#december-13-2026---instruction-reference-and-execution-audit)
+- [December 13, 2026 - bounded AOT code-generation benchmarks](#december-13-2026---bounded-aot-code-generation-benchmarks)
+- [December 13, 2026 - state-aware AOT execution](#december-13-2026---state-aware-aot-execution)
+- [December 13, 2026 - native optimization and research experiments](#december-13-2026---native-optimization-and-research-experiments)
+- [Decisions and rejected assumptions](#decisions-and-rejected-assumptions)
 
 ## Initial exploration - before December 13, 2026
 
@@ -40,6 +56,22 @@ Stambha's isolated compiler library suite completed with 1,602 passed, zero fail
 
 Outcome: the instruction correctness path is working for the bounded slice. Native code generation, precise guest exceptions, physical Apple Silicon and bare-metal qualification remain open. See [instruction evidence](instruction-evidence.md) and [ADR 0002](../x8TA/docs/adr/0002-reference-state-and-oracle.md).
 
+## December 13, 2026 - bounded AOT code-generation benchmarks
+
+Implemented a two-shape ARM64-to-x86 assembly backend and matched freestanding benchmark driver. Corrected an initial native-baseline inlining mismatch before retaining two seven-sample trials. Thirty-two fixtures agree on results, RAM, counter, key and NZCV against native C, QEMU and the architectural reference; ten Python tests pass. Recorded build time, emission samples and code size. The generated loops use a temporary kernel ABI and direct RAM pointer; general translation, full-state native execution, dispatch and MMU costs remain open. See [code-generation evidence](codegen-evidence.md).
+
+## December 13, 2026 - state-aware AOT execution
+
+Extended assembly generation to individual admitted instructions, with the full architectural record, checked RAM, terminal PC, instruction budgets and direct internal branch labels. All 2,176 full-record comparisons pass against QEMU and the reference. Thirteen local failure/entry checks and twelve Python tests pass.
+
+Measured full-state execution and compiled host re-entry at one- and 32-instruction quanta alongside native C, specialized loops and QEMU. Eager state and flag materialization plus checks make this path slower than QEMU in the recorded trial. The specialized loop results omit these costs. See [state-codegen evidence](state-codegen-evidence.md).
+
+## December 13, 2026 - native optimization and research experiments
+
+I used Captive's code-production and specialization discussions to guide retained guest registers, deferred flags/PC, straight-line budget reservation and invariant address reuse. The optimized default preserves full records and exact budget/ fault exits. Each of nine variants passed 3,248 QEMU/reference full-state checks, 98,592 reference entry/budget checks and 1,040 reference fault/SP checks.
+
+Repeated matched timings beat QEMU on both bounded kernels. Hardware counters confirm fewer retired instructions. The LAHF/SETO variant was correct but slower than the selected capture path. Other partial changes did not close the memory performance gap alone. I recorded all variants together with code growth and measurement limits in [optimization evidence](optimization-evidence.md).
+
 ## Decisions and rejected assumptions
 
 - Current Anathema's Intel component reuse does not meet the ARM-only objective; the historical translator is audited separately.
@@ -47,41 +79,3 @@ Outcome: the instruction correctness path is working for the bounded slice. Nati
 - Stambha implements shadow paging and register retention; my audit focuses on the costs and boundaries of those implementations.
 - Bare-metal execution is not automatically faster than hosted execution. Faults, mappings and generated-code costs require measurements.
 - Paper speedups and successful workload checks do not establish 75%-native throughput or complete architectural correctness.
-
-## December 13, 2026 - bounded AOT code-generation benchmarks
-
-Implemented a two-shape ARM64-to-x86 assembly backend and matched freestanding
-benchmark driver. Corrected an initial native-baseline inlining mismatch before
-retaining two seven-sample trials. Thirty-two fixtures agree on results, RAM,
-counter, key and NZCV against native C, QEMU and the architectural reference;
-ten Python tests pass. Recorded build time, emission samples and code size.
-The generated loops use a temporary kernel ABI and direct RAM pointer; general
-translation, full-state native execution, dispatch and MMU costs remain open.
-See [code-generation evidence](codegen-evidence.md).
-
-## December 13, 2026 - state-aware AOT execution
-
-Extended assembly generation to individual admitted instructions, with the full
-architectural record, checked RAM, terminal PC, instruction budgets and direct
-internal branch labels. All 2,176 full-record comparisons pass against QEMU and
-the reference. Thirteen local failure/entry checks and twelve Python tests pass.
-
-Measured full-state execution and compiled host re-entry at one- and
-32-instruction quanta alongside native C, specialized loops and QEMU. Eager state
-and flag materialization plus checks make this path slower than QEMU in the
-recorded trial. The specialized loop results omit these costs. See
-[state-codegen evidence](state-codegen-evidence.md).
-
-## December 13, 2026 - native optimization and research experiments
-
-I used Captive's code-production and specialization discussions to guide retained
-guest registers, deferred flags/PC, straight-line budget reservation and invariant
-address reuse. The optimized default preserves full records and exact budget/
-fault exits. Each of nine variants passed 3,248 QEMU/reference full-state checks,
-98,592 reference entry/budget checks and 1,040 reference fault/SP checks.
-
-Repeated matched timings beat QEMU on both bounded kernels. Hardware counters
-confirm fewer retired instructions. The LAHF/SETO variant was correct but slower
-than the selected capture path. Other partial changes did not close the memory
-performance gap alone. I recorded all variants together with code growth and
-measurement limits in [optimization evidence](optimization-evidence.md).

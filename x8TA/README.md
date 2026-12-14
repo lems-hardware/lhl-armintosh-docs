@@ -1,14 +1,24 @@
 # x8TA
 
-Stage 1 research workspace for an ARM64-to-x86-64 execution engine. The first
-deliverables are pinned source audits and a Linux-hosted baseline harness.
-A bounded architectural reference and QEMU instruction oracle are implemented.
-The AOT assembly backend lowers the admitted instruction subset through the
-architectural record. Its optimized default passes 3,248 full-record comparisons
-in the expanded suite, plus exact entry/budget/fault checks. Full-system
-execution and macOS integration remain unimplemented.
+**Platform:** Linux x86-64 development host; ARM64 guest instruction streams and x86-64 native output.
 
-## Run
+**Coverage:** Stage 1 source audits, architectural reference, correctness harnesses and native execution experiments, December 13, 2026.
+
+## Contents
+
+- [Current result and limits](#current-result-and-limits)
+- [Baseline workloads](#baseline-workloads)
+- [Instruction correctness](#instruction-correctness)
+- [Research](#research)
+- [Bounded code-generation benchmarks](#bounded-code-generation-benchmarks)
+- [State-aware native execution](#state-aware-native-execution)
+- [Optimization experiments](#optimization-experiments)
+
+## Current result and limits
+
+Stage 1 research workspace for an ARM64-to-x86-64 execution engine. The first deliverables are pinned source audits and a Linux-hosted baseline harness. A bounded architectural reference and QEMU instruction oracle are implemented. The AOT assembly backend lowers the admitted instruction subset through the architectural record. Its optimized default passes 3,248 full-record comparisons in the expanded suite, plus exact entry/budget/fault checks. Full-system execution and macOS integration remain unimplemented.
+
+## Baseline workloads
 
 On Linux x86-64 with Python 3, Clang, LLD and qemu-aarch64:
 
@@ -17,30 +27,13 @@ python3 -m unittest discover -s tests -v
 python3 tools/baseline.py --cpu 0 --iterations 20000000 --repeats 7 --output results/baseline-cpu0.json
 ```
 
-Choose a CPU in your allowed affinity mask. The harness also discovers local
-tools in `.tools/root/usr/bin`; `--clang`, `--linker`, `--qemu` override them.
-No root privileges are required to build or run. A CI workflow template is provided in `ci/baseline.yml`; it installs dependencies
-on a disposable runner and runs the same checksum suite. It has not been enabled
-or executed on GitHub.
+Choose a CPU in your allowed affinity mask. The harness also discovers local tools in `.tools/root/usr/bin`; `--clang`, `--linker`, `--qemu` override them. No root privileges are required to build or run. A CI workflow template is provided in `ci/baseline.yml`; it installs dependencies on a disposable runner and runs the same checksum suite. It has not been enabled or executed on GitHub.
 
-The same freestanding C source is compiled into static ELF files for x86-64-v2
-and ARMv8-A. Three scalar workloads exercise dependent integer arithmetic,
-data-dependent control, and a 64 KiB memory working set. Auto-vectorization and
-unrolling are disabled. This is an intentionally constrained baseline, not
-peak native performance or equivalent machine-instruction sequences.
+The same freestanding C source is compiled into static ELF files for x86-64-v2 and ARMv8-A. Three scalar workloads exercise dependent integer arithmetic, data-dependent control, and a 64 KiB memory working set. Auto-vectorization and unrolling are disabled. This is an intentionally constrained baseline, not peak native performance or equivalent machine-instruction sequences.
 
-Each backend is checked against an independent Python model over 48 combinations
-of workload, count and seed (96 backend comparisons). Timed runs compare output
-checksums between backends as well. The memory workload includes initialization.
-Each process warms its workload for 4096 iterations before internal monotonic
-timing; process wall time is separately recorded. QEMU is invoked with `-cpu max`.
-These are **user-mode TCG** measurements with host Linux syscalls, not full-system
-emulation, guest page-table walking, or shadow-MMU measurements.
+Each backend is checked against an independent Python model over 48 combinations of workload, count and seed (96 backend comparisons). Timed runs compare output checksums between backends as well. The memory workload includes initialization. Each process warms its workload for 4096 iterations before internal monotonic timing; process wall time is separately recorded. QEMU is invoked with `-cpu max`. These are **user-mode TCG** measurements with host Linux syscalls, not full-system emulation, guest page-table walking, or shadow-MMU measurements.
 
-Results retain raw samples, medians, median absolute deviations, commands, source
-and binary hashes, tool versions/hashes, CPU model/flags, affinity and governor.
-The command fails on missing QEMU, bad output, checksum mismatch or execution
-failure; it never silently drops the emulated backend.
+Results retain raw samples, medians, median absolute deviations, commands, source and binary hashes, tool versions/hashes, CPU model/flags, affinity and governor. The command fails on missing QEMU, bad output, checksum mismatch or execution failure; it never silently drops the emulated backend.
 
 ```sh
 python3 tools/compare.py results/baseline-cpu0.json results/repeat-cpu0.json
@@ -48,13 +41,7 @@ python3 tools/compare.py results/baseline-cpu0.json results/repeat-cpu0.json
 python3 tools/compare.py results/baseline-cpu0.json results/repeat-cpu0.json --max-regression-percent 10
 ```
 
-Comparison refuses changed source, binaries, tools, configuration or recorded
-host metadata. This intentionally supports same-build repeatability checks first;
-compiler/engine changes need a separately reviewed comparison policy. Shared CI
-runners have no automatic timing threshold. Frequency, temperature and background
-load are not controlled by this harness. Pinning a logical CPU does not prove its
-P/E core class or stabilize frequency. A QEMU/native ratio below one is allowed:
-compiler lowering and branch behavior can differ and require disassembly review.
+Comparison refuses changed source, binaries, tools, configuration or recorded host metadata. This intentionally supports same-build repeatability checks first; compiler/engine changes need a separately reviewed comparison policy. Shared CI runners have no automatic timing threshold. Frequency, temperature and background load are not controlled by this harness. Pinning a logical CPU does not prove its P/E core class or stabilize frequency. A QEMU/native ratio below one is allowed: compiler lowering and branch behavior can differ and require disassembly review.
 
 ## Instruction correctness
 
@@ -66,26 +53,13 @@ cargo build --locked
 python3 tools/instruction_oracle.py
 ```
 
-`--clang`, `--linker`, `--qemu` and `--runner` select explicit tools. The initial
-run passed **136 programs × 16 states = 2,176 comparisons**, with zero skipped
-cases. Nine Python harness tests and six Rust tests passed separately.
+`--clang`, `--linker`, `--qemu` and `--runner` select explicit tools. The initial run passed **136 programs × 16 states = 2,176 comparisons**, with zero skipped cases. Nine Python harness tests and six Rust tests passed separately.
 
-`crates/core` is an allocation-free `no_std` reference interpreter. The hosted
-adapter supplies bounded RAM and file I/O. The admitted integer, branch and
-ordinary-RAM slice compares X0–X30, SP, terminal PC, NZCV, preserved FPCR/FPSR,
-all preserved vector registers and 256 RAM bytes. It does not implement FP/NEON,
-PAC, atomics, system instructions or a guest MMU. This is correctness plumbing;
-interpreter throughput is not a prediction of eventual translated performance.
+`crates/core` is an allocation-free `no_std` reference interpreter. The hosted adapter supplies bounded RAM and file I/O. The admitted integer, branch and ordinary-RAM slice compares X0–X30, SP, terminal PC, NZCV, preserved FPCR/FPSR, all preserved vector registers and 256 RAM bytes. It does not implement FP/NEON, PAC, atomics, system instructions or a guest MMU. This is correctness plumbing; interpreter throughput is not a prediction of eventual translated performance.
 
-Each backend must return exactly the requested records. Oracle errors and
-length/state mismatches fail the run. Generated ELF/code files, input records
-and the seed manifest remain in `build/instruction-oracle/`; mismatching outputs
-are saved under its `failure/` directory. Reports contain source, tool and binary
-hashes. The output directory is a single-run workspace; use separate checkouts
-for concurrent runs.
+Each backend must return exactly the requested records. Oracle errors and length/state mismatches fail the run. Generated ELF/code files, input records and the seed manifest remain in `build/instruction-oracle/`; mismatching outputs are saved under its `failure/` directory. Reports contain source, tool and binary hashes. The output directory is a single-run workspace; use separate checkouts for concurrent runs.
 
-See the [state protocol decision](docs/adr/0002-reference-state-and-oracle.md) and
-[instruction evidence](../logs/instruction-evidence.md) for admission and limits.
+See the [state protocol decision](docs/adr/0002-reference-state-and-oracle.md) and [instruction evidence](../logs/instruction-evidence.md) for admission and limits.
 
 ## Research
 
@@ -94,9 +68,7 @@ See the [state protocol decision](docs/adr/0002-reference-state-and-oracle.md) a
 - [Architecture decision](docs/adr/0001-host-independent-core.md): initial boundaries.
 - [Recorded validation](../logs/baseline-evidence.md): actual runs and qualification limits.
 
-Upstream checkouts are ignored research inputs. No third-party translator code
-has been copied into the x8TA implementation. Anathema's historical MIT code and
-Stambha's GPL/mixed components need their notices preserved if later incorporated.
+Upstream checkouts are ignored research inputs. No third-party translator code has been copied into the x8TA implementation. Anathema's historical MIT code and Stambha's GPL/mixed components need their notices preserved if later incorporated.
 
 ## Bounded code-generation benchmarks
 
@@ -105,13 +77,7 @@ cargo build --locked
 python3 tools/codegen_bench.py --iterations 200000000 --repeats 7 --cpu 0
 ```
 
-This admits two specific loops, emits x86 assembly and uses Clang to assemble
-and link it. It compares native C, generated code and QEMU using internal
-kernel timing. The architectural interpreter and Python model check small
-fixtures. See [recorded results and limits](../logs/codegen-evidence.md).
-This backend has a temporary kernel ABI and direct access to a vetted RAM cell;
-it is separate from the full-state reference runner and has no general dispatch,
-MMU or exception machinery.
+This admits two specific loops, emits x86 assembly and uses Clang to assemble and link it. It compares native C, generated code and QEMU using internal kernel timing. The architectural interpreter and Python model check small fixtures. See [recorded results and limits](../logs/codegen-evidence.md). This backend has a temporary kernel ABI and direct access to a vetted RAM cell; it is separate from the full-state reference runner and has no general dispatch, MMU or exception machinery.
 
 ## State-aware native execution
 
@@ -120,12 +86,7 @@ cargo build --locked
 python3 tools/state_codegen_check.py --iterations 20000000 --repeats 7
 ```
 
-This builds the state-aware emitter's stream and shared-library adapters,
-compares full records against QEMU and the reference, checks local exits, and
-measures native C, specialized, full-state and host-dispatch modes. Results and
-qualification limits are in [state-codegen evidence](../logs/state-codegen-evidence.md).
-The generated code has checked ordinary RAM access and settles cached state
-at API exits; it does not implement a guest MMU, full exceptions or arbitrary ARM64 software.
+This builds the state-aware emitter's stream and shared-library adapters, compares full records against QEMU and the reference, checks local exits, and measures native C, specialized, full-state and host-dispatch modes. Results and qualification limits are in [state-codegen evidence](../logs/state-codegen-evidence.md). The generated code has checked ordinary RAM access and settles cached state at API exits; it does not implement a guest MMU, full exceptions or arbitrary ARM64 software.
 
 ## Optimization experiments
 
@@ -136,9 +97,4 @@ python3 tools/repeat_codegen_bench.py --qualification results/tuning.json
 python3 tools/profile_codegen.py --qualification results/tuning.json
 ```
 
-The full tuning suite checks all nine variants against QEMU and the reference,
-including exact entry/budget and fault-state comparisons. The repeat verifies
-qualified library/comparator hashes before timing. User-mode PMU measurements
-are optional. The historical eager comparison requires commit `f7fb34a` in the
-checkout history and the recorded compiler baseline. Results and rejected
-variants are recorded in [optimization evidence](../logs/optimization-evidence.md).
+The full tuning suite checks all nine variants against QEMU and the reference, including exact entry/budget and fault-state comparisons. The repeat verifies qualified library/comparator hashes before timing. User-mode PMU measurements are optional. The historical eager comparison requires commit `f7fb34a` in the checkout history and the recorded compiler baseline. Results and rejected variants are recorded in [optimization evidence](../logs/optimization-evidence.md).
