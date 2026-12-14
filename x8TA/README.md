@@ -2,7 +2,7 @@
 
 **Platform:** Linux x86-64 development host; ARM64 guest instruction streams and x86-64 native output.
 
-**Coverage:** Stage 1 source audits, architectural reference, correctness harnesses and native execution experiments, December 13, 2026.
+**Coverage:** Stage 1 source audits, architectural reference, correctness harnesses and native execution experiments, through December 14, 2026.
 
 ## Contents
 
@@ -13,10 +13,11 @@
 - [Bounded code-generation benchmarks](#bounded-code-generation-benchmarks)
 - [State-aware native execution](#state-aware-native-execution)
 - [Optimization experiments](#optimization-experiments)
+- [Control-flow execution and persistent cache](#control-flow-execution-and-persistent-cache)
 
 ## Current result and limits
 
-Stage 1 research workspace for an ARM64-to-x86-64 execution engine. The first deliverables are pinned source audits and a Linux-hosted baseline harness. A bounded architectural reference and QEMU instruction oracle are implemented. The AOT assembly backend lowers the admitted instruction subset through the architectural record. Its optimized default passes 3,248 full-record comparisons in the expanded suite, plus exact entry/budget/fault checks. Full-system execution and macOS integration remain unimplemented.
+Stage 1 research workspace for an ARM64-to-x86-64 execution engine. The first deliverables are pinned source audits and a Linux-hosted baseline harness. A bounded architectural reference and QEMU instruction oracle are implemented. The AOT assembly backend lowers the admitted instruction subset through the architectural record. Four dispatch/link configurations pass 4,336 full-record comparisons each in the expanded control-flow suite, plus exact entry/budget/fault checks. Full-system execution and macOS integration remain unimplemented.
 
 ## Baseline workloads
 
@@ -98,3 +99,20 @@ python3 tools/profile_codegen.py --qualification results/tuning.json
 ```
 
 The full tuning suite checks all nine variants against QEMU and the reference, including exact entry/budget and fault-state comparisons. The repeat verifies qualified library/comparator hashes before timing. User-mode PMU measurements are optional. The historical eager comparison requires commit `f7fb34a` in the checkout history and the recorded compiler baseline. Results and rejected variants are recorded in [optimization evidence](../logs/optimization-evidence.md).
+
+## Control-flow execution and persistent cache
+
+```sh
+cargo build --locked
+python3 tools/execution_suite.py --iterations 20000000 --repeats 7 --output results/execution-suite-qualified.json
+python3 tools/execution_suite.py --iterations 20000000 --repeats 7 --output results/execution-suite-repeat.json
+python3 tools/compare_execution.py results/execution-suite-qualified.json results/execution-suite-repeat.json
+python3 tools/cache_costs.py --qualification results/execution-suite-qualified.json
+python3 tools/extended_baseline.py --iterations 20000000 --repeats 7
+```
+
+The suite admits BL, BR, BLR and RET alongside the existing integer/control/RAM instructions. It compares direct linking against shared dispatch and linear lookup against a checked relative jump table. The emitter defaults to direct linking and linear dispatch; `state_codegen.emit(words, dispatch='table')` selects the table. Each of four configurations passes 4,336 complete QEMU/reference records, 59,800 entry/budget checks and 1,100 memory/SP/indirect-target checks in the recorded corpus. The suite also executes a freestanding checksum image extracted from assembled ARM64 ELF text; it is not a general ELF loader or Linux process runtime.
+
+Persistent AOT entries key assembly, tool binaries, adapter source and flags, and verify both binary hashes on hits. The cache-cost harness independently rebuilds qualified artifacts and measures emission, construction and verified reuse. The comparison tool refuses changed identities and optionally gates same-build timing regressions with `--max-regression-percent`; the short checksum image is excluded from throughput gating. Larger memory, FP, SIMD and atomic workloads in `extended_baseline.py` run on native x86/QEMU only.
+
+See [execution evidence](../logs/execution-evidence.md) and the [control-flow/cache decision](docs/adr/0005-bounded-control-flow-and-cache.md) for repeated timings, measurement corrections, rejected dispatch variants and qualification limits. CI remains a template and has not been run on GitHub.

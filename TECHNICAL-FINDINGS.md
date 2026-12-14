@@ -2,7 +2,7 @@
 
 **Platform:** Framework Laptop 13 Pro, ARM64 guest software on x86-64 hardware; Linux-hosted development.
 
-**Coverage:** initial research and x8TA baseline work through December 13, 2026.
+**Coverage:** initial research and x8TA baseline work through December 14, 2026.
 
 **Evidence:** [source audits](SOURCE-AUDITS.md), [research log](logs/research-log.md), and [baseline record](logs/baseline-evidence.md).
 
@@ -22,6 +22,8 @@
 The project investigates ARM64-to-x86-64 translation as a path to running ARM macOS on PC hardware without Intel macOS dependencies. x8TA is the execution/translation subsystem; the surrounding project also needs a boot path, devices and graphics.
 
 The Linux baseline compares equivalent C workloads compiled for x86 and ARM against a Python model and records native/QEMU user-mode performance. The optimized AOT backend passes 3,248 full-record comparisons against QEMU and the reference, plus exact entry/budget and fault-state checks. Repeated steady-state execution beats QEMU on both bounded kernels; the [optimization experiments](logs/optimization-evidence.md) include intermediate failures, hardware counters and code growth.
+
+The [expanded execution suite](logs/execution-evidence.md) adds BL, BR, BLR and RET, direct-link ablations and checked table dispatch. Each configuration passes 4,336 full-record comparisons, 59,800 entry/budget checks and 1,100 memory/SP/indirect-target checks in two complete runs. Linked-table execution beats warmed QEMU by about 1.15–2.68x across four bounded workloads. Native-C workload ratios vary and do not establish general 75%-native throughput. A freestanding checksum image runs correctly; arbitrary ELF loading and guest syscalls remain absent. Separate larger-memory, FP, SIMD and atomic workloads establish native/QEMU baselines only.
 
 The initial [eager-state measurements](logs/state-codegen-evidence.md) and earlier [specialized loop results](logs/codegen-evidence.md) remain separate evidence. Historical Anathema and Stambha tests are recorded in the [runtime audit](logs/instruction-evidence.md). None of these runs qualifies arbitrary ARM64 applications or macOS.
 

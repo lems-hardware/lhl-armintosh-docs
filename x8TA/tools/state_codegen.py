@@ -24,6 +24,8 @@ def retained_registers(words):
             registers = [rn, rd]
         elif w & 0x7e000000 == 0x34000000:
             registers = [rd]
+        if w & 0xfffffc1f in (0xd61f0000, 0xd63f0000, 0xd65f0000): registers.append(rn)
+        if w & 0xfc000000 == 0x94000000 or w & 0xfffffc1f == 0xd63f0000: registers.append(30)
         uses.update(n for n in registers if n != 31)
     hosts = [("rbx", "ebx"), ("r12", "r12d"), ("r13", "r13d"),
              ("r14", "r14d"), ("r15", "r15d")]
@@ -41,19 +43,23 @@ def invariant_memory_base(words):
         elif (w & 0x1f800000 in (0x12800000, 0x11000000)
               or w & 0x7f200000 == 0x4a000000):
             written.add(rd)
+        if w & 0xfc000000 == 0x94000000 or w & 0xfffffc1f == 0xd63f0000: written.add(30)
     choices = [n for n in bases if n not in written]
     return min(choices, key=lambda n: (-bases[n], n)) if choices else None
 
 
-def emit(words, *, cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_budget=True, fast_addr=True, fuse_flags=True, lahf=False):
+def emit(words, *, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_budget=True, fast_addr=True, fuse_flags=True, lahf=False):
     if not 1 <= len(words) <= 64 or any(not 0 <= w <= 0xffffffff for w in words):
         raise ValueError('program must contain 1..64 words')
+    if dispatch not in ('linear', 'table'):
+        raise ValueError('dispatch must be linear or table')
     pinned = retained_registers(words) if cache else {}
     address_base = invariant_memory_base(words) if fast_addr else None
     preserved = list(pinned.values()) + ([('rbp','ebp')] if address_base is not None else [])
     def control(w):
-        return (w & 0xfc000000 == 0x14000000 or w & 0xff000010 == 0x54000000
-                or w & 0x7e000000 == 0x34000000)
+        return (w & 0x7c000000 == 0x14000000 or w & 0xff000010 == 0x54000000
+                or w & 0x7e000000 == 0x34000000
+                or w & 0xfffffc1f in (0xd61f0000, 0xd63f0000, 0xd65f0000))
     fused = set()
     if batch_budget and lazy and fuse_flags:
         fused = {i for i in range(1,len(words)) if words[i] & 0xff000010 == 0x54000000
@@ -71,9 +77,19 @@ def emit(words, *, cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_b
         out.extend([f'mov {source},%rbp',f'sub ${oracle.DATA},%rbp', 'lea 800(%rdi,%rbp),%r11'])
     if lazy: out.append('xor %ecx,%ecx')  # 0=materialized, 2=ADD, 3=SUB
     out.append('mov 256(%rdi),%rax')
-    for i in range(len(words)+1):
-        out += [f'cmp ${oracle.CODE+4*i},%rax', f'je .Li{i}']
-    out += ['mov $4,%eax', 'jmp .Lreturn']
+    out.append('.Ldispatch:')
+    if dispatch == 'table':
+        out.extend(['mov %rax,%rdx', f'sub ${oracle.CODE},%rdx',
+                    f'cmp ${4*len(words)},%rdx', 'ja .Linvalid',
+                    'test $3,%edx', 'jnz .Linvalid', 'shr $2,%rdx',
+                    'lea .Ltargets(%rip),%rax', 'movslq (%rax,%rdx,4),%rdx',
+                    'add %rdx,%rax', 'jmp *%rax'])
+    else:
+        for i in range(len(words)+1):
+            out += [f'cmp ${oracle.CODE+4*i},%rax', f'je .Li{i}']
+        out.append('jmp .Linvalid')
+    out += ['.Linvalid:', 'mov %rax,256(%rdi)', 'mov $4,%eax', 'jmp .Lreturn']
+    edges = set()
     if batch_budget:
         for i,length in enumerate(segment_lengths):
             out.extend([f'.Li{i}:', f'cmp ${length},%rsi',f'jb .Lshort{i}',
@@ -98,7 +114,9 @@ def emit(words, *, cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_b
         if value & (1 << (bits-1)): value -= 1 << bits
         n = i+value
         if not 0 <= n <= len(words): raise ValueError('branch outside admitted code')
-        return f'.Li{n}'
+        if link: return f'.Li{n}'
+        edges.add(n)
+        return f'.Ledge{n}'
 
     def flags(sub):
         if lazy:
@@ -221,8 +239,18 @@ def emit(words, *, cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_b
             else:
                 load(rd)
                 out.append(f'mov{ {1:"b",2:"w",4:"l",8:"q"}[size]} '+{1:'%al',2:'%ax',4:'%eax',8:'%rax'}[size]+f',{operand}')
-        elif w & 0xfc000000 == 0x14000000:
+        elif w & 0x7c000000 == 0x14000000:
+            if w & (1<<31):
+                if 30 in pinned: out.append(f'mov ${oracle.CODE+4*(i+1)},%{pinned[30][0]}')
+                else: out.append(f'movq ${oracle.CODE+4*(i+1)},240(%rdi)')
             out.append('jmp '+target(i,w&0x3ffffff,26))
+        elif w & 0xfffffc1f in (0xd61f0000, 0xd63f0000, 0xd65f0000):
+            # Read the target before BLR writes LR, including BLR X30.
+            load(rn)
+            if w & 0xfffffc1f == 0xd63f0000:
+                if 30 in pinned: out.append(f'mov ${oracle.CODE+4*(i+1)},%{pinned[30][0]}')
+                else: out.append(f'movq ${oracle.CODE+4*(i+1)},240(%rdi)')
+            out.append('jmp .Ldispatch')
         elif w & 0xff000010 == 0x54000000:
             if i in fused:
                 # Fallthrough has live native flags. Arbitrary entry/branches
@@ -245,6 +273,8 @@ def emit(words, *, cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_b
         else:
             raise ValueError(f'unsupported instruction {w:08x}')
     out.extend([f'.Li{len(words)}:', f'movq ${oracle.CODE+4*len(words)},256(%rdi)', 'xor %eax,%eax','jmp .Lreturn'])
+    for n in sorted(edges):
+        out.extend([f'.Ledge{n}:', f'mov ${oracle.CODE+4*n},%rax', 'jmp .Ldispatch'])
     for i in range(len(words)):
         for label,status in [('address',2),('budget',3)]:
             out.append(f'.L{label}{i}:')
@@ -265,8 +295,11 @@ def emit(words, *, cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_b
     for host,_ in reversed(preserved):out.append(f'pop %{host}')
     if batch_budget:out.extend(['test %r11d,%r11d','jnz execute_precise'])
     out.extend(['ret','.size execute,.-execute','.section .note.GNU-stack,"",@progbits'])
+    if dispatch == 'table':
+        out.extend(['.section .rodata', '.p2align 2', '.Ltargets:'])
+        out.extend(f'.long .Li{i}-.Ltargets' for i in range(len(words)+1))
     assembly = '\n'.join(out)+'\n'
     if batch_budget:
-        precise = emit(words,cache=cache,lazy=lazy,exit_pc=exit_pc,direct_alu=direct_alu,fast_addr=fast_addr,lahf=lahf,batch_budget=False,fuse_flags=False)
+        precise = emit(words,link=link,dispatch=dispatch,cache=cache,lazy=lazy,exit_pc=exit_pc,direct_alu=direct_alu,fast_addr=fast_addr,lahf=lahf,batch_budget=False,fuse_flags=False)
         assembly += '.hidden execute_precise\n' + precise.replace('execute','execute_precise').replace('.L','.LP')
     return assembly

@@ -1,0 +1,599 @@
+{
+  "schema": 1,
+  "timestamp_utc": "2026-12-14T06:33:14Z",
+  "scope": "Equivalent C workloads; native x86-64-v3 vs ARMv8-A QEMU user TCG; bounded finite FP inputs, single-thread atomics, explicit 128-bit vectors; no x8TA support or general FP correctness claim",
+  "host": {
+    "kernel": "7.3.6-arch1-1",
+    "architecture": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) Ultra X7 358H",
+    "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdt_a rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni lass fred lam wbnoinvd dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid bus_lock_detect movdiri movdir64b fsrm md_clear serialize arch_lbr ibt flush_l1d arch_capabilities",
+    "governors": [
+      "powersave"
+    ],
+    "affinity": [
+      0
+    ],
+    "logical_cpus": 16
+  },
+  "iterations": 20000000,
+  "repeats": 7,
+  "correctness_checks": 160,
+  "skipped": 0,
+  "mismatches": 0,
+  "tools": {
+    "clang": {
+      "path": "/usr/bin/clang",
+      "sha256": "ff89ab5fa1c49c203cd4eb4fd61acab7672fd34cd8d33762542c1e1218b4f298",
+      "version": "clang version 23.1.5"
+    },
+    "linker": {
+      "path": "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/.tools/root/usr/bin/ld.lld",
+      "sha256": "12773ef1123eaeaf5a21d2e6384f1f75809c185b419abd852a7bb0ce8dc5023b",
+      "version": "LLD 23.1.4 (compatible with GNU linkers)"
+    },
+    "qemu": {
+      "path": "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/.tools/root/usr/bin/qemu-aarch64",
+      "sha256": "52edc34033807d9ece92b32d4c5ef79cd18cc931165ff21a4b8d01f7d049c524",
+      "version": "qemu-aarch64 version 11.1.4"
+    }
+  },
+  "commands": [
+    [
+      "/usr/bin/clang",
+      "--target=x86_64-linux-gnu",
+      "-march=x86-64-v3",
+      "-O2",
+      "-ffp-contract=off",
+      "-fno-vectorize",
+      "-fno-slp-vectorize",
+      "-fno-unroll-loops",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/bench",
+      "-S",
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/bench/extended.c",
+      "-o",
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/build/extended-baseline/x86_64.S"
+    ],
+    [
+      "/usr/bin/clang",
+      "--target=x86_64-linux-gnu",
+      "-march=x86-64-v3",
+      "-O2",
+      "-ffp-contract=off",
+      "-fno-vectorize",
+      "-fno-slp-vectorize",
+      "-fno-unroll-loops",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/bench",
+      "--ld-path=/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/.tools/root/usr/bin/ld.lld",
+      "-nostdlib",
+      "-static",
+      "-fno-pie",
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/bench/extended.c",
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/build/extended-baseline/linux.c",
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/bench/start_x86_64.S",
+      "-o",
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/build/extended-baseline/x86_64"
+    ],
+    [
+      "/usr/bin/clang",
+      "--target=aarch64-linux-gnu",
+      "-march=armv8-a",
+      "-O2",
+      "-ffp-contract=off",
+      "-fno-vectorize",
+      "-fno-slp-vectorize",
+      "-fno-unroll-loops",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/bench",
+      "-mno-outline-atomics",
+      "-S",
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/bench/extended.c",
+      "-o",
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/build/extended-baseline/aarch64.S"
+    ],
+    [
+      "/usr/bin/clang",
+      "--target=aarch64-linux-gnu",
+      "-march=armv8-a",
+      "-O2",
+      "-ffp-contract=off",
+      "-fno-vectorize",
+      "-fno-slp-vectorize",
+      "-fno-unroll-loops",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/bench",
+      "-mno-outline-atomics",
+      "--ld-path=/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/.tools/root/usr/bin/ld.lld",
+      "-nostdlib",
+      "-static",
+      "-fno-pie",
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/bench/extended.c",
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/build/extended-baseline/linux.c",
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/bench/start_aarch64.S",
+      "-o",
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/build/extended-baseline/aarch64"
+    ]
+  ],
+  "execution_commands": {
+    "native": [
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/build/extended-baseline/x86_64"
+    ],
+    "qemu": [
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/.tools/root/usr/bin/qemu-aarch64",
+      "-cpu",
+      "max",
+      "/home/lemlnn/Documents/ChatGPT/Projects - LL/x8TA/research/upstream/lhl-armintosh-docs/x8TA/build/extended-baseline/aarch64"
+    ]
+  },
+  "binaries": {
+    "x86_64": "f699f42747525cccd8aed35741d49cb7ddf2b338c1106d896b40fb553df13555",
+    "aarch64": "28f653c96954cd1ff0fbeb0a4cfb1985b562ae329863e431026484ed2915907c"
+  },
+  "inspections": {
+    "x86_64": {
+      "assembly_sha256": "ca1299f91183701c065f540756561a06eee6ba0d4a8670bcb5387555dc351e30",
+      "indirect_call_present": true,
+      "atomic_present": true,
+      "simd_present": true
+    },
+    "aarch64": {
+      "assembly_sha256": "4f6796feb8d7e6b7792d4fd67862ec29001704e639497f75d16c7feb477ac4d7",
+      "indirect_call_present": true,
+      "atomic_present": true,
+      "simd_present": true
+    }
+  },
+  "sources": {
+    "tools/extended_baseline.py": "dd5689bcff8153221b407139433c375c401c5c7345af7e90d1784a358d396dcc",
+    "bench/extended.c": "48fd38dec1d9593ad0bcc03eb82c8ff8df0ef7604675914dd374f48d63e1e8f1",
+    "bench/linux.c": "77861addb90b6845b55a144fae90447249ec25da1ee7daa9e04df4e2fb0e50a2",
+    "bench/kernel.h": "3ad7d46122743d709319c36ac0c5ab1cea1971d72497d36a092e7606a426c9a1",
+    "bench/start_x86_64.S": "86be28d89598b6169eac44f7d2db0e7ed266751a71a3a650c7e0378a304cf11f",
+    "bench/start_aarch64.S": "d4947c7d60807853229c11cd2576c5224a9758e1d21ae7292bcbe73b5dca843d",
+    "tools/baseline.py": "0657c2fa9b24f77c73d4aba81b87555e72cb30154e2c5d8ebad39b7f90aa1515",
+    "tools/instruction_oracle.py": "dcb82b8830d57071c1abfbb4035234e502e0f98b859447c8769d0c70e16d6db7"
+  },
+  "benchmarks": {
+    "memory2m": {
+      "x8ta_status": "unsupported; native/QEMU baseline only",
+      "samples": {
+        "native": [
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 37021169,
+            "process_wall_ns": 39553548
+          },
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 36814633,
+            "process_wall_ns": 39277867
+          },
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 37217817,
+            "process_wall_ns": 39560738
+          },
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 37201444,
+            "process_wall_ns": 39546581
+          },
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 37399254,
+            "process_wall_ns": 39998192
+          },
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 36949895,
+            "process_wall_ns": 39662997
+          },
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 36782022,
+            "process_wall_ns": 38999533
+          }
+        ],
+        "qemu": [
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 70996198,
+            "process_wall_ns": 79775689
+          },
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 74045481,
+            "process_wall_ns": 81882840
+          },
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 71366344,
+            "process_wall_ns": 80018544
+          },
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 70305998,
+            "process_wall_ns": 78672606
+          },
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 73017001,
+            "process_wall_ns": 81170253
+          },
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 73230169,
+            "process_wall_ns": 81562662
+          },
+          {
+            "checksum": "24fee3d356db5292",
+            "elapsed_ns": 70659829,
+            "process_wall_ns": 79035611
+          }
+        ]
+      },
+      "medians_ns": {
+        "native": 37021169,
+        "qemu": 71366344
+      },
+      "qemu_over_native": 1.9277171933711763
+    },
+    "indirect-c": {
+      "x8ta_status": "unsupported; native/QEMU baseline only",
+      "samples": {
+        "native": [
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 118392106,
+            "process_wall_ns": 120021921
+          },
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 116586246,
+            "process_wall_ns": 118176008
+          },
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 117061986,
+            "process_wall_ns": 118608412
+          },
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 116926053,
+            "process_wall_ns": 118491792
+          },
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 118823708,
+            "process_wall_ns": 120454202
+          },
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 117282127,
+            "process_wall_ns": 119016025
+          },
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 117141448,
+            "process_wall_ns": 118964828
+          }
+        ],
+        "qemu": [
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 467618855,
+            "process_wall_ns": 475497428
+          },
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 473183249,
+            "process_wall_ns": 481458517
+          },
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 466407096,
+            "process_wall_ns": 474613882
+          },
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 475282594,
+            "process_wall_ns": 482732708
+          },
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 464217216,
+            "process_wall_ns": 472107446
+          },
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 465892127,
+            "process_wall_ns": 473404642
+          },
+          {
+            "checksum": "68b04049f4429f2a",
+            "elapsed_ns": 465262896,
+            "process_wall_ns": 472893119
+          }
+        ]
+      },
+      "medians_ns": {
+        "native": 117141448,
+        "qemu": 466407096
+      },
+      "qemu_over_native": 3.9815718856403413
+    },
+    "scalar-fp": {
+      "x8ta_status": "unsupported; native/QEMU baseline only",
+      "samples": {
+        "native": [
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 34418174,
+            "process_wall_ns": 35928499
+          },
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 33493879,
+            "process_wall_ns": 34995532
+          },
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 33810049,
+            "process_wall_ns": 35344886
+          },
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 34100959,
+            "process_wall_ns": 35698935
+          },
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 33842560,
+            "process_wall_ns": 35448422
+          },
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 36974193,
+            "process_wall_ns": 38522844
+          },
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 52735785,
+            "process_wall_ns": 54435512
+          }
+        ],
+        "qemu": [
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 154005741,
+            "process_wall_ns": 161325367
+          },
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 149861147,
+            "process_wall_ns": 157565454
+          },
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 152654959,
+            "process_wall_ns": 160018182
+          },
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 151880156,
+            "process_wall_ns": 159614770
+          },
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 150826572,
+            "process_wall_ns": 158650514
+          },
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 158833310,
+            "process_wall_ns": 165967655
+          },
+          {
+            "checksum": "41451e3d76e4151e",
+            "elapsed_ns": 210950440,
+            "process_wall_ns": 220633983
+          }
+        ]
+      },
+      "medians_ns": {
+        "native": 34100959,
+        "qemu": 152654959
+      },
+      "qemu_over_native": 4.476559119642354
+    },
+    "simd128": {
+      "x8ta_status": "unsupported; native/QEMU baseline only",
+      "samples": {
+        "native": [
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 42973944,
+            "process_wall_ns": 44810433
+          },
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 37151407,
+            "process_wall_ns": 38965487
+          },
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 36326292,
+            "process_wall_ns": 38130167
+          },
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 34112263,
+            "process_wall_ns": 35925918
+          },
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 32058221,
+            "process_wall_ns": 34008206
+          },
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 29539213,
+            "process_wall_ns": 31031211
+          },
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 29174415,
+            "process_wall_ns": 30764899
+          }
+        ],
+        "qemu": [
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 92007449,
+            "process_wall_ns": 103005150
+          },
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 89098535,
+            "process_wall_ns": 98481839
+          },
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 87051227,
+            "process_wall_ns": 96278707
+          },
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 84466340,
+            "process_wall_ns": 93706390
+          },
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 77132581,
+            "process_wall_ns": 85309409
+          },
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 71478018,
+            "process_wall_ns": 79590827
+          },
+          {
+            "checksum": "a5ac1ab66db2971a",
+            "elapsed_ns": 73534759,
+            "process_wall_ns": 81340263
+          }
+        ]
+      },
+      "medians_ns": {
+        "native": 34112263,
+        "qemu": 84466340
+      },
+      "qemu_over_native": 2.476128306116777
+    },
+    "atomic-uncontended": {
+      "x8ta_status": "unsupported; native/QEMU baseline only",
+      "samples": {
+        "native": [
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 184849136,
+            "process_wall_ns": 186475505
+          },
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 194361895,
+            "process_wall_ns": 196188512
+          },
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 183204172,
+            "process_wall_ns": 184848487
+          },
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 165721102,
+            "process_wall_ns": 167357043
+          },
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 173950251,
+            "process_wall_ns": 175786929
+          },
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 254678578,
+            "process_wall_ns": 256775072
+          },
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 259299360,
+            "process_wall_ns": 261163943
+          }
+        ],
+        "qemu": [
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 124008291,
+            "process_wall_ns": 131561099
+          },
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 132267784,
+            "process_wall_ns": 141050872
+          },
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 125078062,
+            "process_wall_ns": 132786313
+          },
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 116607012,
+            "process_wall_ns": 123566155
+          },
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 158952639,
+            "process_wall_ns": 167340028
+          },
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 184492108,
+            "process_wall_ns": 194179580
+          },
+          {
+            "checksum": "432f3ee7ca94678e",
+            "elapsed_ns": 194904009,
+            "process_wall_ns": 205074760
+          }
+        ]
+      },
+      "medians_ns": {
+        "native": 184849136,
+        "qemu": 132267784
+      },
+      "qemu_over_native": 0.7155445076032165
+    }
+  }
+}

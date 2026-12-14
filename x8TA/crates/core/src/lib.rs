@@ -179,9 +179,18 @@ pub fn step<M: Memory>(s: &mut State, m: &mut M, w: u32) -> Result<(), Fault> {
         } else {
             m.write(address, bytes, reg(s, rd, false))?;
         }
-    } else if w & 0xfc000000 == 0x14000000 {
-        // B (not BL)
+    } else if w & 0x7c000000 == 0x14000000 {
+        // B / BL
         next = s.pc.wrapping_add(signed_offset(w & 0x03ffffff, 26));
+        if w & (1 << 31) != 0 {
+            s.x[30] = s.pc.wrapping_add(4);
+        }
+    } else if matches!(w & 0xfffffc1f, 0xd61f0000 | 0xd63f0000 | 0xd65f0000) {
+        // BR / BLR / RET: read target before writing LR for BLR X30.
+        next = reg(s, rn, false);
+        if w & 0xfffffc1f == 0xd63f0000 {
+            s.x[30] = s.pc.wrapping_add(4);
+        }
     } else if w & 0xff000010 == 0x54000000 {
         // B.cond
         if condition(w & 15, s.nzcv) {

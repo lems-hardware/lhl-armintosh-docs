@@ -6,7 +6,7 @@ Research into running **ARM64 software, eventually ARM64 macOS, on x86-64 hardwa
 
 **Platform:** Framework Laptop 13 Pro, Intel Core Ultra X7 358H, Linux x86-64 development host.
 
-**Coverage:** Stage 1 source audits, execution experiments and research through December 13, 2026.
+**Coverage:** Stage 1 source audits, execution experiments and research through December 14, 2026.
 
 ## Contents
 
@@ -38,7 +38,7 @@ The translation direction is **ARM64 to x86-64**. The goal is to retain ARM macO
 
 ## Current result and limits
 
-**Research status: Stage 1, December 13, 2026. The optimized AOT backend passes 3,248 full-state comparisons against QEMU and the reference, plus 98,592 entry/budget and 1,040 fault/SP comparisons against the reference per variant. Repeated steady-state measurements are about 2× faster than QEMU on two bounded kernels. Full-system execution and macOS integration remain unimplemented.**
+**Research status: Stage 1, December 14, 2026. Four control-flow configurations pass 4,336 full-record, 59,800 entry/budget and 1,100 memory/SP/indirect-target comparisons per configuration and run. Repeated linked-table execution beats warmed QEMU by about 1.15–2.68x on four bounded workloads. A freestanding checksum image executes correctly. Full-system execution and macOS integration remain unimplemented.**
 
 | Component | Status | Notes |
 | --- | --- | --- |
@@ -47,11 +47,13 @@ The translation direction is **ARM64 to x86-64**. The goal is to retain ARM macO
 | Linux baseline harness | Working in recorded run | Builds static x86-64 and ARM64 ELF workloads from the same C source. |
 | Workload correctness | Verified for bounded fixtures | 96 backend comparisons against an independent Python model. This does not qualify arbitrary ARM instructions. |
 | Baseline performance | Initial measurements recorded | Three workloads, seven samples per backend, 20 million iterations each, logical CPU 0. |
-| Harness regression checks | Working in local tests | Twelve Python and six Rust tests cover acceptance, deliberate mutations, bounds and fault-state preservation. |
+| Harness regression checks | Working in local tests | Sixteen Python and six Rust tests cover acceptance, deliberate mutations, bounds and fault-state preservation. |
 | CI workflow | Template prepared, not enabled | Covers harness tests, instruction comparisons and bounded native/QEMU workloads; no timing threshold on shared runners. |
 | Host-independent design | Initial boundary established | Allocation-free `no_std` reference core; hosted I/O and RAM adapter are separate. Bare-metal portability is untested. |
-| x8TA instruction reference / oracle | Expanded bounded suite verified | 203 programs × 16 states compare full records; entry, budget, fault and SP cases cover deferred-state exits. |
-| Native optimization | Verified on two kernels | Retained registers, deferred NZCV/PC, budget reservation and invariant address reuse; ablations, code growth and the LAHF regression are recorded. |
+| x8TA instruction reference / oracle | Expanded bounded suite verified | 271 programs × 16 states compare full records in four dispatch/link configurations; entry, budget, fault and SP cases cover deferred-state exits. |
+| Native optimization | Expanded bounded measurements | Four broader workloads, direct-link/dispatch ablations, indirect calls/returns and a persistent AOT artifact cache; earlier failures remain recorded. |
+| Freestanding ARM64 image | Bounded checksum program verified | BL/RET, RAM reads and a loop agree with QEMU and an independent checksum; no general ELF loader or guest syscalls. |
+| Broader workload baselines | Native/QEMU only | 2 MiB memory, indirect C calls, scalar FP, SIMD and uncontended atomics; 160 model comparisons per run. |
 | FP, NEON, atomics and ARM64e | Not qualified | Preservation checks only for FP/vector state; no FP/NEON arithmetic or physical-hardware differential results. |
 | Full-system ARM Linux / multicore | Not attempted | User-mode TCG measurements do not exercise guest page tables or system devices. |
 | Bare-metal runtime / ARM XNU | Not attempted | No standalone runtime, macOS boot or release compatibility result. |
@@ -67,6 +69,7 @@ These results are specific to the recorded host and workloads. Source inspection
 - **Source audits, December 13:** Pinned Anathema and Stambha; recovered Anathema's removed ARM implementation; identified reuse boundaries and limitations.
 - **Baseline harness, December 13:** Built both ELF targets, passed 96 checksum comparisons and six initial harness tests, and recorded native/QEMU measurements with identities and raw samples.
 - **Instruction reference, December 13:** Implemented the bounded host-independent semantic core and QEMU state oracle. Passed 2,176 comparisons, nine Python tests and six Rust tests; recorded historical Anathema runtime failures.
+- **Control flow and broader workloads, December 14:** Qualified calls/returns and four dispatch/link configurations, measured construction/cache costs and executed a freestanding checksum image. See [execution evidence](logs/execution-evidence.md).
 
 The [research log](logs/research-log.md) records the sequence and unresolved questions. Its entries are separate from the Intel Hackintosh project's attempt numbers.
 
@@ -88,6 +91,7 @@ The [baseline evidence](logs/baseline-evidence.md) records timing scope, hashes,
 - [Source audits](SOURCE-AUDITS.md) - pinned implementation evidence and qualification limits.
 - [Research log](logs/research-log.md) - dated milestones and unsuccessful or superseded approaches.
 - [Baseline evidence](logs/baseline-evidence.md) - actual measurements and validation scope.
+- [Control-flow execution evidence](logs/execution-evidence.md) - broader repeated workloads, dispatch ablations, cache costs, freestanding execution and baseline-only instruction families.
 - [Native optimization experiments](logs/optimization-evidence.md) - repeated improvements, hardware counters and rejected variants.
 - [State-aware native execution](logs/state-codegen-evidence.md) - full-record correctness, checked memory and host-dispatch costs.
 - [Code-generation benchmarks](logs/codegen-evidence.md) - specialized loop results, compilation costs and limits.

@@ -2,7 +2,7 @@
 
 **Platform:** Framework Laptop 13 Pro; Linux-hosted ARM64-to-x86-64 research.
 
-**Coverage:** Initial exploration and recorded Stage 1 experiments through December 13, 2026.
+**Coverage:** Initial exploration and recorded Stage 1 experiments through December 14, 2026.
 
 This log is independent of the Intel Hackintosh attempt journal. Entries record local observations, static findings and decisions without treating upstream claims as local hardware verification.
 
@@ -16,6 +16,7 @@ This log is independent of the Intel Hackintosh attempt journal. Entries record 
 - [December 13, 2026 - bounded AOT code-generation benchmarks](#december-13-2026---bounded-aot-code-generation-benchmarks)
 - [December 13, 2026 - state-aware AOT execution](#december-13-2026---state-aware-aot-execution)
 - [December 13, 2026 - native optimization and research experiments](#december-13-2026---native-optimization-and-research-experiments)
+- [December 14, 2026 - control flow, cache costs and broader workloads](#december-14-2026---control-flow-cache-costs-and-broader-workloads)
 - [Decisions and rejected assumptions](#decisions-and-rejected-assumptions)
 
 ## Initial exploration - before December 13, 2026
@@ -71,6 +72,12 @@ Measured full-state execution and compiled host re-entry at one- and 32-instruct
 I used Captive's code-production and specialization discussions to guide retained guest registers, deferred flags/PC, straight-line budget reservation and invariant address reuse. The optimized default preserves full records and exact budget/ fault exits. Each of nine variants passed 3,248 QEMU/reference full-state checks, 98,592 reference entry/budget checks and 1,040 reference fault/SP checks.
 
 Repeated matched timings beat QEMU on both bounded kernels. Hardware counters confirm fewer retired instructions. The LAHF/SETO variant was correct but slower than the selected capture path. Other partial changes did not close the memory performance gap alone. I recorded all variants together with code growth and measurement limits in [optimization evidence](optimization-evidence.md).
+
+## December 14, 2026 - control flow, cache costs and broader workloads
+
+I added direct calls, register branches, indirect calls and returns to the reference and AOT emitter, retaining existing intra-image native label linking and comparing it with shared dispatch. All four linear/table and linked/dispatch configurations passed 4,336 QEMU/reference records, 59,800 entry/budget records and 1,100 memory/SP/indirect-target records per run. Both complete runs passed, including 64 randomized control-flow programs.
+
+The linked-table configuration beat warmed QEMU on four broader workloads by about 1.15–2.68x. Shared dispatch generally lost to direct links, and table lookup was not a universal improvement. I corrected cold-QEMU timing and an inner-loop native baseline before the recorded rounds. Fresh AOT artifact construction remained far more expensive than hash-verified reuse. The freestanding checksum image agreed with QEMU and an independent model. Extended native/QEMU baselines do not establish x8TA FP/SIMD/atomic support. Measurements, limits and unsuccessful approaches are in [execution evidence](execution-evidence.md).
 
 ## Decisions and rejected assumptions
 
