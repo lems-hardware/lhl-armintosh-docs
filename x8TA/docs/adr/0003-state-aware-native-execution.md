@@ -1,6 +1,8 @@
 # 0003: Native execution through the architectural record
 
-Date: 2026-12-13. Status: accepted for bounded hosted experiments.
+Date: 2026-12-13. Status: callable ABI remains in use.
+The eager implementation below is amended by
+[ADR 0004](0004-state-settlement-and-budget-reservation.md).
 
 ## Decision
 

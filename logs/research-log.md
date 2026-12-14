@@ -71,3 +71,17 @@ Measured full-state execution and compiled host re-entry at one- and
 and flag materialization plus checks make this path slower than QEMU in the
 recorded trial. The specialized loop results omit these costs. See
 [state-codegen evidence](state-codegen-evidence.md).
+
+## December 13, 2026 - native optimization and research experiments
+
+I used Captive's code-production and specialization discussions to guide retained
+guest registers, deferred flags/PC, straight-line budget reservation and invariant
+address reuse. The optimized default preserves full records and exact budget/
+fault exits. Each of nine variants passed 3,248 QEMU/reference full-state checks,
+98,592 reference entry/budget checks and 1,040 reference fault/SP checks.
+
+Repeated matched timings beat QEMU on both bounded kernels. Hardware counters
+confirm fewer retired instructions. The LAHF/SETO variant was correct but slower
+than the selected capture path. Other partial changes did not close the memory
+performance gap alone. I recorded all variants together with code growth and
+measurement limits in [optimization evidence](optimization-evidence.md).

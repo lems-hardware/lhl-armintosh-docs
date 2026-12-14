@@ -4,7 +4,8 @@ Stage 1 research workspace for an ARM64-to-x86-64 execution engine. The first
 deliverables are pinned source audits and a Linux-hosted baseline harness.
 A bounded architectural reference and QEMU instruction oracle are implemented.
 The AOT assembly backend lowers the admitted instruction subset through the
-architectural record. It passes 2,176 full-record comparisons. Full-system
+architectural record. Its optimized default passes 3,248 full-record comparisons
+in the expanded suite, plus exact entry/budget/fault checks. Full-system
 execution and macOS integration remain unimplemented.
 
 ## Run
@@ -123,5 +124,21 @@ This builds the state-aware emitter's stream and shared-library adapters,
 compares full records against QEMU and the reference, checks local exits, and
 measures native C, specialized, full-state and host-dispatch modes. Results and
 qualification limits are in [state-codegen evidence](../logs/state-codegen-evidence.md).
-The generated code has checked ordinary RAM access and eager state updates;
-it does not implement a guest MMU, full exceptions or arbitrary ARM64 software.
+The generated code has checked ordinary RAM access and settles cached state
+at API exits; it does not implement a guest MMU, full exceptions or arbitrary ARM64 software.
+
+## Optimization experiments
+
+```sh
+python3 tools/state_codegen_check.py --iterations 1000 --repeats 3
+python3 tools/tune_codegen.py
+python3 tools/repeat_codegen_bench.py --qualification results/tuning.json
+python3 tools/profile_codegen.py --qualification results/tuning.json
+```
+
+The full tuning suite checks all nine variants against QEMU and the reference,
+including exact entry/budget and fault-state comparisons. The repeat verifies
+qualified library/comparator hashes before timing. User-mode PMU measurements
+are optional. The historical eager comparison requires commit `f7fb34a` in the
+checkout history and the recorded compiler baseline. Results and rejected
+variants are recorded in [optimization evidence](../logs/optimization-evidence.md).

@@ -7,7 +7,9 @@ Evidence: [source audits](SOURCE-AUDITS.md), [research log](logs/research-log.md
 
 The project investigates ARM64-to-x86-64 translation as a path to running ARM macOS on PC hardware without Intel macOS dependencies. x8TA is the execution/translation subsystem; the surrounding project also needs a boot path, devices and graphics.
 
-The Linux baseline compares equivalent C workloads compiled for x86 and ARM against a Python model and records native/QEMU user-mode performance. x8TA also has an allocation-free architectural reference and an instruction oracle: 136 bounded programs pass 2,176 full-record comparisons with QEMU, with no skipped cases. The state-aware AOT backend now lowers individual admitted instructions and passes 2,176 full-record comparisons against QEMU and the reference. It also has 13 local failure/entry checks. Its eager-state execution is slower than QEMU in the recorded trial; [state and dispatch measurements](logs/state-codegen-evidence.md) are separate from the earlier [specialized loop results](logs/codegen-evidence.md). Historical Anathema tests and Stambha compiler tests have been run in isolation; see the [runtime evidence](logs/instruction-evidence.md).
+The Linux baseline compares equivalent C workloads compiled for x86 and ARM against a Python model and records native/QEMU user-mode performance. The optimized AOT backend passes 3,248 full-record comparisons against QEMU and the reference, plus exact entry/budget and fault-state checks. Repeated steady-state execution beats QEMU on both bounded kernels; the [optimization experiments](logs/optimization-evidence.md) include intermediate failures, hardware counters and code growth.
+
+The initial [eager-state measurements](logs/state-codegen-evidence.md) and earlier [specialized loop results](logs/codegen-evidence.md) remain separate evidence. Historical Anathema and Stambha tests are recorded in the [runtime audit](logs/instruction-evidence.md). None of these runs qualifies arbitrary ARM64 applications or macOS.
 
 ## 1. Anathema's implementation changed direction
 

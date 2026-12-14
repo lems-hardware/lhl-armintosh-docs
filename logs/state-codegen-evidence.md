@@ -1,6 +1,7 @@
 # State-aware native execution and dispatch measurements
 
-December 13, 2026. Linux x86-64; experimental AOT assembly backend.
+December 13, 2026. Eager backend at `f7fb34a`; Linux x86-64.
+The optimized default is covered by [optimization experiments](optimization-evidence.md).
 
 I extended native code generation from two fixed loop shapes to instruction-by-
 instruction lowering of bounded ARM64 programs. Generated code uses the existing

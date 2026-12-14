@@ -40,7 +40,7 @@ def main():
     if args.iterations<=0 or args.repeats<3:p.error('positive iterations and at least three repeats required')
     clang=baseline.tool('clang',args.clang);qemu=baseline.tool('qemu-aarch64',args.qemu);linker=baseline.tool('ld.lld',args.linker)
     root=ROOT/'build/state-codegen';root.mkdir(parents=True,exist_ok=True)
-    report=dict(schema=1,seed=78385441,cases=[],scope='Full-state AOT subset, checked RAM, per-instruction state materialization and budget; no interpreter calls')
+    report=dict(schema=1,seed=78385441,cases=[],scope='Full-state AOT subset, checked RAM, retained registers/deferred flags, exact budget exits; no interpreter calls')
     inputs=b''.join(oracle.state(random.Random(1000+n),n) for n in range(16))
     (root/'input.bin').write_bytes(inputs)
     runner=str(ROOT/'target/debug/x8ta-oracle-runner')
@@ -141,7 +141,7 @@ def main():
                 if repeat:samples[name].append(elapsed)
         report['benchmarks'][label]=dict(**entry,samples_ns=samples,medians_ns={n:statistics.median(v) for n,v in samples.items()},iterations=args.iterations,cpu=cpu,
             comparator_sha256={n:baseline.digest(v) for n,v in binaries.items()},
-            timing_scope='Matched kernels: internal monotonic clock; state/dispatch: Python perf_counter around one ctypes call; reset excluded; six modes rotated; warmup each mode; includes per-instruction budget/PC/state stores; dispatch quantum is an instruction count, not basic blocks')
+            timing_scope='Matched kernels: internal monotonic clock; state/dispatch: Python perf_counter around one ctypes call; reset excluded; six modes rotated; warmup each mode; includes the default emitter budget handling and state settlement; dispatch quantum is an instruction count, not basic blocks')
     report.update(programs=len(report['cases']),comparisons=16*len(report['cases']),skipped=0,mismatches=0,
         governor=(Path(f'/sys/devices/system/cpu/cpu{cpu}/cpufreq/scaling_governor').read_text().strip() if Path(f'/sys/devices/system/cpu/cpu{cpu}/cpufreq/scaling_governor').exists() else 'unknown'),
         cpu_model=next(line.split(':',1)[1].strip() for line in Path('/proc/cpuinfo').read_text().splitlines() if line.startswith('model name')),

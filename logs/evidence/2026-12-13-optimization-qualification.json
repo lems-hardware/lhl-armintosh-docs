@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "quick": false,
+  "seed": 78385441,
+  "skipped": 0,
+  "mismatches": 0,
+  "comparisons": {
+    "published-eager": 3248,
+    "exit-pc": 3248,
+    "lazy": 3248,
+    "retained": 3248,
+    "in-place": 3248,
+    "batched": 3248,
+    "addressed": 3248,
+    "fused": 3248,
+    "lahf": 3248
+  },
+  "exits": {
+    "published-eager": 98592,
+    "exit-pc": 98592,
+    "lazy": 98592,
+    "retained": 98592,
+    "in-place": 98592,
+    "batched": 98592,
+    "addressed": 98592,
+    "fused": 98592,
+    "lahf": 98592
+  },
+  "benchmarks": {
+    "integer-branch": {
+      "samples_ns": {
+        "published-eager": [
+          44283998,
+          44455583,
+          44563885,
+          46004820,
+          46459813,
+          44333068,
+          46219324
+        ],
+        "exit-pc": [
+          36487969,
+          34430134,
+          35987286,
+          36620992,
+          36324315,
+          34805450,
+          34715374
+        ],
+        "lazy": [
+          22462422,
+          21947697,
+          22008205,
+          22397361,
+          22701326,
+          22170150,
+          23220888
+        ],
+        "retained": [
+          22612606,
+          22066906,
+          21918518,
+          22016090,
+          22713218,
+          22365198,
+          22073717
+        ],
+        "in-place": [
+          22590616,
+          22105930,
+          22060790,
+          22409800,
+          22481216,
+          22260721,
+          22902409
+        ],
+        "batched": [
+          14469027,
+          13730148,
+          13802883,
+          13874071,
+          14151625,
+          14046279,
+          13738072
+        ],
+        "addressed": [
+          13930488,
+          13706218,
+          13778340,
+          13738988,
+          13650905,
+          13972299,
+          13702294
+        ],
+        "fused": [
+          13833963,
+          13964603,
+          13747233,
+          13781666,
+          14213210,
+          13725932,
+          13786143
+        ],
+        "lahf": [
+          26769054,
+          26611834,
+          26592377,
+          26532449,
+          27248297,
+          27365489,
+          26910043
+        ],
+        "native": [
+          5559635,
+          5607042,
+          5620706,
+          5566848,
+          5792336,
+          5525162,
+          5576069
+        ],
+        "specialized": [
+          5527379,
+          5565783,
+          5498716,
+          5698056,
+          5721542,
+          5601476,
+          5610768
+        ],
+        "qemu": [
+          29419067,
+          28263300,
+          29359069,
+          29195794,
+          30486684,
+          28455734,
+          28225186
+        ]
+      },
+      "medians_ns": {
+        "published-eager": 44563885,
+        "exit-pc": 35987286,
+        "lazy": 22397361,
+        "retained": 22073717,
+        "in-place": 22409800,
+        "batched": 13874071,
+        "addressed": 13738988,
+        "fused": 13786143,
+        "lahf": 26769054,
+        "native": 5576069,
+        "specialized": 5601476,
+        "qemu": 29195794
+      },
+      "iterations": 20000000,
+      "cpu": 0,
+      "library_sha256": {
+        "published-eager": "8e7b25b640fd6666b7c85707fc052eab2d6242a48afaa55edace3f9f97eea93c",
+        "exit-pc": "d4a9bd145bfca75f6648def805608b7794f749641b59f02685f0fbb50c4c2c51",
+        "lazy": "1640572e624b5f82ed7223914bad013084aaecfbfd0b913f57af5d4f40675574",
+        "retained": "fb56c4fed267c23736b4f893bb1a4f5738d6aa0ea6828a85d70c9b6a0bea84d6",
+        "in-place": "a17b513d03cf09c5876f1d64c95624b0e08bd5a6e000c76f83526fde0463a668",
+        "batched": "a19c869013c6ef1b77a6f755222c48c83f91e2eb75cba8bb82c38012c8de300a",
+        "addressed": "a19c869013c6ef1b77a6f755222c48c83f91e2eb75cba8bb82c38012c8de300a",
+        "fused": "3b74ef4723c78542a145c61f570439a60f94a8ea455f8ebbfa95796653dd45e4",
+        "lahf": "71624bb0c9cfecb7927c27009e9ff31ea740190579adb37102c76209cd475949"
+      },
+      "comparators": {
+        "native": "4113d7c1b40341103ebf36ebe754fe8479d3da72617e6b4fa471e48a13a1f67b",
+        "specialized": "a6133c12b2a1afc76383dc14044af66e9e8056a64470fd3a14255441179db6f8",
+        "qemu": "fe61beafada4bd41b96eb347423ffc7b854de233ed1484940084b9fb22255bbf"
+      },
+      "code_sizes": {
+        "published-eager": {
+          "execute": 323
+        },
+        "exit-pc": {
+          "execute": 412
+        },
+        "lazy": {
+          "execute": 425
+        },
+        "retained": {
+          "execute": 454
+        },
+        "in-place": {
+          "execute": 429
+        },
+        "batched": {
+          "execute": 542,
+          "execute_precise": 429
+        },
+        "addressed": {
+          "execute": 542,
+          "execute_precise": 429
+        },
+        "fused": {
+          "execute": 550,
+          "execute_precise": 429
+        },
+        "lahf": {
+          "execute": 554,
+          "execute_precise": 433
+        }
+      }
+    },
+    "memory-cell": {
+      "samples_ns": {
+        "published-eager": [
+          67121752,
+          67785082,
+          67042934,
+          66707236,
+          66207426,
+          66810654,
+          66959738
+        ],
+        "exit-pc": [
+          45978704,
+          47043802,
+          45012192,
+          46152926,
+          45305508,
+          45376307,
+          44617046
+        ],
+        "lazy": [
+          46559021,
+          45869526,
+          45645457,
+          45860185,
+          44976929,
+          44341485,
+          44216714
+        ],
+        "retained": [
+          42995022,
+          42974477,
+          42939641,
+          42447640,
+          42531986,
+          42188622,
+          42926302
+        ],
+        "in-place": [
+          43179983,
+          42666711,
+          42402232,
+          42112982,
+          42360699,
+          42002441,
+          42041883
+        ],
+        "batched": [
+          42494992,
+          42369061,
+          42342948,
+          41960454,
+          41489176,
+          41472582,
+          41654558
+        ],
+        "addressed": [
+          16792024,
+          18290055,
+          16840974,
+          17167898,
+          16528141,
+          16579488,
+          16705380
+        ],
+        "fused": [
+          16768429,
+          17707037,
+          16374505,
+          16456651,
+          16798582,
+          16522334,
+          16450021
+        ],
+        "lahf": [
+          28202749,
+          27704952,
+          27446021,
+          27478346,
+          27641194,
+          27549029,
+          27617346
+        ],
+        "native": [
+          10822956,
+          7956687,
+          9635194,
+          8077618,
+          7003588,
+          8279856,
+          7880931
+        ],
+        "specialized": [
+          21304783,
+          11225667,
+          9765095,
+          8552461,
+          15727426,
+          9565168,
+          8539980
+        ],
+        "qemu": [
+          33728919,
+          33629701,
+          33692002,
+          33291220,
+          34431288,
+          33244131,
+          33872275
+        ]
+      },
+      "medians_ns": {
+        "published-eager": 66959738,
+        "exit-pc": 45376307,
+        "lazy": 45645457,
+        "retained": 42926302,
+        "in-place": 42360699,
+        "batched": 41960454,
+        "addressed": 16792024,
+        "fused": 16522334,
+        "lahf": 27617346,
+        "native": 8077618,
+        "specialized": 9765095,
+        "qemu": 33692002
+      },
+      "iterations": 20000000,
+      "cpu": 0,
+      "library_sha256": {
+        "published-eager": "075efc515890840bac48b246c668d51f7db63bbd05e27c96757a83bce1634cd1",
+        "exit-pc": "e838f6871b4042f12f19baa7ec71e091384617e34d5a7be714e4e459fc516c5a",
+        "lazy": "4e1aff6237675b12e5d995a48da5660df0782bdaa61f8c6a71f4e95977369f13",
+        "retained": "f92bb32d74246e6b5b30dfd6b7452710c7bc927fe6d2867a2c5840b08e15c6c7",
+        "in-place": "a744f51b414df321b9cfcbc235c22168ff13c0961985264e571931d3aa9b4d8b",
+        "batched": "37857935ad47f22af8c9f7e7823448caa8ec242b9aee075651ac43e2267efca4",
+        "addressed": "33ab3a173245e77d78508091693d9b389b6f93d3f00f4ec2b18ac56f82ac98fe",
+        "fused": "03d764104cd39917a7b7972e8fa8dc6f894c50b4f086ae093901c1ef9f273738",
+        "lahf": "5ef807210877cdb1604434555320baca9f2372d8d07d058ca65447e529769383"
+      },
+      "comparators": {
+        "native": "42cd7c78d87b10e8adc13f5e55754ff79435ff70797f03f35a67fea30cbe2d1d",
+        "specialized": "8883b2e8bc94c3854b508d32460a19253519ef1534cbc108c723ade045df979e",
+        "qemu": "d70f690c32fd439f4b24e70705ad9d61dc583dc6cbaa4f0d518676331eb708c7"
+      },
+      "code_sizes": {
+        "published-eager": {
+          "execute": 482
+        },
+        "exit-pc": {
+          "execute": 611
+        },
+        "lazy": {
+          "execute": 640
+        },
+        "retained": {
+          "execute": 678
+        },
+        "in-place": {
+          "execute": 653
+        },
+        "batched": {
+          "execute": 795,
+          "execute_precise": 653
+        },
+        "addressed": {
+          "execute": 782,
+          "execute_precise": 639
+        },
+        "fused": {
+          "execute": 790,
+          "execute_precise": 639
+        },
+        "lahf": {
+          "execute": 794,
+          "execute_precise": 643
+        }
+      }
+    }
+  },
+  "faults": {
+    "published-eager": 1040,
+    "exit-pc": 1040,
+    "lazy": 1040,
+    "retained": 1040,
+    "in-place": 1040,
+    "batched": 1040,
+    "addressed": 1040,
+    "fused": 1040,
+    "lahf": 1040
+  },
+  "timestamp_utc": "2026-12-14T02:29:09Z",
+  "options": {
+    "published-eager": null,
+    "exit-pc": {
+      "cache": false,
+      "lazy": false,
+      "exit_pc": true,
+      "direct_alu": false,
+      "batch_budget": false,
+      "fast_addr": false,
+      "fuse_flags": false,
+      "lahf": false
+    },
+    "lazy": {
+      "cache": false,
+      "lazy": true,
+      "exit_pc": true,
+      "direct_alu": false,
+      "batch_budget": false,
+      "fast_addr": false,
+      "fuse_flags": false,
+      "lahf": false
+    },
+    "retained": {
+      "cache": true,
+      "lazy": true,
+      "exit_pc": true,
+      "direct_alu": false,
+      "batch_budget": false,
+      "fast_addr": false,
+      "fuse_flags": false,
+      "lahf": false
+    },
+    "in-place": {
+      "cache": true,
+      "lazy": true,
+      "exit_pc": true,
+      "direct_alu": true,
+      "batch_budget": false,
+      "fast_addr": false,
+      "fuse_flags": false,
+      "lahf": false
+    },
+    "batched": {
+      "cache": true,
+      "lazy": true,
+      "exit_pc": true,
+      "direct_alu": true,
+      "batch_budget": true,
+      "fast_addr": false,
+      "fuse_flags": false,
+      "lahf": false
+    },
+    "addressed": {
+      "cache": true,
+      "lazy": true,
+      "exit_pc": true,
+      "direct_alu": true,
+      "batch_budget": true,
+      "fast_addr": true,
+      "fuse_flags": false,
+      "lahf": false
+    },
+    "fused": {
+      "cache": true,
+      "lazy": true,
+      "exit_pc": true,
+      "direct_alu": true,
+      "batch_budget": true,
+      "fast_addr": true,
+      "fuse_flags": true,
+      "lahf": false
+    },
+    "lahf": {
+      "cache": true,
+      "lazy": true,
+      "exit_pc": true,
+      "direct_alu": true,
+      "batch_budget": true,
+      "fast_addr": true,
+      "fuse_flags": true,
+      "lahf": true
+    }
+  },
+  "sources": {
+    "tools/tune_codegen.py": "292221e999257a743b56e9cd4e0f19d772b453200b3227bd5e0e490a9882c825",
+    "tools/state_codegen.py": "14574b23e3c21b31f4adf9d3e9f0029b10acfa49105546b1a87dbf43c0622fa8",
+    "crates/oracle-runner/src/main.rs": "85a86c5d412bbdf27892d171c9a47e37c9e568e4136f69d969c727ed64e189af"
+  },
+  "original_emitter_sha256": "b096ee76b3feae94634e7b1250e438611868f67549de896ac1915ead52f7cc38",
+  "cpu_model": "Intel(R) Core(TM) Ultra X7 358H",
+  "governor": "powersave",
+  "runner_sha256": "d42252b69d270557f4c97ccfa59d756432f9755bc290b94c2b4fdda7f06f820b",
+  "tools": {
+    "clang": {
+      "version": "clang version 23.1.5",
+      "sha256": "ff89ab5fa1c49c203cd4eb4fd61acab7672fd34cd8d33762542c1e1218b4f298"
+    },
+    "linker": {
+      "version": "LLD 23.1.4 (compatible with GNU linkers)",
+      "sha256": "12773ef1123eaeaf5a21d2e6384f1f75809c185b419abd852a7bb0ce8dc5023b"
+    },
+    "qemu": {
+      "version": "qemu-aarch64 version 11.1.4",
+      "sha256": "52edc34033807d9ece92b32d4c5ef79cd18cc931165ff21a4b8d01f7d049c524"
+    }
+  }
+}

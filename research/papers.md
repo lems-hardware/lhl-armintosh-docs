@@ -43,3 +43,12 @@ The implementation supplements LLVM-generated arithmetic with software handling 
 The test generator derives representative encodings from constraints in ARM's ASL specification, including A64 as well as A32/Thumb. The execution harness compares architectural state, memory effects and signals under controlled initial conditions. Reported discrepancies include emulator bugs and behavior for which the architecture permits different outcomes. My differential-testing design therefore needs to classify these cases rather than count every difference as an implementation defect. This is the most immediately applicable methodology for Stage 1; full-system memory techniques become relevant at the system-execution gate.
 
 The four source PDFs were reviewed locally and are not redistributed in this repository. Their SHA-256 identities are recorded in [paper-sources.json](paper-sources.json). No x8TA code or baseline measurements changed during this review.
+
+### Captive - TOCS 2020, sections 2.3.2–2.3.3
+
+The [Edinburgh author manuscript](https://www.pure.ed.ac.uk/ws/portalfiles/portal/138858871/A_Retargetable_System_Level_SPINK_DOA27022020_AFV.pdf)
+describes DAG specialization and a live-range allocator related to simplified
+graph coloring, with dead-instruction elimination. This differs from the 2016
+linear-scan description. My current usage-ranked retention scheme is simpler;
+its [measured optimizations](../logs/optimization-evidence.md) are independent
+experiments, not a reproduction of Captive's compiler or SPEC results.

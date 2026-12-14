@@ -13,14 +13,15 @@ Specs:
 | Integrated graphics | Intel Arc B390 (Xe3), `8086:B082` |
 | Wireless | Intel BE211 Wi-Fi 7 (CNVio3) |
 | Development host | EndeavourOS, Linux `7.3.6-arch1-1`, x86-64 |
-| Baseline compiler / linker | Clang 23.1.4 / LLD 23.1.4 |
+| Initial baseline compiler / linker | Clang 23.1.4 / LLD 23.1.4 |
+| Optimized backend compiler / linker | Clang 23.1.5 / LLD 23.1.4 |
 | Baseline emulator | QEMU user-mode TCG 11.1.4 |
 
 The translation direction is **ARM64 to x86-64**. The goal is to retain ARM macOS components instead of depending on discontinued Intel macOS components. No macOS release has been booted by x8TA.
 
 ## Current Progress
 
-**Research status: Stage 1, December 13, 2026. Initial Anathema and Stambha source audits are recorded against pinned revisions. The Linux-hosted baseline passes 96 workload checksum comparisons. The x8TA architectural reference passes 2,176 state comparisons across 136 programs against QEMU, with zero skipped cases. The state-aware AOT emitter also passes 2,176 full-record comparisons. Full-system execution and macOS integration remain unimplemented.**
+**Research status: Stage 1, December 13, 2026. The optimized AOT backend passes 3,248 full-state comparisons against QEMU and the reference, plus 98,592 entry/budget and 1,040 fault/SP comparisons against the reference per variant. Repeated steady-state measurements are about 2× faster than QEMU on two bounded kernels. Full-system execution and macOS integration remain unimplemented.**
 
 | Component | Status | Notes |
 |---|---|---|
@@ -32,7 +33,8 @@ The translation direction is **ARM64 to x86-64**. The goal is to retain ARM macO
 | Harness regression checks | Working in local tests | Twelve Python and six Rust tests cover acceptance, deliberate mutations, bounds and fault-state preservation. |
 | CI workflow | Template prepared, not enabled | Covers harness tests, instruction comparisons and bounded native/QEMU workloads; no timing threshold on shared runners. |
 | Host-independent design | Initial boundary established | Allocation-free `no_std` reference core; hosted I/O and RAM adapter are separate. Bare-metal portability is untested. |
-| x8TA instruction reference / oracle | Bounded slice verified against QEMU | 136 programs × 16 states compare GPRs, SP, terminal PC, flags, preserved FP/vector state and RAM. Instruction-by-instruction AOT lowering covers the admitted subset; full-state comparisons and bounded host-dispatch measurements are recorded. |
+| x8TA instruction reference / oracle | Expanded bounded suite verified | 203 programs × 16 states compare full records; entry, budget, fault and SP cases cover deferred-state exits. |
+| Native optimization | Verified on two kernels | Retained registers, deferred NZCV/PC, budget reservation and invariant address reuse; ablations, code growth and the LAHF regression are recorded. |
 | FP, NEON, atomics and ARM64e | Not qualified | Preservation checks only for FP/vector state; no FP/NEON arithmetic or physical-hardware differential results. |
 | Full-system ARM Linux / multicore | Not attempted | User-mode TCG measurements do not exercise guest page tables or system devices. |
 | Bare-metal runtime / ARM XNU | Not attempted | No standalone runtime, macOS boot or release compatibility result. |
@@ -69,6 +71,7 @@ The [baseline evidence](logs/baseline-evidence.md) records timing scope, hashes,
 - [Source audits](SOURCE-AUDITS.md) - pinned implementation evidence and qualification limits.
 - [Research log](logs/research-log.md) - dated milestones and unsuccessful or superseded approaches.
 - [Baseline evidence](logs/baseline-evidence.md) - actual measurements and validation scope.
+- [Native optimization experiments](logs/optimization-evidence.md) - repeated improvements, hardware counters and rejected variants.
 - [State-aware native execution](logs/state-codegen-evidence.md) - full-record correctness, checked memory and host-dispatch costs.
 - [Code-generation benchmarks](logs/codegen-evidence.md) - specialized loop results, compilation costs and limits.
 - [Instruction evidence](logs/instruction-evidence.md) - x8TA state comparisons and isolated upstream test results.

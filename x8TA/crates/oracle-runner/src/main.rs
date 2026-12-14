@@ -41,7 +41,20 @@ fn set(buf: &mut [u8], offset: usize, value: u64) {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let path = std::env::args().nth(1).ok_or("missing program file")?;
+    let args: Vec<String> = std::env::args().collect();
+    let path = args.get(1).ok_or("missing program file")?;
+    let exit_records = args.get(2).map(String::as_str) == Some("--budget");
+    let limit: u64 = if exit_records {
+        if args.len() != 4 {
+            return Err("expected program --budget N".into());
+        }
+        args[3].parse()?
+    } else {
+        if args.len() != 2 {
+            return Err("unexpected arguments".into());
+        }
+        4096
+    };
     let code = std::fs::read(path)?;
     if code.is_empty() || code.len() % 4 != 0 || code.len() > 256 {
         return Err("program length must be 1..64 words".into());
@@ -67,14 +80,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let mut m = Ram(record[800..].try_into()?);
         let end = CODE + code.len() as u64;
         let mut steps = 0;
+        let mut status: u32 = 0;
         while s.pc != end {
-            let offset = s.pc.checked_sub(CODE).ok_or("PC before code")?;
-            if offset % 4 != 0 || offset >= code.len() as u64 || steps >= 4096 {
-                return Err("bad PC or step budget".into());
+            let offset = s.pc.checked_sub(CODE);
+            if offset.is_none_or(|o| o % 4 != 0 || o >= code.len() as u64) {
+                status = 4;
+                break;
             }
-            let word = u32::from_le_bytes(code[offset as usize..offset as usize + 4].try_into()?);
-            x8ta_core::step(&mut s, &mut m, word).map_err(|e| format!("at {:#x}: {e:?}", s.pc))?;
+            if steps >= limit {
+                status = 3;
+                break;
+            }
+            let offset = offset.unwrap() as usize;
+            let word = u32::from_le_bytes(code[offset..offset + 4].try_into()?);
+            if let Err(error) = x8ta_core::step(&mut s, &mut m, word) {
+                status = match error {
+                    Fault::Address { .. } => 2,
+                    Fault::Unsupported(_) => 1,
+                };
+                break;
+            }
             steps += 1;
+        }
+        if status != 0 && !exit_records {
+            return Err(format!("at {:#x}: exit status {status}", s.pc).into());
         }
         let mut out = [0; BYTES];
         for i in 0..31 {
@@ -93,6 +122,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             out[288 + i * 16..304 + i * 16].copy_from_slice(&s.vectors[i]);
         }
         out[800..].copy_from_slice(&m.0);
+        if exit_records {
+            std::io::stdout().write_all(&status.to_le_bytes())?;
+        }
         std::io::stdout().write_all(&out)?;
     }
     Ok(())
