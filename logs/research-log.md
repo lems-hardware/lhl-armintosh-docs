@@ -96,7 +96,7 @@ Two matched-control timing rounds beat the prior checked backend and warmed QEMU
 
 ## December 14, 2026 - compiler research collection
 
-Added eight supplied references to the [paper collection](../research/papers.md#additional-compiler-and-concurrency-references): CrossMapping, precise exception semantics, persistent caching, MAMBO-X64 indirect branches, SIMD asymmetry, region code generation, global register allocation and copy-and-patch compilation. Recorded the exact local file identities and source links without redistributing the PDFs.
+Added eight supplied references to the [paper collection](../research/papers.md#full-text-findings): CrossMapping, precise exception semantics, persistent caching, MAMBO-X64 indirect branches, SIMD asymmetry, region code generation, global register allocation and copy-and-patch compilation. Recorded the exact local file identities and source links without redistributing the PDFs.
 
 Outcome: mapped candidate mechanisms to x8TA's existing paths and missing correctness contracts. Preserved Batuzov's larger-workload regressions alongside its synthetic improvement. This was a targeted literature review; no compiler implementation, correctness result or performance measurement changed.
 

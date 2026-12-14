@@ -10,7 +10,6 @@
 - [Paper collection](#paper-collection)
 - [Experiments suggested by the collection](#experiments-suggested-by-the-collection)
 - [Full-text findings](#full-text-findings)
-- [Additional compiler and concurrency references](#additional-compiler-and-concurrency-references)
 - [Local source identity and access](#local-source-identity-and-access)
 - [Recorded compiler adaptations](#recorded-compiler-adaptations)
 
@@ -52,6 +51,8 @@ Each experiment needs its own acceptance criteria and maintenance assessment. Pu
 
 ## Full-text findings
 
+The December 14 additions received targeted full-text review of their mechanisms and applicability. The findings below distinguish research references from reproduced experiments and implemented x8TA features.
+
 ### BTMMU - VEE 2021, sections 3.1 and 4
 
 BTMMU uses Dual-TLB support present in the Loongson 3A4000, rather than only a simulated hardware proposal. It uses MID tags to distinguish host, guest non-privileged and guest privileged mappings, with dedicated exception entrances. Its evaluation translates IA32 and x86-64 guests on MIPS64. Multiple shadow page tables and memory-mapped I/O retranslation are useful software design references, but the measured results depend on hardware facilities that are not directly available on Panther Lake.
@@ -74,35 +75,35 @@ The four source PDFs were reviewed locally and are not redistributed in this rep
 
 The [Edinburgh author manuscript](https://www.pure.ed.ac.uk/ws/portalfiles/portal/138858871/A_Retargetable_System_Level_SPINK_DOA27022020_AFV.pdf) describes DAG specialization and a live-range allocator related to simplified graph coloring, with dead-instruction elimination. This differs from the 2016 linear-scan description. My current usage-ranked retention scheme is simpler; its [measured optimizations](../logs/optimization-evidence.md) are independent experiments, not a reproduction of Captive's compiler or SPEC results.
 
-## Additional compiler and concurrency references
-
-**Review:** December 14, 2026; eight supplied full PDFs, with targeted reading of their mechanisms and applicability. These are research references, not reproduced experiments or implemented x8TA features.
-
-### Precise exception recovery
+### Precise exception semantics - CC 2002
 
 Gschwind and Altman describe repair notes that retain enough information to reconstruct architectural state removed by optimizations, including dead-code elimination. Exception visibility affects liveness: a value dead on the ordinary execution path can still be needed by an exception handler. My bounded precise-budget path does not establish that arbitrary reordered instructions are recoverable. Before moving or deleting more state updates, I need a mapping from each faulting host location to the guest PC and recoverable register, flag and memory state. Guest-visible stores require particular care because reconstructing registers alone cannot undo a committed memory effect.
 
-### Region compilation and register allocation
+### Region-based code generation - LCTES 2014
 
 Spink et al. restrict externally visible region entries and indirect targets rather than exposing every direct-branch label to the dispatcher. Their design combines profiling, chaining and alias analysis to preserve optimization opportunities inside a region. This is relevant to a comparison of bounded trace regions against a true control-flow graph; my existing regions do not reproduce their LLVM-based compiler.
 
+### Global register allocation - ISP RAS 2016, section 4
+
 Batuzov separates cross-block register boundary conditions from local allocation, selecting compatible mappings at synchronization points. This gives a concrete alternative to my usage-ranked register retention. Section 4 reports a 29.6% synthetic elapsed-time reduction but small slowdowns on most SPEC CINT2000 tests, with an improvement on bzip2. I need to measure allocation cost, spills, boundary moves and end-to-end execution separately; the synthetic result alone does not qualify the method.
 
-### Indirect branches and returns
+### Indirect branch optimization - TACO 2016
 
 The MAMBO-X64 paper separates function returns, inferred branch tables and general indirect branches. Its software return stack also exploits host hardware return prediction; the remaining lookups use an atomic shared hash table. My current native dispatch table is a different mechanism. A comparable experiment needs call-heavy, recursion, mismatched-return and indirect-target workloads, plus invalidation of predicted targets. The shared-table concurrency result does not establish correctness for my single-threaded cache or its future reclamation scheme.
 
-### Persistent code and compilation latency
+### Persistent code caching - USENIX ATC 2016
 
 Wang et al. distinguish identification of reusable guest code from relocation of the generated host code. Their framework includes dynamically generated guest code. My content-addressed shared-object cache already reuses a particular generated assembly artifact, but does not establish reuse across guest layouts, arbitrary processes or memory regimes. A cache experiment needs cold and warm process timings, relocation tests and explicit identities for source bytes, host features, compiler ABI and specialization assumptions.
 
+### Copy-and-patch compilation - arXiv v3, 2021
+
 Xu and Kjolstad generate binary stencil libraries ahead of time, then copy and patch selected variants at runtime. Supernodes combine operations across node boundaries. This is a candidate for avoiding the current external assembler/linker path during cold translation. It is not evidence of faster steady-state ARM64 execution. A comparison needs construction latency, hot throughput, library size, relocation validation and precise fault metadata; stencil generation still has an offline toolchain cost.
 
-### SIMD asymmetry
+### SIMD asymmetry - TACO 2019
 
 Liu et al. combine short ARMv8 SIMD operations and live values into wider AVX2/AVX-512 operations using spill-aware SLP. Runtime alias checks protect some reordered memory accesses, while a cost model accounts for packing and unpacking. This closely matches the translation direction I am investigating, but packing is not a free register-capacity increase. My current FP/vector preservation tests do not implement NEON arithmetic. Instruction semantics, exceptions and boundary-state reconstruction need qualification before a packing performance comparison.
 
-### Memory-model mappings
+### CrossMapping - USENIX ATC 2024, section 5.3
 
 CrossMapping represents guest, IR and host ordering requirements explicitly and derives mappings between them, including concurrent primitives. Section 5.3 covers ARMv8/RISC-V-to-x86, making it more than an x86-to-ARM reference. For ordinary shared RAM, stronger host hardware ordering does not by itself constrain compiler transformations or supply correct exclusive-monitor and atomic semantics. My current single-threaded timings cannot measure fence savings or establish multicore correctness. A concurrency implementation needs litmus tests and independently checked atomic mappings; device memory and full-system barriers require a separate contract.
 
