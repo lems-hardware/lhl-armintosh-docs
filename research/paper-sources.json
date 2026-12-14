@@ -73,7 +73,7 @@
     },
     {
       "title": "Optimizing Indirect Branches in Dynamic Binary Translators",
-      "authors": "d’Antras et al.",
+      "authors": "d\u2019Antras et al.",
       "year": 2016,
       "filename": "2866573.pdf",
       "sha256": "840490e705da3a48e2474ab63d5c1a139f1bca343faffab3498434c3ae28c1ed",
@@ -146,6 +146,40 @@
       "rights_note": "arXiv record uses its non-exclusive distribution license; this is not a general third-party redistribution grant.",
       "doi": "10.1145/3485513",
       "arxiv_version": "2011.13127v3"
+    }
+  ],
+  "online_manuscripts": [
+    {
+      "title": "Linear Scan Register Allocation on SSA Form",
+      "doi": "10.1145/1772954.1772979",
+      "source_url": "https://c9x.me/compile/bib/Wimmer10a.pdf",
+      "access": "online author manuscript; not redistributed",
+      "review_date": "2026-12-14",
+      "review_scope": "targeted full-text mechanism and applicability review; results not reproduced"
+    },
+    {
+      "title": "Look-Ahead SLP: Auto-vectorization in the Presence of Commutative Operations",
+      "doi": "10.1145/3168807",
+      "source_url": "https://web.eecs.umich.edu/~mahlke/courses/583f22/lectures/Nov30/group14_paper.pdf",
+      "access": "online author manuscript; not redistributed",
+      "review_date": "2026-12-14",
+      "review_scope": "targeted full-text mechanism and applicability review; results not reproduced"
+    },
+    {
+      "title": "goSLP: Globally Optimized Superword Level Parallelism Framework",
+      "doi": "10.1145/3276480",
+      "source_url": "https://commit.csail.mit.edu/papers/2018/oopsla-goslp.pdf",
+      "access": "online author manuscript; not redistributed",
+      "review_date": "2026-12-14",
+      "review_scope": "targeted full-text mechanism and applicability review; results not reproduced"
+    },
+    {
+      "title": "VeGen: A Vectorizer Generator for SIMD and Beyond",
+      "doi": "10.1145/3445814.3446692",
+      "source_url": "https://commit.csail.mit.edu/papers/2021/vegen.pdf",
+      "access": "online author manuscript; not redistributed",
+      "review_date": "2026-12-14",
+      "review_scope": "targeted full-text mechanism and applicability review; results not reproduced"
     }
   ]
 }

@@ -121,6 +121,12 @@ Added operand-driven partner constraints, connected-component proposals, mixed X
 
 Outcome: [adaptive SIMD evidence](adaptive-simd-evidence.md) records complete-state and fault/retirement qualification, two matched timing rounds, counters and startup/code-size costs. The mode remains opt-in and does not implement full saSLP, broadcasts or guest memory reordering.
 
+## December 14, 2026 - NEON value lifetimes and dependency-chain packing
+
+Added explicit NEON value definitions, lazy input retention, next-use allocation, immutable temporary spills and bounded ready-node pairing. Reused input pairs and shared-source broadcasts within pure runs while preserving generic interior entries, prepaid budgets and complete state materialization at boundaries. Added targeted full-text findings for SSA allocation, Look-Ahead SLP, goSLP and VeGen.
+
+Outcome: [value-window evidence](neon-values-evidence.md) records 351 programs, exact-budget/fault qualification and two timing rounds against byte-identical published controls. Unpacked allocation improves one interleaved fixture; most streams lose against whole-region retention. Packed broadcast chains retire fewer instructions but run slower in both rounds. Both modes remain opt-in. The record rejects instruction count as a sufficient performance criterion and preserves the materialization/spill costs.
+
 ## Decisions and rejected assumptions
 
 - Current Anathema's Intel component reuse does not meet the ARM-only objective; the historical translator is audited separately.

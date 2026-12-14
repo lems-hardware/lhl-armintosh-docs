@@ -101,6 +101,7 @@ The [baseline evidence](logs/baseline-evidence.md) records timing scope, hashes,
 - [State-aware native execution](logs/state-codegen-evidence.md) - full-record correctness, checked memory and host-dispatch costs.
 - [Code-generation benchmarks](logs/codegen-evidence.md) - specialized loop results, compilation costs and limits.
 - [Instruction evidence](logs/instruction-evidence.md) - x8TA state comparisons and isolated upstream test results.
+- [NEON value-window evidence](logs/neon-values-evidence.md) - value lifetimes, nonadjacent packing, input reuse and measured tradeoffs.
 - [Adaptive SIMD evidence](logs/adaptive-simd-evidence.md) - operand-driven partners, mixed residency, matched controls and repeated benchmarks.
 - [SIMD packing evidence](logs/simd-packing-evidence.md) - retained SSE2/AVX controls, fixed-pair AVX2, precision checks and repeated benchmarks.
 - [Integer NEON and atomic evidence](logs/simd-atomic-evidence.md) - admitted SIMD/LSE functionality, ordering, faults and native shared-RAM smoke checks.

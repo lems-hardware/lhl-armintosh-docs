@@ -6,10 +6,11 @@ This is an adaptation of asymmetric register packing, not saSLP's combining
 from collections import Counter
 import a64_extensions
 
-MODES=('state','sse2','avx2','packed','auto','adaptive')
+MODES=('state','sse2','avx2','packed','auto','adaptive','values','values-packed')
 
 def plan(words,mode='state',fusion=True):
     if mode not in MODES:raise ValueError('unknown SIMD allocation mode')
+    if mode in ('values','values-packed'):return dict(mode=mode,registers={},pairs={},fusions={})
     if mode=='adaptive':
         import adaptive_packing
         return adaptive_packing.plan(words,fusion)

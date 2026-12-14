@@ -38,6 +38,11 @@ My initial review used accessible author manuscripts and institutional abstracts
 | Global register allocation during dynamic binary translation, Batuzov, 2016 | [DOI 10.15514/ISPRAS-2016-28(5)-12](https://doi.org/10.15514/ISPRAS-2016-28(5)-12) | Compatible register mappings at block boundaries plus local allocation. QEMU 1.0 experiment includes a synthetic gain and regressions on most SPEC CINT2000 tests. |
 | Copy-and-Patch Compilation: A fast compilation algorithm for high-level languages and bytecode, Xu and Kjolstad, 2021 | [DOI 10.1145/3485513](https://doi.org/10.1145/3485513), [arXiv:2011.13127v3](https://arxiv.org/abs/2011.13127v3) | Precompiled binary stencils, patching and supernodes as a possible low-latency baseline compiler. Evaluated for WebAssembly and a high-level language, not an ARM64 system translator. |
 
+| Linear Scan Register Allocation on SSA Form, Wimmer and Franz, 2010 | [DOI 10.1145/1772954.1772979](https://doi.org/10.1145/1772954.1772979), [author manuscript](https://c9x.me/compile/bib/Wimmer10a.pdf) | SSA lifetimes, interval splitting and resolution for a JIT allocator. My value-window experiment uses a smaller next-use allocator, not the complete linear-scan algorithm. |
+| Look-Ahead SLP: Auto-vectorization in the Presence of Commutative Operations, Porpodas et al., 2018 | [DOI 10.1145/3168807](https://doi.org/10.1145/3168807), [author manuscript](https://web.eecs.umich.edu/~mahlke/courses/583f22/lectures/Nov30/group14_paper.pdf) | Bounded lookahead aligns commutative dependency trees. Relevant to integer operand alignment; subtraction and FP reassociation need different proofs. |
+| goSLP: Globally Optimized Superword Level Parallelism Framework, Mendis and Amarasinghe, 2018 | [DOI 10.1145/3276480](https://doi.org/10.1145/3276480), [author manuscript](https://commit.csail.mit.edu/papers/2018/oopsla-goslp.pdf) | ILP pair selection and dynamic-programming lane permutation. An offline comparison or hot-tier reference; compilation can take minutes. |
+| VeGen: A Vectorizer Generator for SIMD and Beyond, Chen et al., 2021 | [DOI 10.1145/3445814.3446692](https://doi.org/10.1145/3445814.3446692), [author manuscript](https://commit.csail.mit.edu/papers/2021/vegen.pdf) | Semantic lane-pattern matching and bounded search beyond ordinary SIMD. Larger search can worsen measured results when costs are inaccurate. |
+
 ## Experiments suggested by the collection
 
 1. Measure demand-fill and invalidation costs separately from ordinary load/store throughput.
@@ -107,10 +112,31 @@ Liu et al. combine short ARMv8 SIMD operations and live values into wider AVX2/A
 
 CrossMapping represents guest, IR and host ordering requirements explicitly and derives mappings between them, including concurrent primitives. Section 5.3 covers ARMv8/RISC-V-to-x86, making it more than an x86-to-ARM reference. For ordinary shared RAM, stronger host hardware ordering does not by itself constrain compiler transformations or supply correct exclusive-monitor and atomic semantics. My current single-threaded timings cannot measure fence savings or establish multicore correctness. A concurrency implementation needs litmus tests and independently checked atomic mappings; device memory and full-system barriers require a separate contract.
 
+
+### SSA register allocation - CGO 2010
+
+Wimmer and Franz construct and allocate SSA lifetime intervals, including splitting and resolution. This motivates explicit value versions rather than a fixed architectural-register mapping. My [value-window experiment](../logs/neon-values-evidence.md) instead uses reference counts and next-use eviction; it does not implement the full linear-scan allocator. Architectural live-outs remain observable even after their final arithmetic use, so genuine output pressure cannot be discarded.
+
+### Commutative operand alignment - CGO 2018
+
+Look-Ahead SLP uses shallow lookahead to align compatible commutative dependency subtrees. My experiment considers direct operand swaps during bounded ready-node pairing, without the paper's full tree scoring. Pure integer ADD/AND/OR/XOR permit this interchange; SUB keeps operand order. Reordering guest memory or reassociating floating-point expressions is outside this proof.
+
+### Global packing and lane permutations - OOPSLA 2018
+
+goSLP separates pairwise statement packing, solved with integer programming, from lane-permutation selection using dynamic programming. Its compilation budget can reach minutes, making it more useful as an offline oracle or hot-tier reference than a first-translation algorithm. The optimality claims concern its formulated problems, not measured performance of arbitrary translated ARM64 programs. My bounded implementation does not use ILP or global lane optimization.
+
+### Semantic vector patterns and search costs - ASPLOS 2021
+
+VeGen derives target-specific lane-pattern matching from instruction semantics and coordinates it with target-independent selection. This is relevant when extending NEON coverage beyond simple arithmetic, such as widening or horizontal patterns. Its evaluation also shows that a larger search beam can perform worse when the cost model misranks candidates. More search alone cannot repair x8TA's uncalibrated shuffle, spill or dependency costs. Integer saturation, status bits and exact lane behavior need explicit semantics before adopting such patterns.
+
 ## Local source identity and access
 
 The eight December 14 additions are indexed with their original filenames, SHA-256 hashes, byte lengths, page counts and source links in [paper-sources.json](paper-sources.json). This identifies the exact supplied versions, including the Edinburgh manuscript cover and arXiv v3. The PDFs remain local and are not committed. Open access is recorded separately from permission to redistribute: the ACM copies restrict reposting, the Edinburgh cover retains copyright, and the arXiv record uses its non-exclusive distribution license. No general redistribution grant was identified for the other supplied copies. Repository licensing does not replace the papers' notices.
 
+The four SSA/SLP/vectorizer manuscripts are recorded separately under `online_manuscripts` in that index. Their targeted full-text reviews used the linked author copies; I did not record local byte identities or redistribute those files.
+
 ## Recorded compiler adaptations
+
+The [value-window experiment](../logs/neon-values-evidence.md) adds explicit value definitions, bounded nonadjacent integer scheduling, lifetime-based allocation and input pair/broadcast reuse. It preserves generic interior entries and exact-budget fallback; measured losses remain part of the evidence.
 
 My [ELF execution experiments](../logs/elf-execution-evidence.md) and [decision record](../x8TA/docs/adr/0006-elf-regions-and-guarded-specialization.md) map selected paper mechanisms to code and ablations. The [guarded RW span experiment](../logs/rw-span-evidence.md) separately records permission specialization and its invalidation dependencies. The records distinguish adaptation from reproduction, include independent correctness checks and retain cases where fewer instructions did not improve elapsed time. The experiments do not reproduce the papers' full-system environments or benchmark speedups.

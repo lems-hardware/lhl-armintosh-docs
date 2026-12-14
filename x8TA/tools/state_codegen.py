@@ -83,7 +83,7 @@ def emit(words, *, simd_mode="state", pack_fusion=True, barrier_elision=True, na
     vector_groups=vector_plan.get('groups',[])
     vector_slots={2*n+half:(host,half) for n,host in vector_pairs.items() for half in (0,1)}
     vector_slots.update({n:(group['host'],half) for group in vector_groups for half,n in enumerate(group['members'])})
-    avx=vector_mode in ("avx2","packed","adaptive")
+    avx=vector_mode in ("avx2","packed","adaptive","values","values-packed")
     if any(extensions):
         # The old invariant/forwarding analyses know only scalar instructions.
         # Extended accesses and ordering boundaries must not inherit their proof.
@@ -272,12 +272,19 @@ def emit(words, *, simd_mode="state", pack_fusion=True, barrier_elision=True, na
         out.append(f'{jump} {dest}')
         if lazy:out.append(f'{done}:')
 
+    value_windows={}
+    if vector_mode in ('values','values-packed') and batch_budget and exit_pc:
+        import neon_values
+        for start,end in neon_values.windows(words):
+            body,_=neon_values.compile_window(words[start:end],packing=vector_mode=='values-packed' and pack_fusion)
+            value_windows[start]=(end,body)
     second_labels={i+1 for i in vector_plan["fusions"]}
     for i,w in enumerate(words):
         instruction_start=len(out)
         sf=bool(w>>31); rd=w&31; rn=(w>>5)&31
         ext=extensions[i]
         out.append(f'.Lf{i}:' if batch_budget else f'.Li{i}:')
+        if i in value_windows:out.append(f'jmp .LV{i}')
         memory_op=(w&0x3f000000==0x39000000 or w&0x3f200c00==0x38200800) and ((w>>22)&3)<=1
         cached_load=forward_target is not None and memory_op and bool(w&(1<<22)) and w>>30==3 and rd==forward_target
         if forward_target is not None and ((memory_op and not w&(1<<22)) or (not control(w) and rd==forward_target and not cached_load)):
@@ -571,6 +578,8 @@ def emit(words, *, simd_mode="state", pack_fusion=True, barrier_elision=True, na
     for n in sorted(edges):
         out.extend([edge_label(n)+':', f'mov ${code_base+4*n},%rax', 'jmp .Linvalid' if not 0 <= n <= len(words) else 'jmp .Ldispatch'])
     out.extend(slow_checks)
+    for start,(end,body) in value_windows.items():
+        out.extend([f'.LV{start}:']+body+[f'jmp .Lf{end}' if end<len(words) else f'jmp .Li{end}'])
     if paged and track_code_writes:
         for i,w in enumerate(words):
             ext=extensions[i]

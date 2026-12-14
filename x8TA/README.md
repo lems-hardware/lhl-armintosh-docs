@@ -19,6 +19,7 @@
 - [Integer NEON and atomics](#integer-neon-and-atomics)
 - [SIMD retention and AVX2 packing](#simd-retention-and-avx2-packing)
 - [Operand-driven mixed SIMD allocation](#operand-driven-mixed-simd-allocation)
+- [NEON value windows](#neon-value-windows)
 
 ## Current result and limits
 
@@ -182,3 +183,13 @@ python3 tools/adaptive_suite.py --iterations 20000000 --repeats 7 --output resul
 ```
 
 [Qualification and repeated benchmarks](../logs/adaptive-simd-evidence.md) compare exact published controls and include renamed registers, mixed-width operations, unfavorable cases, counters and construction costs. [ADR 0010](docs/adr/0010-operand-driven-simd-packing.md) records the conservative spill rule and the limits of the cost estimate. This mode remains opt-in; no guest memory reordering, full saSLP allocator or shared-source broadcast synthesis is implemented.
+
+## NEON value windows
+
+`simd_mode='values'` lifts pure integer NEON runs into unique value definitions and architectural live-outs, with lazy input loading, lifetime-based release and next-use eviction. `simd_mode='values-packed'` additionally considers bounded nonadjacent ready operations, commutative source alignment and reusable input pairs/broadcasts. Its static instruction-count comparison can reject packing. Both require caller-verified AVX2/OS-YMM support and remain opt-in.
+
+```sh
+python3 tools/value_suite.py --iterations 5000000 --repeats 7 --output results/values.json
+```
+
+[Value-window evidence](../logs/neon-values-evidence.md) compares allocation with packing separately against unchanged retained/fixed/adaptive controls and warmed QEMU. [ADR 0011](docs/adr/0011-neon-value-windows.md) records the exact budget/entry contract, conservative state materialization and maintenance costs. Pure runs do not reorder memory or cross scalar/control boundaries. Whole-region retained modes remain important controls: per-window materialization can be substantially slower on short loops.
