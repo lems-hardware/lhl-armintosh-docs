@@ -60,7 +60,7 @@ def invariant_memory_base(words):
     return min(choices, key=lambda n: (-bases[n], n)) if choices else None
 
 
-def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_reg_flags=False, forward_loads=False, code_base=oracle.CODE, memory_base=oracle.DATA, memory_size=256, paged=False, track_code_writes=True, external=False, native_links=False, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_budget=True, fast_addr=True, fuse_flags=True, lahf=False):
+def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_reg_flags=False, forward_loads=False, rw_window=None, code_base=oracle.CODE, memory_base=oracle.DATA, memory_size=256, paged=False, track_code_writes=True, external=False, native_links=False, link=True, dispatch='linear', cache=True, lazy=True, exit_pc=True, direct_alu=True, batch_budget=True, fast_addr=True, fuse_flags=True, lahf=False):
     if not 1 <= len(words) <= 64 or any(not 0 <= w <= 0xffffffff for w in words):
         raise ValueError('program must contain 1..64 words')
     if dispatch not in ('linear', 'table'):
@@ -69,6 +69,11 @@ def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_r
         raise ValueError('unsupported memory/code layout')
     if paged and (memory_base%4096 or memory_size%4096):
         raise ValueError('paged execution requires aligned RAM')
+    if rw_window is not None:
+        if (not paged or not isinstance(rw_window,(tuple,list)) or len(rw_window)!=2 or not all(isinstance(v,int) for v in rw_window)
+            or not 0<=rw_window[0]<rw_window[1]<=memory_size or any(v%4096 for v in rw_window)):
+            raise ValueError('RW window must be a page-aligned span inside paged RAM')
+        rw_window=tuple(rw_window)
     meta=800+memory_size
     permissions=meta+48
     address_base = invariant_memory_base(words) if fast_addr else None
@@ -119,6 +124,7 @@ def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_r
             out += [f'cmp ${code_base+4*i},%rax', f'je .Li{i}']
         out.append('jmp .Linvalid')
     out += ['.Linvalid:', 'mov %rax,256(%rdi)', f'mov ${5 if external else 4},%eax', 'jmp .Lreturn']
+    slow_checks=[]
     edges = set()
     def edge_label(n):return f'.Ledge_m{-n}' if n<0 else f'.Ledge{n}'
     if batch_budget:
@@ -338,13 +344,22 @@ def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_r
                 load(rn,'rdx',sp=True)
                 if offset:out.append(f'add ${offset},%rdx')
                 out.append(f'sub ${memory_base},%rdx')
-            out.extend([f'cmp ${memory_size-size},%{index}',f'ja .Laddress{i}'])
-            if cached_load:out.extend([f'cmp %r11,%{index}',f'je .Lforwarded{i}'])
+            checks=[f'cmp ${memory_size-size},%{index}',f'ja .Laddress{i}']
+            if cached_load:
+                # The invalid forwarding tag cannot bypass the arena bound.
+                out.extend(checks);checks=[]
+                out.extend([f'cmp %r11,%{index}',f'je .Lforwarded{i}'])
             if paged:
-                # Validate both ends before an unaligned/cross-page store.
                 for displacement in (0,size-1):
-                    out.append(f'lea {displacement}(%{index}),%r9')
-                    out.extend(['shr $12,%r9',f'testb ${1 if w&(1<<22) else 2},{permissions}(%rdi,%r9)',f'jz .Laddress{i}'])
+                    checks.extend([f'lea {displacement}(%{index}),%r9','shr $12,%r9',
+                        f'testb ${1 if w&(1<<22) else 2},{permissions}(%rdi,%r9)',f'jz .Laddress{i}'])
+            if rw_window is not None:
+                begin,end=rw_window
+                # A successful span guard proves bounds and both endpoint R/W
+                # permissions. Permission mutations must retire this proof.
+                out.extend([f'lea {-begin}(%{index}),%r9',f'cmp ${end-begin-size},%r9',f'ja .Lslowcheck{i}',f'.Laccess{i}:'])
+                slow_checks.extend([f'.Lslowcheck{i}:',*checks,f'jmp .Laccess{i}'])
+            else:out.extend(checks)
             operand = f'{offset}(%r11)' if rn == address_base and not indexed else f'800(%rdi,%{index})'
             if w&(1<<22):
                 out.append({1:'movzbq',2:'movzwq',4:'movl',8:'movq'}[size]+f' {operand},'+('%eax' if size==4 else '%rax'))
@@ -392,6 +407,7 @@ def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_r
     out.extend([f'.Li{len(words)}:', f'movq ${code_base+4*len(words)},256(%rdi)', 'xor %eax,%eax','jmp .Lreturn'])
     for n in sorted(edges):
         out.extend([edge_label(n)+':', f'mov ${code_base+4*n},%rax', 'jmp .Linvalid' if not 0 <= n <= len(words) else 'jmp .Ldispatch'])
+    out.extend(slow_checks)
     if paged and track_code_writes:
         for i,w in enumerate(words):
             if (w & 0x3f000000 == 0x39000000 or w & 0x3f200c00 == 0x38200800) and ((w>>22)&3)==0:
@@ -432,6 +448,6 @@ def emit(words, *, native_flags=False, select_ops=False, extra_gpr=False, fuse_r
         out.extend(f'.long .Li{i}-.Ltargets' for i in range(len(words)+1))
     assembly = '\n'.join(out)+'\n'
     if batch_budget:
-        precise = emit(words,native_flags=native_flags,select_ops=select_ops,extra_gpr=extra_gpr,fuse_reg_flags=fuse_reg_flags,forward_loads=forward_loads,code_base=code_base,memory_base=memory_base,memory_size=memory_size,paged=paged,track_code_writes=track_code_writes,external=external,native_links=native_links,link=link,dispatch=dispatch,cache=cache,lazy=lazy,exit_pc=exit_pc,direct_alu=direct_alu,fast_addr=fast_addr,lahf=lahf,batch_budget=False,fuse_flags=False)
+        precise = emit(words,native_flags=native_flags,select_ops=select_ops,extra_gpr=extra_gpr,fuse_reg_flags=fuse_reg_flags,forward_loads=forward_loads,rw_window=rw_window,code_base=code_base,memory_base=memory_base,memory_size=memory_size,paged=paged,track_code_writes=track_code_writes,external=external,native_links=native_links,link=link,dispatch=dispatch,cache=cache,lazy=lazy,exit_pc=exit_pc,direct_alu=direct_alu,fast_addr=fast_addr,lahf=lahf,batch_budget=False,fuse_flags=False)
         assembly += '.hidden execute_precise\n' + precise.replace('execute','execute_precise').replace('.L','.LP')
     return assembly

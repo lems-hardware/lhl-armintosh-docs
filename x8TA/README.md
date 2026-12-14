@@ -15,6 +15,7 @@
 - [Optimization experiments](#optimization-experiments)
 - [Control-flow execution and persistent cache](#control-flow-execution-and-persistent-cache)
 - [ELF programs and compiler adaptations](#elf-programs-and-compiler-adaptations)
+- [Guarded RW spans](#guarded-rw-spans)
 
 ## Current result and limits
 
@@ -134,3 +135,16 @@ python3 tools/elf_startup.py --qualification results/elf-suite-qualified.json
 The expanded integer/address slice covers shifted arithmetic, logical operations/immediates, ADR/ADRP, CSEL and indexed integer RAM accesses. Compiler options expose native-shaped incoming flags, specialized instruction selection, a sixth retained host GPR, register-compare fusion and guarded redundant-load forwarding. Their source-to-paper mapping and ablations are in [ELF evidence](../logs/elf-execution-evidence.md) and [ADR 0006](docs/adr/0006-elf-regions-and-guarded-specialization.md). The public bounded emitter keeps these experimental compiler options opt-in; the ELF runtime selects its recorded combined configuration.
 
 Both full runs pass 26,624 added-instruction records, 832 ELF CPU/RAM records, 364 budget prefixes and 147 memory/invalidation checks. Warm native-entry and Python adapter timing are separate. The eight-instruction host-loop microbenchmark uses a capped count; fresh-process startup is measured independently. Shared CI timing has no regression threshold, and the updated workflow remains an unexecuted template.
+
+## Guarded RW spans
+
+```sh
+python3 tools/window_suite.py --iterations 20000000 --repeats 7 --output results/window-qualified.json
+python3 tools/window_suite.py --iterations 20000000 --repeats 7 --output results/window-repeat.json
+python3 tools/window_suite.py --compare results/window-qualified.json results/window-repeat.json
+python3 tools/profile_window.py --qualification results/window-qualified.json
+```
+
+Direct ELF runtime construction enables `rw_specialization=True`: a runtime-verified data span uses a containment guard and an out-of-line checked fallback. Permission changes invalidate both code and span dependencies before another entry can use the premise. The generic emitter leaves `rw_window` opt-in, while the earlier ELF harness explicitly keeps its checked configuration.
+
+The matched-control suite requires the published tool and guest/comparator identities, then verifies independent CPU/RAM outputs before timing. Each run passes 128 ELF records, 56 budget prefixes, 294 existing memory cases and 681 boundary/dependency comparisons. See [RW span evidence](../logs/rw-span-evidence.md) and [ADR 0007](docs/adr/0007-guarded-rw-permission-spans.md) for results, invalidation obligations and code-size tradeoffs. The execution contract remains single-threaded ordinary RAM with a freestanding-function ABI.

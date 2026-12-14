@@ -38,7 +38,7 @@ The translation direction is **ARM64 to x86-64**. The goal is to retain ARM macO
 
 ## Current result and limits
 
-**Research status: Stage 1, December 14, 2026. Clang-built ARM64 checksum and insertion-sort ELF functions execute with larger RAM, on-demand regions, native chaining, exact budgets and code invalidation. Paper-guided compiler experiments pass independent correctness checks. Sorting is modestly ahead of QEMU in the recorded native-entry protocol; the three checksum workloads remain behind. Linux process compatibility, full-system execution and macOS integration remain unimplemented.**
+**Research status: Stage 1, December 14, 2026. Clang-built ARM64 checksum and insertion-sort ELF functions execute with larger RAM, demand regions, exact budgets and code invalidation. Guarded RW permission spans improve on the checked backend and exceed warmed QEMU throughput across four recorded fixtures in two complete rounds. These are single-threaded freestanding-function results; Linux process compatibility, full-system execution and macOS remain unimplemented.**
 
 | Component | Status | Notes |
 | --- | --- | --- |
@@ -47,11 +47,11 @@ The translation direction is **ARM64 to x86-64**. The goal is to retain ARM macO
 | Linux baseline harness | Working in recorded run | Builds static x86-64 and ARM64 ELF workloads from the same C source. |
 | Workload correctness | Verified for bounded fixtures | 96 backend comparisons against an independent Python model. This does not qualify arbitrary ARM instructions. |
 | Baseline performance | Initial measurements recorded | Three workloads, seven samples per backend, 20 million iterations each, logical CPU 0. |
-| Harness regression checks | Working in local tests | Twenty-two Python and six Rust tests cover acceptance, deliberate mutations, bounds and fault-state preservation. |
+| Harness regression checks | Working in local tests | Twenty-four Python and six Rust tests cover acceptance, deliberate mutations, bounds and fault-state preservation. |
 | CI workflow | Template prepared, not enabled | Covers harness tests, instruction comparisons and bounded native/QEMU workloads; no timing threshold on shared runners. |
 | Host-independent design | Initial boundary established | Allocation-free `no_std` reference core; hosted I/O and RAM adapter are separate. Bare-metal portability is untested. |
 | x8TA instruction reference / oracle | Expanded integer/address slice verified | 26,624 added-instruction comparisons; the earlier 271-program bounded suite is requalified separately. |
-| Native optimization | Paper-guided ELF experiments recorded | Thirteen region/compiler configurations, independent state/RAM checks, repeated timing, PMU counts and rejected variants. |
+| Native optimization | Guarded permission specialization verified | Matched published control, independent state/RAM checks, two repeated timing rounds, PMU counts and permission-dependency regressions. |
 | ELF loader and demand translation | Recorded checksum/sort functions execute | Fixed-address ELF64, guarded stack, larger RAM, native cache slots and invalidation; custom freestanding ABI. |
 | Freestanding ARM64 execution | Compiled functions verified | Checksum and insertion-sort ELF entry functions match QEMU; Linux process startup and guest syscalls remain absent. |
 | Broader workload baselines | Native/QEMU only | 2 MiB memory, indirect C calls, scalar FP, SIMD and uncontended atomics; 160 model comparisons per run. |
@@ -72,6 +72,7 @@ These results are specific to the recorded host and workloads. Source inspection
 - **Instruction reference, December 13:** Implemented the bounded host-independent semantic core and QEMU state oracle. Passed 2,176 comparisons, nine Python tests and six Rust tests; recorded historical Anathema runtime failures.
 - **Control flow and broader workloads, December 14:** Qualified calls/returns and four dispatch/link configurations, measured construction/cache costs and executed a freestanding checksum image. See [execution evidence](logs/execution-evidence.md).
 - **ELF execution and compiler experiments, December 14:** Executed compiled checksum and sorting functions, qualified permission/code invalidation, and measured paper-guided compiler adaptations with counters and fresh-process startup.
+- **Guarded RW spans, December 14:** Specialized verified data permissions, tracked cross-page cache dependencies and repeated the published ELF/control comparison.
 
 The [research log](logs/research-log.md) records the sequence and unresolved questions. Its entries are separate from the Intel Hackintosh project's attempt numbers.
 
@@ -93,6 +94,7 @@ The [baseline evidence](logs/baseline-evidence.md) records timing scope, hashes,
 - [Source audits](SOURCE-AUDITS.md) - pinned implementation evidence and qualification limits.
 - [Research log](logs/research-log.md) - dated milestones and unsuccessful or superseded approaches.
 - [Baseline evidence](logs/baseline-evidence.md) - actual measurements and validation scope.
+- [Guarded RW span evidence](logs/rw-span-evidence.md) - matched-control speedups, permission proof lifetimes, boundary regressions and code-size costs.
 - [ELF execution and compiler evidence](logs/elf-execution-evidence.md) - compiled C functions, paper-guided adaptations, larger RAM, startup costs and failures.
 - [Control-flow execution evidence](logs/execution-evidence.md) - broader repeated workloads, dispatch ablations, cache costs, freestanding execution and baseline-only instruction families.
 - [Native optimization experiments](logs/optimization-evidence.md) - repeated improvements, hardware counters and rejected variants.

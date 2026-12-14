@@ -18,6 +18,7 @@ This log is independent of the Intel Hackintosh attempt journal. Entries record 
 - [December 13, 2026 - native optimization and research experiments](#december-13-2026---native-optimization-and-research-experiments)
 - [December 14, 2026 - control flow, cache costs and broader workloads](#december-14-2026---control-flow-cache-costs-and-broader-workloads)
 - [December 14, 2026 - ELF execution and paper-guided compiler experiments](#december-14-2026---elf-execution-and-paper-guided-compiler-experiments)
+- [December 14, 2026 - guarded permission specialization](#december-14-2026---guarded-permission-specialization)
 - [Decisions and rejected assumptions](#decisions-and-rejected-assumptions)
 
 ## Initial exploration - before December 13, 2026
@@ -85,6 +86,12 @@ The linked-table configuration beat warmed QEMU on four broader workloads by abo
 I extended the loader/reference/emitter path to Clang-built checksum and insertion-sort ELF functions, larger RAM, demand regions, native cache slots and code invalidation. The additional integer/address slice passed 26,624 instruction-record comparisons. Thirteen configurations passed 832 ELF CPU/RAM records and 364 exact budget prefixes per run, alongside 147 memory/invalidation checks. The earlier bounded corpus still passes separately.
 
 I used specific Captive and AArch64 translation-paper mechanisms to guide specialization, register-pressure experiments, compare/branch fusion and guarded load forwarding. Hardware counters verify less sorting work, but checksum cycle outcomes are mixed. Long repeated timings put sorting modestly ahead of QEMU in the native-entry protocol and the checksums behind it. I retained the conservative prototype and all ablations, separated monitor overhead from CPU execution, and measured fresh-process cache reuse. A zero-budget misaligned-target bug was corrected and regression-tested. The [ELF evidence](elf-execution-evidence.md) records the full results and limits.
+
+## December 14, 2026 - guarded permission specialization
+
+I adapted compile-time specialization to a verified RW/non-executable data span. The native fast path uses a range guard and retains full checks outside the span. Data-permission changes retire proof-dependent regions even when code pages and the global W^X premise are unchanged. I qualified both paths with 128 ELF CPU/RAM records, 56 budget prefixes, 294 existing memory cases and 681 additional boundary/dependency comparisons per round. The bounded engine also remains correct.
+
+Two matched-control timing rounds beat the prior checked backend and warmed QEMU across the four recorded ELF fixtures. Hardware counters corroborate fewer instructions and cycles. The costs are more generated code, a guard on misses and coarse invalidation. The [RW span evidence](rw-span-evidence.md) preserves the exact control, tradeoffs, raw samples and limited execution contract.
 
 ## Decisions and rejected assumptions
 

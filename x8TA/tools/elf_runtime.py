@@ -13,9 +13,10 @@ import state_codegen
 STOP=0x410000
 class AdmissionError(ValueError):pass
 class Runtime:
-    def __init__(self,image,cache_dir,clang,linker,*,native_links=True,block_words=32,trace_regions=True,batch_budget=True,wx_proof=True,compiler_options=None):
+    def __init__(self,image,cache_dir,clang,linker,*,native_links=True,block_words=32,trace_regions=True,batch_budget=True,wx_proof=True,compiler_options=None,rw_specialization=True):
         if not 1<=block_words<=64:raise ValueError('block size must be 1..64')
         if image.entry==STOP:raise ValueError('entry uses the reserved monitor return address')
+        self.rw_specialization=rw_specialization
         self.compiler_options=dict(native_flags=True,select_ops=True,extra_gpr=True,fuse_reg_flags=True,forward_loads=True)
         if compiler_options:
             if set(compiler_options)-set(self.compiler_options):raise ValueError('unknown compiler option')
@@ -51,10 +52,12 @@ class Runtime:
     def read(self,address,size,permission=elf_image.R):
         offset=self.check(address,size,permission);return ctypes.string_at(ctypes.addressof(self.buffer)+800+offset,size)
 
-    def invalidate(self,address,size):
+    def invalidate(self,address,size,*,permission_change=False):
         removed=[]
         for pc,block in list(self.blocks.items()):
-            if address<block['end'] and pc<address+size:
+            window=block.get('permission_window')
+            dependency=permission_change and window is not None and address<window[1] and window[0]<address+size
+            if (address<block['end'] and pc<address+size) or dependency:
                 self.slots[(pc-self.image.code_base)//4]=None
                 removed.append(self.blocks.pop(pc))
         # Retain mapped libraries for the adapter lifetime; no concurrent execution.
@@ -72,11 +75,25 @@ class Runtime:
         if address%4096 or size<=0 or size%4096 or flags&~7:raise ValueError('page-aligned permissions required')
         if address<self.image.base or address+size>self.image.base+self.image.size:raise ValueError('permission range outside image')
         had_wx=self.has_wx()
-        self.invalidate(address,size)
+        self.invalidate(address,size,permission_change=True)
         offset=(address-self.image.base)//4096
         ctypes.memset(ctypes.addressof(self.buffer)+self.permissions+offset,flags,size//4096)
         if had_wx!=self.has_wx():self.invalidate(self.image.base,self.image.size)
         self.code_modified=True
+
+    def writable_window(self):
+        # Prefer loaded writable data over the separately supplied stack. The
+        # selected run is checked from current page flags, not ELF declarations.
+        flags=ctypes.string_at(ctypes.addressof(self.buffer)+self.permissions,self.image.size//4096)
+        runs=[];start=None
+        for page,p in enumerate([*flags,0]):
+            if p==elf_image.R|elf_image.W:
+                if start is None:start=page
+            elif start is not None:
+                lo=self.image.base+start*4096;hi=self.image.base+page*4096
+                if any(s.permissions&elf_image.W and s.address<hi and lo<s.address+s.size for s in self.image.segments):runs.append((lo,hi))
+                start=None
+        return max(runs,key=lambda span:(span[1]-span[0],-span[0])) if runs else None
 
     @staticmethod
     def control(w):
@@ -97,8 +114,11 @@ class Runtime:
             word=struct.unpack('<I',raw)[0];words.append(word)
             if self.control(word) and (not self.trace_regions or word&0x7c000000==0x14000000 or word&0xfffffc1f in (0xd61f0000,0xd63f0000,0xd65f0000)):break
         track_writes=not(self.wx_proof and not self.has_wx())
+        memory_ops=any((w&0x3f000000==0x39000000 or w&0x3f200c00==0x38200800) and ((w>>22)&3)<=1 for w in words)
+        window=self.writable_window() if self.rw_specialization and memory_ops else None
+        relative_window=tuple(v-self.image.base for v in window) if window else None
         try:source=state_codegen.emit(words,code_base=pc,memory_base=self.image.base,memory_size=self.image.size,
-           paged=True,track_code_writes=track_writes,external=True,native_links=self.native_links,batch_budget=self.batch_budget,fast_addr=False,dispatch='table',**self.compiler_options)
+           paged=True,rw_window=relative_window,track_code_writes=track_writes,external=True,native_links=self.native_links,batch_budget=self.batch_budget,fast_addr=False,dispatch='table',**self.compiler_options)
         except ValueError as error:raise AdmissionError(str(error)) from error
         emission=time.perf_counter_ns()-begin
         identity=dict(assembly_sha256=hashlib.sha256(source.encode()).hexdigest(),tools=self.tools,flags=['-shared','-fPIC'])
@@ -114,9 +134,9 @@ class Runtime:
         construction=time.perf_counter_ns()-start;start=time.perf_counter_ns()
         module=ctypes.CDLL(str(library));fn=module.execute;fn.argtypes=[ctypes.c_void_p,ctypes.c_uint64];fn.restype=ctypes.c_int
         sizes=elf_image.symbols(library.read_bytes());size=sum(v[1] for name,v in sizes.items() if name in ('execute','execute_precise'))
-        block=dict(module=module,fn=fn,end=pc+len(words)*4,words=words,key=key,code_bytes=size)
+        block=dict(permission_window=window,module=module,fn=fn,end=pc+len(words)*4,words=words,key=key,code_bytes=size)
         self.blocks[pc]=block;self.slots[(pc-self.image.code_base)//4]=ctypes.cast(fn,ctypes.c_void_p).value
-        self.events.append(dict(pc=pc,words=[f'{w:08x}' for w in words],cache_hit=hit,code_write_checks=track_writes,emission_ns=emission,
+        self.events.append(dict(pc=pc,words=[f'{w:08x}' for w in words],cache_hit=hit,permission_window=window,code_write_checks=track_writes,emission_ns=emission,
            lookup_or_compile_ns=construction,load_and_symbols_ns=time.perf_counter_ns()-start,code_bytes=size,library_bytes=library.stat().st_size,key=key))
         return block
 

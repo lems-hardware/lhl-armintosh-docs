@@ -22,6 +22,8 @@
 
 ## Current result and limits
 
+The [guarded RW span experiments](rw-span-evidence.md) extend this snapshot and use its selected configuration as the matched checked control.
+
 I can load and execute Clang-built ARM64 checksum and insertion-sort ELF functions. The checksum fixtures use 256-byte, 64 KiB and 2 MiB working sets. The loader supplies segment permissions, zero-filled data and a guarded stack; the runtime discovers and compiles regions on demand, chains cached native entries and preserves exact exit state and instruction budgets.
 
 The combined region/compiler configuration improves on the conservative basic-block prototype, but it does not establish a general lead over QEMU. Sorting is modestly ahead in the recorded native-entry comparison, while the three long checksum workloads remain behind. The earlier [bounded-loop results](optimization-evidence.md) and [control-flow kernels](execution-evidence.md) retain their own scope. Their speedups did not establish the performance of these compiled ELF workloads.

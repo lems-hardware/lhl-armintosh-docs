@@ -61,10 +61,10 @@ def validate(runtime,result,qemu_expected=None,model=None):
         if runtime.get(0)!=value or runtime.read(fixtures.DATA,len(memory))!=memory:raise RuntimeError('independent Python checksum/arena mismatch')
 
 
-def new_runtime(build,root,mode,clang,linker,count,seed):
+def new_runtime(build,root,mode,clang,linker,count,seed,*,rw_specialization=False):
     length,links,traces,batching,wx,options=MODES[mode]
     image=elf_image.Image.load(build['elf'].read_bytes())
-    runtime=Runtime(image,root,clang,linker,native_links=links,block_words=length,trace_regions=traces,batch_budget=batching,wx_proof=wx,compiler_options=options);runtime.reset(count,seed)
+    runtime=Runtime(image,root,clang,linker,native_links=links,block_words=length,trace_regions=traces,batch_budget=batching,wx_proof=wx,compiler_options=options,rw_specialization=rw_specialization);runtime.reset(count,seed)
     return runtime
 
 

@@ -21,7 +21,7 @@ def synthetic(words):
     code=struct.pack('<'+'I'*len(words),*words);base=0x420000;data=0x500000;top=data+4*4096+65536
     return elf.Image(base,base,top-base,[elf.Segment(base,code,4096,elf.R|elf.X),elf.Segment(data,bytes(3*4096),3*4096,elf.R|elf.W)],top,base,base+len(code),65536)
 
-def memory_checks(root,clang,linker,runner):
+def memory_checks(root,clang,linker,runner,*,rw_specialization=False):
     cases=[
       ('indirect-misaligned-zero-budget',[0xd61f0280],0x420002,4),
       ('indirect-nx-target',[0xd61f0280],0x500000,4),
@@ -39,7 +39,7 @@ def memory_checks(root,clang,linker,runner):
     report=[]
     for label,words,address,status in cases:
         for linked in (False,True):
-            runtime=Runtime(synthetic(words),root,clang,linker,native_links=linked,block_words=32 if label.startswith('forward-') else 2)
+            runtime=Runtime(synthetic(words),root,clang,linker,rw_specialization=rw_specialization,native_links=linked,block_words=32 if label.startswith('forward-') else 2)
             for budget in (0,1,2,3,5,20):
                 runtime.reset();runtime.put(0,0x123456789abcdef0);runtime.put(160,address)
                 runtime.protect(0x501000,4096,0)
@@ -48,14 +48,14 @@ def memory_checks(root,clang,linker,runner):
                 if budget==20 and result['status']!=status:raise RuntimeError(label+': wrong terminal status')
                 report.append(dict(name=label,native_links=linked,budget=budget,status=result['status']))
     # Compile the old target first, then overwrite a later instruction from the guest.
-    runtime=Runtime(synthetic([0xb9000280,0xd503201f,0xd65f03c0]),root,clang,linker)
+    runtime=Runtime(synthetic([0xb9000280,0xd503201f,0xd65f03c0]),root,clang,linker,rw_specialization=rw_specialization)
     runtime.protect(0x420000,4096,elf.R|elf.W|elf.X);runtime.put(0,0xd2800540);runtime.put(160,0x420004)
     runtime.compile(0x420004)
     expected=reference(runtime,20,runner);result=runtime.run(20)
     if snapshot(runtime,result)!=expected or runtime.get(0)!=42 or runtime.invalidations<2:raise RuntimeError('guest code-write invalidation failed')
     report.append(dict(name='guest-code-write',status=0,invalidations=runtime.invalidations))
     # Host permission/write operations must retire populated native slots too.
-    runtime=Runtime(synthetic([0xd2800020,0xd65f03c0]),root,clang,linker);result=runtime.run(20)
+    runtime=Runtime(synthetic([0xd2800020,0xd65f03c0]),root,clang,linker,rw_specialization=rw_specialization);result=runtime.run(20)
     if result['status'] or runtime.get(0)!=1:raise RuntimeError('initial host patch fixture failed')
     runtime.protect(0x420000,4096,elf.R|elf.W);runtime.write(0x420000,struct.pack('<I',0xd2800040));runtime.protect(0x420000,4096,elf.R|elf.X)
     runtime.put(256,0x420000);expected=reference(runtime,20,runner);result=runtime.run(20)
@@ -63,7 +63,7 @@ def memory_checks(root,clang,linker,runner):
     runtime.protect(0x420000,4096,elf.R);runtime.put(256,0x420000);expected=reference(runtime,20,runner);result=runtime.run(20)
     if snapshot(runtime,result)!=expected or result['status']!=4:raise RuntimeError('execute revocation failed')
     report.append(dict(name='host-write-and-execute-revocation',status=result['status'],invalidations=runtime.invalidations))
-    runtime=Runtime(synthetic([0xf9000280,0xd65f03c0]),root,clang,linker)
+    runtime=Runtime(synthetic([0xf9000280,0xd65f03c0]),root,clang,linker,rw_specialization=rw_specialization)
     runtime.compile(0x420000)
     if runtime.events[-1]['code_write_checks']:raise RuntimeError('W^X proof did not specialize stores')
     runtime.protect(0x500000,4096,elf.R|elf.W|elf.X)
