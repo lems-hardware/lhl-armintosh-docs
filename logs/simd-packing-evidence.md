@@ -20,6 +20,8 @@ I added opt-in register retention, two guest vectors per host YMM register, and 
 
 The clearest result is the 28-vector pressure kernel: packed execution reaches **2.95–4.05x the throughput of the faster retained 128-bit control**, with **70.9% fewer retired instructions than retained SSE2**. Forced packing loses on unpaired and streamed-memory work; the static selector chooses SSE2 for those cases. Smaller paired/32-vector timing gains remain uncertain because dispersion is material.
 
+A later [operand-driven experiment](adaptive-simd-evidence.md) extends partner selection and mixed residency. The fixed-pair results below remain their own qualification and timing record.
+
 ## Implementation and paper boundary
 
 [Liu et al., sections 3.2 and 3.4](https://doi.org/10.1145/3301488) motivate combining compatible operations and charging packing/unpacking against register-capacity savings. My adaptation fixes pairs to adjacent architectural registers, ranks them by static use count and retains up to 28 guest vectors in 14 YMM registers. It does not implement the paper's combining graph, general register pairing, interference-based spill model, memory reordering/versioning, gather synthesis or FP arithmetic.

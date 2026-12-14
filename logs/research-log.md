@@ -22,6 +22,7 @@ This log is independent of the Intel Hackintosh attempt journal. Entries record 
 - [December 14, 2026 - compiler research collection](#december-14-2026---compiler-research-collection)
 - [December 14, 2026 - integer NEON and atomic execution](#december-14-2026---integer-neon-and-atomic-execution)
 - [December 14, 2026 - SIMD retention and AVX2 packing](#december-14-2026---simd-retention-and-avx2-packing)
+- [December 14, 2026 - operand-driven mixed SIMD allocation](#december-14-2026---operand-driven-mixed-simd-allocation)
 - [Decisions and rejected assumptions](#decisions-and-rejected-assumptions)
 
 ## Initial exploration - before December 13, 2026
@@ -113,6 +114,12 @@ Outcome: recorded full-state QEMU/reference checks, paged fault/invalidation cov
 Implemented opt-in SIMD retention and fixed-pair AVX2 packing, preserving independent second-instruction entry and unfused precise-budget fallback. Compared retained SSE2/AVX128, packed capacity without fusion, pair fusion and a static selector against unchanged state-mode output and warmed QEMU.
 
 Outcome: [packing evidence](simd-packing-evidence.md) records full CPU/vector/RAM qualification, same-region faults, repeated timings, counters, code-size costs and slower forced-packing cases. Fixed an AVX feature-identity JSON mismatch exposed by persistent cache reuse. This is a bounded adaptation of the SIMD asymmetry paper, not its complete SLP/allocator or general application performance.
+
+## December 14, 2026 - operand-driven mixed SIMD allocation
+
+Added operand-driven partner constraints, connected-component proposals, mixed XMM/YMM residency and direct half-width lowering. Compared exact `5973e88` retained/fixed/selector assembly with adaptive modes across canonical and renamed workloads. Rejected both split-state gathers and contiguous wide state operands after preflight and long-run regressions, retaining resident-only pairs and trimmed alternatives.
+
+Outcome: [adaptive SIMD evidence](adaptive-simd-evidence.md) records complete-state and fault/retirement qualification, two matched timing rounds, counters and startup/code-size costs. The mode remains opt-in and does not implement full saSLP, broadcasts or guest memory reordering.
 
 ## Decisions and rejected assumptions
 

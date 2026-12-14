@@ -80,7 +80,10 @@ def emit(words, *, simd_mode="state", pack_fusion=True, barrier_elision=True, na
     vector_plan=simd_packing.plan(words,simd_mode,pack_fusion and batch_budget)
     vector_mode=vector_plan["mode"]
     vector_registers=vector_plan["registers"];vector_pairs=vector_plan["pairs"]
-    avx=vector_mode in ("avx2","packed")
+    vector_groups=vector_plan.get('groups',[])
+    vector_slots={2*n+half:(host,half) for n,host in vector_pairs.items() for half in (0,1)}
+    vector_slots.update({n:(group['host'],half) for group in vector_groups for half,n in enumerate(group['members'])})
+    avx=vector_mode in ("avx2","packed","adaptive")
     if any(extensions):
         # The old invariant/forwarding analyses know only scalar instructions.
         # Extended accesses and ordering boundaries must not inherit their proof.
@@ -118,6 +121,10 @@ def emit(words, *, simd_mode="state", pack_fusion=True, barrier_elision=True, na
     for n,host in vector_registers.items():
         out.append(f'{"v" if avx else ""}movdqu {288+16*n}(%rdi),%xmm{host}')
     for n,host in vector_pairs.items():out.append(f'vmovdqu {288+32*n}(%rdi),%ymm{host}')
+    for group in vector_groups:
+        lo,hi=group['members'];host=group['host']
+        if hi==lo+1:out.append(f'vmovdqu {288+16*lo}(%rdi),%ymm{host}')
+        else:out.extend([f'vmovdqu {288+16*lo}(%rdi),%xmm{host}',f'vinserti128 $1,{288+16*hi}(%rdi),%ymm{host},%ymm{host}'])
     if lazy: out.append('xor %ecx,%ecx')  # 0=materialized, 2=ADD, 3=SUB
     if flag_image:
         # Native-shaped initial NZCV image; ECX remains clean so an exit without
@@ -163,21 +170,32 @@ def emit(words, *, simd_mode="state", pack_fusion=True, barrier_elision=True, na
             out.append(f'mov %rax,{248 if n == 31 else 8*n}(%rdi)')
 
     def vector_load(n,scratch):
-        if n//2 in vector_pairs:
-            host=vector_pairs[n//2]
-            if n&1:out.append(f'vextracti128 $1,%ymm{host},%xmm{scratch}')
+        if n in vector_slots:
+            host,half=vector_slots[n]
+            if half:out.append(f'vextracti128 $1,%ymm{host},%xmm{scratch}')
             else:out.append(f'vmovdqa %xmm{host},%xmm{scratch}')
         elif n in vector_registers:
             out.append(f'{"v" if avx else ""}movdqa %xmm{vector_registers[n]},%xmm{scratch}')
         else:out.append(f'{"v" if avx else ""}movdqu {288+16*n}(%rdi),%xmm{scratch}')
 
     def vector_store(n):
-        if n//2 in vector_pairs:
-            host=vector_pairs[n//2]
-            out.append(f'vinserti128 ${n&1},%xmm0,%ymm{host},%ymm{host}')
+        if n in vector_slots:
+            host,half=vector_slots[n]
+            out.append(f'vinserti128 ${half},%xmm0,%ymm{host},%ymm{host}')
         elif n in vector_registers:
             out.append(f'{"v" if avx else ""}movdqa %xmm0,%xmm{vector_registers[n]}')
         else:out.append(f'{"v" if avx else ""}movdqu %xmm0,{288+16*n}(%rdi)')
+
+    def adaptive_operand(n,scratch,allow_memory=False):
+        if n in vector_registers:return f'%xmm{vector_registers[n]}'
+        if n in vector_slots:
+            host,half=vector_slots[n]
+            if not half:return f'%xmm{host}'
+            out.append(f'vextracti128 $1,%ymm{host},%xmm{scratch}')
+            return f'%xmm{scratch}'
+        if allow_memory:return f'{288+16*n}(%rdi)'
+        out.append(f'vmovdqu {288+16*n}(%rdi),%xmm{scratch}')
+        return f'%xmm{scratch}'
 
     def target(i, value, bits):
         if value & (1 << (bits-1)): value -= 1 << bits
@@ -274,11 +292,20 @@ def emit(words, *, simd_mode="state", pack_fusion=True, barrier_elision=True, na
             op=ext['op']
             opcode={'and':'pand','or':'por','xor':'pxor'}.get(op)
             if opcode is None:opcode='p'+op+{1:'b',2:'w',4:'d',8:'q'}[ext['lane']]
-            if pair:
+            if pair and vector_mode=='adaptive':
+                out.append(f'v{opcode} %ymm{pair["rm"]["host"]},%ymm{pair["rn"]["host"]},%ymm{pair["rd"]["host"]}')
+            elif pair:
                 out.append(f'v{opcode} %ymm{pair["rm"]},%ymm{pair["rn"]},%ymm{pair["rd"]}')
                 # Both operations were prepaid. The second instruction's
                 # independent-entry body is emitted out of line below, leaving
                 # the fused hot path free of jump-over-body branches.
+            elif vector_mode=='adaptive':
+                source=adaptive_operand(rn,0)
+                operand=adaptive_operand(rm,1,True)
+                dest=f'%xmm{vector_registers[rd]}' if rd in vector_registers else '%xmm0'
+                out.append(f'v{opcode} {operand},{source},{dest}')
+                if not ext['q']:out.append(f'vmovq {dest},{dest}')
+                if rd not in vector_registers:vector_store(rd)
             elif vector_mode in ('sse2','avx2') and rd in vector_registers and ext['q']:
                 dest=f'%xmm{vector_registers[rd]}'
                 operand=f'%xmm{vector_registers[rm]}' if rm in vector_registers else f'{288+16*rm}(%rdi)'
@@ -333,8 +360,8 @@ def emit(words, *, simd_mode="state", pack_fusion=True, barrier_elision=True, na
                 if rd in vector_registers:
                     host=f'%xmm{vector_registers[rd]}'
                     out.append(f'{instruction} {operand},{host}' if is_load else f'{instruction} {host},{operand}')
-                elif not is_load and rd%2==0 and rd//2 in vector_pairs:
-                    out.append(f'{instruction} %xmm{vector_pairs[rd//2]},{operand}')
+                elif not is_load and rd in vector_slots and vector_slots[rd][1]==0:
+                    out.append(f'{instruction} %xmm{vector_slots[rd][0]},{operand}')
                 elif is_load:
                     out.append(f'{instruction} {operand},%xmm0');vector_store(rd)
                 else:
@@ -566,6 +593,10 @@ def emit(words, *, simd_mode="state", pack_fusion=True, barrier_elision=True, na
     for n,(host,_) in pinned.items():out.append(f'mov %{host},{8*n}(%rdi)')
     for n,host in vector_registers.items():out.append(f'{"v" if avx else ""}movdqu %xmm{host},{288+16*n}(%rdi)')
     for n,host in vector_pairs.items():out.append(f'vmovdqu %ymm{host},{288+32*n}(%rdi)')
+    for group in vector_groups:
+        lo,hi=group['members'];host=group['host']
+        if hi==lo+1:out.append(f'vmovdqu %ymm{host},{288+16*lo}(%rdi)')
+        else:out.extend([f'vmovdqu %xmm{host},{288+16*lo}(%rdi)',f'vextracti128 $1,%ymm{host},{288+16*hi}(%rdi)'])
     if avx:out.append('vzeroupper')
     if lazy:
         out.extend(['test %ecx,%ecx','jz .Lsettled','xor %r9d,%r9d'])

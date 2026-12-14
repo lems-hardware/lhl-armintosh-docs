@@ -22,7 +22,7 @@ class Runtime:
         if compiler_options:
             if set(compiler_options)-(set(self.compiler_options)|{'simd_mode','pack_fusion'}):raise ValueError('unknown compiler option')
             self.compiler_options.update(compiler_options)
-        self.required_features=('avx2',) if self.compiler_options.get('simd_mode') in ('avx2','packed','auto') else ()
+        self.required_features=('avx2',) if self.compiler_options.get('simd_mode') in ('avx2','packed','auto','adaptive') else ()
         if not set(self.required_features)<=set(host_features):raise ValueError('SIMD mode requires caller-verified AVX2 and OS YMM support')
         self.image=image;self.cache_dir=Path(cache_dir);self.cache_dir.mkdir(parents=True,exist_ok=True)
         self.clang,self.linker=clang,linker;self.native_links=native_links;self.block_words=block_words;self.trace_regions=trace_regions;self.batch_budget=batch_budget;self.wx_proof=wx_proof

@@ -18,6 +18,7 @@
 - [Guarded RW spans](#guarded-rw-spans)
 - [Integer NEON and atomics](#integer-neon-and-atomics)
 - [SIMD retention and AVX2 packing](#simd-retention-and-avx2-packing)
+- [Operand-driven mixed SIMD allocation](#operand-driven-mixed-simd-allocation)
 
 ## Current result and limits
 
@@ -171,3 +172,13 @@ python3 tools/packing_suite.py --iterations 50000000 --repeats 7 --output result
 ```
 
 The full packing suite has been qualified locally, not on GitHub CI. The unit tests include allocation/admission and feature-gating checks. Smaller timing counts are useful for harness checks but do not reproduce the recorded throughput trial.
+
+## Operand-driven mixed SIMD allocation
+
+`simd_mode='adaptive'` discovers partners from compatible adjacent operations and mixes individual XMM values with paired YMM values. It supports arbitrary guest register numbers and direct retained half-width lowering. Every paired unit remains resident; excess values use individual lowering rather than wide state operands. `pack_fusion=False` isolates the individual lowering. The existing caller-verified AVX2/OS-YMM capability is required by the ELF runtime.
+
+```sh
+python3 tools/adaptive_suite.py --iterations 20000000 --repeats 7 --output results/adaptive.json
+```
+
+[Qualification and repeated benchmarks](../logs/adaptive-simd-evidence.md) compare exact published controls and include renamed registers, mixed-width operations, unfavorable cases, counters and construction costs. [ADR 0010](docs/adr/0010-operand-driven-simd-packing.md) records the conservative spill rule and the limits of the cost estimate. This mode remains opt-in; no guest memory reordering, full saSLP allocator or shared-source broadcast synthesis is implemented.
