@@ -7,7 +7,7 @@ Evidence: [source audits](SOURCE-AUDITS.md), [research log](logs/research-log.md
 
 The project investigates ARM64-to-x86-64 translation as a path to running ARM macOS on PC hardware without Intel macOS dependencies. x8TA is the execution/translation subsystem; the surrounding project also needs a boot path, devices and graphics.
 
-The Linux baseline compares equivalent C workloads compiled for x86 and ARM against a Python model and records native/QEMU user-mode performance. x8TA also has an allocation-free architectural reference and an instruction oracle: 136 bounded programs pass 2,176 full-record comparisons with QEMU, with no skipped cases. An experimental AOT assembly backend executes two admitted loop shapes; general native translation remains unimplemented. See [bounded performance results](logs/codegen-evidence.md). Historical Anathema tests and Stambha compiler tests have been run in isolation; see the [runtime evidence](logs/instruction-evidence.md).
+The Linux baseline compares equivalent C workloads compiled for x86 and ARM against a Python model and records native/QEMU user-mode performance. x8TA also has an allocation-free architectural reference and an instruction oracle: 136 bounded programs pass 2,176 full-record comparisons with QEMU, with no skipped cases. The state-aware AOT backend now lowers individual admitted instructions and passes 2,176 full-record comparisons against QEMU and the reference. It also has 13 local failure/entry checks. Its eager-state execution is slower than QEMU in the recorded trial; [state and dispatch measurements](logs/state-codegen-evidence.md) are separate from the earlier [specialized loop results](logs/codegen-evidence.md). Historical Anathema tests and Stambha compiler tests have been run in isolation; see the [runtime evidence](logs/instruction-evidence.md).
 
 ## 1. Anathema's implementation changed direction
 
@@ -69,4 +69,4 @@ For Armintosh, potential reuse must be evaluated at source and protocol boundari
 - Measure compile time, cache memory and power costs alongside throughput.
 - Keep unsuccessful experiments and rejected architectures in the log, with their evidence.
 
-Initial host tests, workload baselines and instruction-state comparisons are recorded. Physical Apple Silicon oracles, general x8TA native translation, full-system multicore operation and macOS compatibility remain unperformed.
+Initial host tests, workload baselines and instruction-state comparisons are recorded. Physical Apple Silicon oracles, arbitrary ARM64 program execution, full-system multicore operation and macOS compatibility remain unperformed.

@@ -3,8 +3,9 @@
 Stage 1 research workspace for an ARM64-to-x86-64 execution engine. The first
 deliverables are pinned source audits and a Linux-hosted baseline harness.
 A bounded architectural reference and QEMU instruction oracle are implemented.
-An experimental AOT assembly backend covers two loop shapes. General native
-translation and macOS integration remain unimplemented.
+The AOT assembly backend lowers the admitted instruction subset through the
+architectural record. It passes 2,176 full-record comparisons. Full-system
+execution and macOS integration remain unimplemented.
 
 ## Run
 
@@ -110,3 +111,17 @@ fixtures. See [recorded results and limits](../logs/codegen-evidence.md).
 This backend has a temporary kernel ABI and direct access to a vetted RAM cell;
 it is separate from the full-state reference runner and has no general dispatch,
 MMU or exception machinery.
+
+## State-aware native execution
+
+```sh
+cargo build --locked
+python3 tools/state_codegen_check.py --iterations 20000000 --repeats 7
+```
+
+This builds the state-aware emitter's stream and shared-library adapters,
+compares full records against QEMU and the reference, checks local exits, and
+measures native C, specialized, full-state and host-dispatch modes. Results and
+qualification limits are in [state-codegen evidence](../logs/state-codegen-evidence.md).
+The generated code has checked ordinary RAM access and eager state updates;
+it does not implement a guest MMU, full exceptions or arbitrary ARM64 software.

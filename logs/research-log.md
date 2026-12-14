@@ -58,3 +58,16 @@ ten Python tests pass. Recorded build time, emission samples and code size.
 The generated loops use a temporary kernel ABI and direct RAM pointer; general
 translation, full-state native execution, dispatch and MMU costs remain open.
 See [code-generation evidence](codegen-evidence.md).
+
+## December 13, 2026 - state-aware AOT execution
+
+Extended assembly generation to individual admitted instructions, with the full
+architectural record, checked RAM, terminal PC, instruction budgets and direct
+internal branch labels. All 2,176 full-record comparisons pass against QEMU and
+the reference. Thirteen local failure/entry checks and twelve Python tests pass.
+
+Measured full-state execution and compiled host re-entry at one- and
+32-instruction quanta alongside native C, specialized loops and QEMU. Eager state
+and flag materialization plus checks make this path slower than QEMU in the
+recorded trial. The specialized loop results omit these costs. See
+[state-codegen evidence](state-codegen-evidence.md).
